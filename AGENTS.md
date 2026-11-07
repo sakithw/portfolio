@@ -33,4 +33,14 @@ Build an original, refined and accessible personal developer portfolio for Sakit
 - Keep dependencies minimal, document rationale, and add meaningful tests as systems are added.
 
 ## Current phase
-**Repository setup and design handoff only.** Do not scaffold Next.js or start production implementation until the user asks to advance to the implementation milestone. The next milestone is inspecting Figma and finalizing a build plan.
+**Local implementation baseline is in place.** Continue with verified project content, animation alignment, accessibility and real-device review before any release work. Do not publish invented claims, deploy, or change repository visibility without explicit user approval. Keep work reviewable and commit completed logical tasks on `main`; do not push unless the user explicitly requests it.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->

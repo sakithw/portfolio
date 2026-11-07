@@ -2,7 +2,7 @@
 
 An original, immersive developer portfolio by Sakith Wijesinghe.
 
-**Status:** Design handoff / pre-development. This repository currently contains documentation and repository configuration only; no production website has been implemented yet.
+**Status:** Responsive portfolio and original cinematic laptop transition implemented locally. The site is not yet ready to publish: project evidence, release URLs, final biography/contact details, and release approval remain open.
 
 ## Design source of truth
 
@@ -14,11 +14,31 @@ An original, immersive developer portfolio by Sakith Wijesinghe.
 
 See [`docs/FIGMA_IMPLEMENTATION_HANDOFF.md`](docs/FIGMA_IMPLEMENTATION_HANDOFF.md) for the detailed specification and [`docs/ROADMAP.md`](docs/ROADMAP.md) for the build phases.
 
-The [architecture proposal](docs/ARCHITECTURE_PROPOSAL.md) records inspected Figma frames, planned component and motion boundaries, and open implementation risks. It does not start the website implementation.
+The [architecture record](docs/ARCHITECTURE_PROPOSAL.md) describes the implementation, motion boundaries, Figma comparison, and remaining risks. See [progress](docs/PROGRESS.md) for verification and open content gates.
 
-## Planned technology
+## Run locally
 
-Next.js, React, TypeScript and an accessible component system. GSAP/ScrollTrigger and Three.js/React Three Fiber may be used for selective cinematic effects. Exact dependencies and architecture are to be decided in the first implementation milestone, not assumed from the design mockups.
+Requirements: Node.js 24 or a compatible supported release and npm.
+
+```bash
+npm install
+npm run dev
+```
+
+Useful checks:
+
+```bash
+npm run lint
+npm run typecheck
+npm run test:e2e
+npm run build
+```
+
+To regenerate the laptop screen capture, start the dev server in one terminal, then run `npm run capture:header` in another. It updates `public/assets/projects-header.png` and its measured geometry/hash in `public/assets/projects-header.json` at a 1440 × 900 viewport.
+
+## Implementation
+
+The app uses Next.js App Router, React and TypeScript with handwritten CSS tokens and responsive components. Static semantic content and project routes remain available without WebGL. GSAP ScrollTrigger drives a custom Three.js / React Three Fiber laptop scene on capable desktop devices; ordinary HTML remains the source of truth for Projects. Details are in the [architecture record](docs/ARCHITECTURE_PROPOSAL.md).
 
 ## Creative reference and reuse
 
@@ -26,7 +46,7 @@ The desired 3D laptop opening and camera-to-Projects transition are inspired by 
 
 ## Working with Codex
 
-Open this repository in Codex/VS Code, keep the Figma connection available, and ask the agent to read [`AGENTS.md`](AGENTS.md) before editing. Work in small verifiable milestones. The repository intentionally starts without a copied reference project or framework boilerplate.
+Open this repository in Codex/VS Code and ask the agent to read [`AGENTS.md`](AGENTS.md) before editing. Keep the Figma connection available for visual changes. Continue in reviewable milestones and keep content claims tied to verified sources.
 
 ## License
 

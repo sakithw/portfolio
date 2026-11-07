@@ -1,29 +1,31 @@
-# Portfolio Roadmap — Obsidian
+﻿# Obsidian roadmap
 
-## Completed design work
-- [x] Original visual concept chosen: Obsidian
-- [x] Figma color/layout tokens, typography and reusable components
-- [x] Desktop, mobile and tablet first-pass screens
-- [x] Figma navigation prototypes and command palette concept
-- [x] Four laptop transition keyframes and engineering handoff requirements
-- [x] First-pass visual review and documented implementation handoff
+## Design handoff
 
-## Before implementation
-- [x] Inspect connected Figma design system, responsive screens and motion handoff; document architecture proposal
-- [x] Create the initial local documentation commit on `main`
-- [ ] Create the user's actual GitHub remote repository (private recommended initially)
-- [ ] Add initial documentation, AGENTS.md and ignore rules to the remote repository when explicitly requested
-- [ ] Obtain accurate project screenshots, up-to-date URLs and résumé/contact destinations
-- [ ] Resolve source licensing and permissions for any code/assets derived from the visual reference
-- [ ] Confirm desktop/mobile screen approval and accessibility review
+- [x] Establish the original Obsidian visual direction and Figma design system.
+- [x] Inspect desktop, tablet, mobile, low-motion and motion-handoff frames in the connected Figma file.
+- [x] Record the implementation architecture and identify the KF/live-DOM coordinate mismatch.
+- [x] Create the initial local documentation commit on `main`; the GitHub remote is configured.
 
-## Implementation phases (do one phase at a time)
-- [ ] Phase 1 — Architecture and project scaffold: Next.js/TypeScript, linting, tests, tokens, component hierarchy
-- [ ] Phase 2 — Responsive, accessible static UI and complete navigation / command palette
-- [ ] Phase 3 — Original cinematic 3D laptop and GSAP ScrollTrigger timelines
-- [ ] Phase 4 — Pixel-aligned laptop-screen-to-Projects transition (texture sync and regression tests)
-- [ ] Phase 5 — Interactive project demos, skills scene, new visual effects where justified
-- [ ] Phase 6 — Performance, browser/mobile testing, reduced-motion and WebGL fallbacks
-- [ ] Phase 7 — Deployment, domain, SEO, monitoring and release verification
+## Implementation status
 
-Every phase needs a measurable demonstration, appropriate automated checks, and an explicit decision to proceed.
+| Phase | Status | Evidence / remaining work |
+| --- | --- | --- |
+| 1 — Architecture and scaffold | **Complete** | Next.js App Router, TypeScript, local fonts, CSS tokens, routes, lint/typecheck/build scripts. |
+| 2 — Responsive accessible UI | **Complete for the local baseline** | Desktop, tablet and mobile layouts; semantic sections; functional desktop/tablet/mobile navigation, project routes and command palette. E2E width sweep passes at 320, 360, 390, 768, 834, 1024, 1280 and 1440px. A full assistive-technology and contrast audit remains. |
+| 3 — Original cinematic scene | **Implemented; acceptance pending** | Custom geometry laptop and GSAP ScrollTrigger progression. No Jonathan Jesni code, model, shader or art was reused. Review visual timing and performance on target hardware. |
+| 4 — Laptop-to-Projects handoff | **Capture workflow complete; alignment pending** | `npm run capture:header` generates a screenshot and measurement/hash JSON. Current DOM capture is 4px right and 2px down from the live Figma Projects heading. Figma KF-02/KF-03 coordinates are themselves inconsistent; see the architecture record. |
+| 5 — Interactions and polish | **Partial** | Command palette, links and case-study routes work. Project UI art remains labeled conceptual; real product demos, verified evidence and any separate skills scene await source content and review. |
+| 6 — Quality and device checks | **Partial** | Lint, TypeScript, production build and 8 Playwright checks pass; 2 conditional checks skip in the opposite viewport project. Still needed: real iOS/Android, Safari/Firefox, screen-reader, contrast, WebGL context-loss and low-power performance reviews. |
+| 7 — Release | **Not started** | Final product content, public contact details, human visual/motion approval, domain and deployment destination must be confirmed. Nothing has been deployed. |
+
+## Content and publication gates
+
+- [ ] Confirm Seek and extension features, technology stacks, source repositories and release links.
+- [ ] Replace conceptual previews with approved real captures, or keep the conceptual disclosure prominent.
+- [ ] Confirm public biography, contact method and résumé destination.
+- [ ] Review accessibility, reduced-motion behavior and real-device performance.
+- [ ] Calibrate and approve the laptop screen-to-DOM reveal at target sizes.
+- [ ] Obtain final release approval and configure a deployment destination before publication.
+
+See [`PROGRESS.md`](PROGRESS.md) for the checks run and [`FIGMA_IMPLEMENTATION_HANDOFF.md`](FIGMA_IMPLEMENTATION_HANDOFF.md) for the design contract.

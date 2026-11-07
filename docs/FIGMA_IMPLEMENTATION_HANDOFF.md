@@ -2,11 +2,11 @@
 ## Figma → Implementation Handoff v1.0
 
 **Prepared:** 6 November 2026<br>
-**Status:** First-pass visual design complete; content and code-reuse approvals outstanding.<br>
+**Status:** The responsive local implementation and initial motion system are in place. Product evidence, exact motion alignment, full accessibility/device QA, and release content remain open.<br>
 **Figma source of truth:** https://www.figma.com/design/8hd7sFkwoZfQvpt1t2QhOO<br>
 **Motion technique reference:** https://github.com/Jonathan-Jesni/portfolio-ver-2
 
-> This is a design and implementation specification. It does **not** mean the WebGL animations have been coded or tested. Actual application screenshots and final public profile details must be supplied or independently verified before release.
+> The prototype links below describe Figma navigation and visual states; they do not demonstrate GSAP or WebGL animation. An original WebGL scene now exists in the local app, but its exact Figma alignment and target-device performance still need review. Actual product screenshots and final public profile details must be supplied or independently verified before release.
 
 ## 1. Completed Figma work
 
@@ -93,7 +93,7 @@ Use the **Figma variables** as the source of truth; the values above are handoff
 
 ### Motion preservation (highest priority)
 
-The Jonathan Jesni repository is cited as a behavior and technique reference for a **Draco-compressed GLB laptop**, **GSAP + ScrollTrigger** orchestration, **Lenis**, **custom GLSL shader transitions**, **Matter.js skills physics**, and a **pixel-aligned crossfade** into `#projects`. The reference's documented `npm run capture:header` script is not part of this documentation-only repository. Verify reference claims and rights separately before relying on its code or assets.
+The Jonathan Jesni repository is a behavior and technique reference only. This implementation uses original Three.js geometry and GSAP ScrollTrigger; it does not include the reference's code, laptop model, shaders, textures, images or fonts. Lenis and Matter.js are not part of the current app because they are not required for the approved screens. The local `npm run capture:header` workflow is implemented independently and captures this app's own Projects DOM.
 
 The new design must retain the intended visual progression:
 
@@ -142,7 +142,7 @@ tests/e2e/
 
 **Recommended stack:** Next.js + React + TypeScript; GSAP + ScrollTrigger; Three.js + React Three Fiber; Lenis only where justified; Playwright for end-to-end tests. Reuse any already-working tooling only after its permissions, compatibility and baseline are confirmed. The source repository uses handwritten `app/globals.css` rather than Tailwind utilities; avoid layering conflicting styling systems without reason.
 
-For this repository, use the [architecture proposal](ARCHITECTURE_PROPOSAL.md) as the build sequence. Its first deliverable is a semantic, responsive site with working navigation; WebGL and texture capture follow in later milestones. Figma-generated design-context snippets are inspection material, not production source or a reason to add Tailwind.
+The [architecture record](ARCHITECTURE_PROPOSAL.md) describes the app as built, its progressive motion tiers and current alignment measurements. Figma-generated design-context snippets are inspection material, not production source or a reason to add Tailwind.
 
 ## 6. Build milestones and exit criteria
 
@@ -171,4 +171,4 @@ For this repository, use the [architecture proposal](ARCHITECTURE_PROPOSAL.md) a
 
 ## 7. Next action
 
-**Do not begin by asking an agent to rewrite the entire reference repo.** Start with a read-only architecture and rights audit, export the selected Figma tokens, then implement and review the static responsive layout. Only after that should the cinematic scroll system be integrated and validated.
+**Next:** verify actual product details and replace or retain the clearly labeled concept previews, then calibrate the screen/DOM transition against live browser captures. Finish real-device, accessibility and performance reviews before choosing deployment settings. The coordinate values currently visible in KF-02 and KF-03 do not align with each other or the live Projects design frame; use the live DOM as the measured source of truth and preserve the mismatch as an open visual-review item.
