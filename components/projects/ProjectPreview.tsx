@@ -8,6 +8,8 @@ export function ProjectPreview({ kind }: ProjectPreviewProps) {
         <div className="preview-search">Search files...</div>
         <div className="preview-file"><span /> project-spec.md</div>
         <div className="preview-file"><span /> README.md</div>
+        <div className="preview-file"><span /> src/components</div>
+        <div className="preview-file"><span /> presentation.pdf</div>
       </div>
     );
   }
@@ -18,6 +20,8 @@ export function ProjectPreview({ kind }: ProjectPreviewProps) {
       <div className="preview-toggle-row"><span className="preview-toggle" /><span>ENABLED</span></div>
       <p>Automation concept</p>
       <div className="preview-file"><span /> file-part-01.bin</div>
+      <div className="preview-file"><span /> file-part-02.bin</div>
+      <div className="preview-file"><span /> file-part-03.bin</div>
     </div>
   );
 }

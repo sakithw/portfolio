@@ -9,6 +9,7 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test:e2e": "playwright test",
+    "test:visual": "node scripts/verify-visual.mjs",
     "capture:header": "node scripts/capture-header.mjs"
   },
   "dependencies": {
@@ -36,5 +37,8 @@
     "@typescript-eslint/typescript-estree": {
       "minimatch": "11.0.5"
     }
+  },
+  "engines": {
+    "node": "24.x"
   }
 }

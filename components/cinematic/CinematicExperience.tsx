@@ -28,6 +28,7 @@ export function CinematicExperience({ children }: { children: ReactNode }) {
   const stageRef = useRef<HTMLElement>(null);
   const stickyRef = useRef<HTMLDivElement>(null);
   const backdropRef = useRef<HTMLDivElement>(null);
+  const glowRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef<HTMLDivElement>(null);
   const fallbackRef = useRef<HTMLDivElement>(null);
   const lidRef = useRef<HTMLDivElement>(null);
@@ -40,6 +41,11 @@ export function CinematicExperience({ children }: { children: ReactNode }) {
   const handleSceneReady = useCallback((invalidate: () => void) => {
     invalidateSceneRef.current = invalidate;
     setWebglReady(true);
+  }, []);
+  const handleSceneFailure = useCallback(() => {
+    invalidateSceneRef.current = null;
+    setWebglReady(false);
+    setWebglAvailable(false);
   }, []);
 
   useEffect(() => {
@@ -83,6 +89,7 @@ export function CinematicExperience({ children }: { children: ReactNode }) {
       }
       if (handoffRef.current) timeline.fromTo(handoffRef.current, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.16 }, 0.82);
       if (backdropRef.current) timeline.to(backdropRef.current, { autoAlpha: 0, duration: 0.1 }, 0.9);
+      if (glowRef.current) timeline.to(glowRef.current, { autoAlpha: 0, duration: 0.1 }, 0.9);
       if (sceneRef.current) timeline.to(sceneRef.current, { autoAlpha: 0, duration: 0.1 }, 0.91);
       setHandoffOrigin();
     }, sequence);
@@ -101,12 +108,12 @@ export function CinematicExperience({ children }: { children: ReactNode }) {
       <section aria-labelledby="experience-title" className="experience-stage" ref={stageRef}>
         <div className={`experience-stage__sticky${webglReady ? " is-scene-ready" : ""}`} ref={stickyRef}>
           <div className="experience-stage__backdrop" ref={backdropRef} />
-          <div aria-hidden="true" className="experience-stage__glow">
+          <div aria-hidden="true" className="experience-stage__glow" ref={glowRef}>
             <Image alt="" height={345} src="/assets/laptop-bloom.svg" width={454} />
             <Image alt="" height={194} src="/assets/laptop-bloom-center.svg" width={263} />
           </div>
           <div aria-hidden="true" className="experience-canvas" ref={sceneRef}>
-            {webglAvailable && <LaptopScene motion={motionRef} onReady={handleSceneReady} />}
+            {webglAvailable && <LaptopScene motion={motionRef} onContextLost={handleSceneFailure} onReady={handleSceneReady} />}
           </div>
           <div aria-hidden="true" className="experience-fallback" ref={fallbackRef}>
             <div className="experience-laptop__lid" ref={lidRef}>

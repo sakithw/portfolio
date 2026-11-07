@@ -1,8 +1,8 @@
-const skills = ["React", "JavaScript", "C / C++", "GitHub", "Problem solving"];
+const tools = ["Next.js", "TypeScript", "React", "CSS", "Three.js", "GSAP"];
 const journey = [
-  { step: "01 / LEARN", title: "Build the foundations", copy: "University study and the fundamentals behind the tools." },
-  { step: "02 / BUILD", title: "Make useful things", copy: "Real tools, small experiments, and lessons from shipping." },
-  { step: "03 / SHARE", title: "Learn in the open", copy: "Open source, thoughtful feedback, and continuous learning." },
+  { step: "01 / STUDY", title: "Information Technology", copy: "Undergraduate at the University of Moratuwa." },
+  { step: "02 / SEEK", title: "Windows file discovery", copy: "A project named Seek. Its features and release status need source review." },
+  { step: "03 / EXTENSION", title: "Auto Downloader", copy: "A browser extension for repetitive downloads. Implementation details need review." },
 ];
 
 export function AboutSection() {
@@ -19,11 +19,11 @@ export function AboutSection() {
             </p>
           </div>
           <div className="skills-panel" aria-labelledby="skills-heading">
-            <h3 id="skills-heading">CURRENT TOOLS &amp; INTERESTS</h3>
+            <h3 id="skills-heading">TOOLS USED IN THIS PORTFOLIO</h3>
             <div className="skill-list">
-              {skills.map((skill) => <span className="skill-tag" key={skill}>{skill}</span>)}
+              {tools.map((tool) => <span className="skill-tag" key={tool}>{tool}</span>)}
             </div>
-            <p className="skills-note">A snapshot of what I’m exploring. Project details are documented separately.</p>
+            <p className="skills-note">The portfolio stack is listed here; project stacks remain unverified.</p>
           </div>
         </div>
       </section>

@@ -1,16 +1,33 @@
 "use client";
 
 import { RoundedBox } from "@react-three/drei";
-import { Canvas, useFrame } from "@react-three/fiber";
-import { CanvasTexture, Color, Group, MeshBasicMaterial, PerspectiveCamera, SRGBColorSpace, Texture, TextureLoader } from "three";
-import { useEffect, useMemo, useRef, type MutableRefObject } from "react";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { CanvasTexture, Color, Group, MeshBasicMaterial, Object3D, PerspectiveCamera, SRGBColorSpace, Texture, TextureLoader, type InstancedMesh } from "three";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, type MutableRefObject } from "react";
 
 type MotionState = { value: number };
 
 type LaptopSceneProps = {
   motion: MutableRefObject<MotionState>;
   onReady: (invalidate: () => void) => void;
+  onContextLost: () => void;
 };
+
+function ContextLossFallback({ onContextLost }: { onContextLost: () => void }) {
+  const gl = useThree((state) => state.gl);
+
+  useEffect(() => {
+    const canvas = gl.domElement;
+    const handleContextLost = (event: Event) => {
+      event.preventDefault();
+      onContextLost();
+    };
+    canvas.addEventListener("webglcontextlost", handleContextLost);
+    return () => canvas.removeEventListener("webglcontextlost", handleContextLost);
+  }, [gl, onContextLost]);
+
+  return null;
+}
 
 function smoothstep(value: number) {
   const t = Math.max(0, Math.min(1, value));
@@ -57,11 +74,21 @@ function drawScreen(canvas: HTMLCanvasElement, selectedWork: boolean) {
   }
 }
 
-function LaptopModel({ motion, invalidate }: { motion: MutableRefObject<MotionState>; invalidate: () => void }) {
+function LaptopModel({ motion, invalidate, onReady }: {
+  motion: MutableRefObject<MotionState>;
+  invalidate: () => void;
+  onReady: LaptopSceneProps["onReady"];
+}) {
   const root = useRef<Group>(null);
   const lid = useRef<Group>(null);
   const screenMaterial = useRef<MeshBasicMaterial>(null);
+  const keyboard = useRef<InstancedMesh>(null);
   const capturedTexture = useRef<Texture | null>(null);
+  const keyPositions = useMemo(() => Array.from({ length: 52 }, (_, index) => {
+    const row = Math.floor(index / 13);
+    const column = index % 13;
+    return [-1.39 + column * 0.232, 0.005, -0.55 + row * 0.18] as const;
+  }), []);
   const screenCanvas = useMemo(() => {
     const canvas = document.createElement("canvas");
     canvas.width = 1440;
@@ -76,25 +103,53 @@ function LaptopModel({ motion, invalidate }: { motion: MutableRefObject<MotionSt
     return texture;
   }, [screenCanvas]);
 
+  useLayoutEffect(() => {
+    const mesh = keyboard.current;
+    if (!mesh) return;
+    const key = new Object3D();
+    keyPositions.forEach(([x, y, z], index) => {
+      key.position.set(x, y, z);
+      key.updateMatrix();
+      mesh.setMatrixAt(index, key.matrix);
+    });
+    mesh.instanceMatrix.needsUpdate = true;
+  }, [keyPositions]);
+
   useEffect(() => {
     let disposed = false;
     const textureLoader = new TextureLoader();
-    textureLoader.load("/assets/projects-header.png", (texture) => {
-      if (disposed) {
-        texture.dispose();
-        return;
+    const markReady = () => {
+      if (!disposed) {
+        invalidate();
+        onReady(invalidate);
       }
-      texture.colorSpace = SRGBColorSpace;
-      texture.anisotropy = 4;
-      capturedTexture.current = texture;
-      invalidate();
-    });
+    };
+    textureLoader.load(
+      "/assets/projects-header.png",
+      (texture) => {
+        if (disposed) {
+          texture.dispose();
+          return;
+        }
+        texture.colorSpace = SRGBColorSpace;
+        texture.anisotropy = 4;
+        capturedTexture.current = texture;
+        markReady();
+      },
+      undefined,
+      () => {
+        if (disposed) return;
+        drawScreen(screenCanvas, true);
+        screenTexture.needsUpdate = true;
+        markReady();
+      },
+    );
     return () => {
       disposed = true;
       screenTexture.dispose();
       capturedTexture.current?.dispose();
     };
-  }, [invalidate, screenTexture]);
+  }, [invalidate, onReady, screenCanvas, screenTexture]);
 
   useFrame(({ camera }) => {
     const progress = motion.current.value;
@@ -132,14 +187,10 @@ function LaptopModel({ motion, invalidate }: { motion: MutableRefObject<MotionSt
         <boxGeometry args={[0.92, 0.018, 0.55]} />
         <meshStandardMaterial color="#354342" metalness={0.2} roughness={0.6} />
       </mesh>
-      {Array.from({ length: 4 }, (_, row) =>
-        Array.from({ length: 13 }, (_, column) => (
-          <mesh key={`${row}-${column}`} position={[-1.39 + column * 0.232, 0.005, -0.55 + row * 0.18]}>
-            <boxGeometry args={[0.17, 0.035, 0.115]} />
-            <meshStandardMaterial color="#64736e" metalness={0.35} roughness={0.45} />
-          </mesh>
-        )),
-      )}
+      <instancedMesh args={[undefined, undefined, keyPositions.length]} ref={keyboard}>
+        <boxGeometry args={[0.17, 0.035, 0.115]} />
+        <meshStandardMaterial color="#64736e" metalness={0.35} roughness={0.45} />
+      </instancedMesh>
       <mesh position={[0, -0.08, -0.96]} rotation={[Math.PI / 2, 0, 0]}>
         <cylinderGeometry args={[0.055, 0.055, 3.24, 20]} />
         <meshStandardMaterial color="#4e625e" metalness={0.7} roughness={0.28} />
@@ -157,25 +208,27 @@ function LaptopModel({ motion, invalidate }: { motion: MutableRefObject<MotionSt
   );
 }
 
-export default function LaptopScene({ motion, onReady }: LaptopSceneProps) {
+export default function LaptopScene({ motion, onReady, onContextLost }: LaptopSceneProps) {
   const invalidateRef = useRef<() => void>(() => undefined);
+  const invalidate = useCallback(() => invalidateRef.current(), []);
 
   return (
     <Canvas
       camera={{ fov: 36, near: 0.1, far: 50, position: [0, 1.7, 5.8] }}
       dpr={[1, 1.5]}
+      fallback={null}
       frameloop="demand"
       gl={{ alpha: true, antialias: true, powerPreference: "low-power", stencil: false }}
       onCreated={({ gl, invalidate }) => {
         gl.setClearColor(new Color("#0a1011"), 0);
         invalidateRef.current = invalidate;
-        onReady(invalidate);
       }}
     >
       <ambientLight intensity={1.65} />
       <directionalLight color="#e6f1d8" intensity={2.2} position={[4, 5, 5]} />
       <pointLight color="#d4f29a" distance={9} intensity={18} position={[-3, 2, 1]} />
-      <LaptopModel invalidate={() => invalidateRef.current()} motion={motion} />
+      <ContextLossFallback onContextLost={onContextLost} />
+      <LaptopModel invalidate={invalidate} motion={motion} onReady={onReady} />
     </Canvas>
   );
 }

@@ -22,6 +22,79 @@ test("command palette opens with the keyboard, filters, and navigates", async ({
   await expect(page).toHaveURL(/\/projects\/auto-downloader$/);
 });
 
+test("command palette closes with Escape and returns focus to its trigger", async ({ page, isMobile }) => {
+  test.skip(isMobile, "The palette trigger is not part of the mobile navigation layout.");
+  await page.goto("/");
+  const trigger = page.getByRole("button", { name: "Open command palette" });
+  await trigger.click();
+
+  const dialog = page.getByRole("dialog", { name: "Find your way around." });
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(dialog).not.toBeVisible();
+  await expect(trigger).toBeFocused();
+});
+
+test("skip link is the first keyboard stop and reaches the main content", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await page.keyboard.press("Tab");
+
+  const skipLink = page.getByRole("link", { name: "Skip to content" });
+  await expect(skipLink).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/#main-content$/);
+});
+
+test("reduced motion keeps semantic Projects available without loading a WebGL scene", async ({ page, isMobile }) => {
+  test.skip(isMobile, "Desktop reduced-motion behavior is checked in the desktop browser project.");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+
+  await expect(page.locator(".experience-stage")).toBeHidden();
+  await expect(page.locator(".experience-canvas canvas")).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Selected work" })).toBeVisible();
+  await expect(page.getByRole("link", { name: /seek/i })).toBeVisible();
+});
+
+test("unsupported WebGL uses the CSS laptop fallback and keeps Projects usable", async ({ page, isMobile }) => {
+  test.skip(isMobile, "WebGL fallback behavior is checked in the desktop browser project.");
+  await page.addInitScript(`
+    const getContext = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function(contextType, ...args) {
+      if (["webgl", "webgl2", "experimental-webgl"].includes(String(contextType))) return null;
+      return getContext.apply(this, [contextType, ...args]);
+    };
+  `);
+  await page.goto("/");
+
+  await expect(page.locator(".experience-canvas canvas")).toHaveCount(0);
+  await expect(page.locator(".experience-fallback")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Selected work" })).toBeVisible();
+  await expect(page.getByRole("link", { name: /seek/i })).toBeVisible();
+});
+
+test("WebGL context loss switches to the accessible static laptop fallback", async ({ page, isMobile }) => {
+  test.skip(isMobile, "The cinematic WebGL scene only runs on large fine-pointer viewports.");
+  await page.goto("/");
+  const stage = page.locator(".experience-stage__sticky");
+  await expect(stage).toHaveClass(/is-scene-ready/);
+
+  const canLoseContext = await page.locator(".experience-canvas canvas").evaluate((canvas: HTMLCanvasElement) => {
+    const context = canvas.getContext("webgl2") ?? canvas.getContext("webgl");
+    const extension = context?.getExtension("WEBGL_lose_context");
+    if (!extension) return false;
+    extension.loseContext();
+    return true;
+  });
+  test.skip(!canLoseContext, "The browser does not expose WEBGL_lose_context.");
+
+  await expect(stage).not.toHaveClass(/is-scene-ready/);
+  await expect(page.locator(".experience-canvas canvas")).toHaveCount(0);
+  await expect(page.locator(".experience-fallback")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Selected work" })).toBeVisible();
+});
+
 test("mobile navigation opens, navigates, and closes", async ({ page, isMobile }) => {
   test.skip(!isMobile, "Mobile navigation is checked on the mobile viewport.");
   await page.goto("/");

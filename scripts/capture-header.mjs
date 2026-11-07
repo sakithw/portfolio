@@ -41,12 +41,41 @@ try {
 
   const geometry = await page.locator("#projects").evaluate((section) => {
     const heading = section.querySelector(".projects-intro__title-row h2");
+    const marker = section.querySelector(".projects-intro .section-marker");
+    const eyebrowMarker = section.querySelector(".projects-intro__eyebrow-marker");
+    const eyebrow = section.querySelector(".projects-intro > .eyebrow");
+    const description = section.querySelector(".projects-intro__description");
+    const count = section.querySelector(".projects-intro__count");
+    const divider = section.querySelector(".projects-intro__title-row");
+    const firstCard = section.querySelector(".project-card");
+    const secondCard = section.querySelectorAll(".project-card")[1];
     if (!heading) throw new Error("The selected work heading is missing.");
-    const headingRect = heading.getBoundingClientRect();
+    const rect = (element) => {
+      if (!element) return null;
+      const { x, y, width, height } = element.getBoundingClientRect();
+      return { x, y, width, height };
+    };
+    const headingStyle = getComputedStyle(heading);
     const sectionRect = section.getBoundingClientRect();
     return {
-      heading: heading.textContent?.replace(/\s+/g, " ").trim() ?? "",
-      headingBox: { x: headingRect.x, y: headingRect.y, width: headingRect.width, height: headingRect.height },
+      heading: heading.innerText.replace(/\s+/g, " ").trim(),
+      markerBox: rect(marker),
+      eyebrowMarkerBox: rect(eyebrowMarker),
+      eyebrowBox: rect(eyebrow),
+      headingBox: rect(heading),
+      headingStyle: {
+        fontFamily: headingStyle.fontFamily,
+        fontSize: headingStyle.fontSize,
+        fontWeight: headingStyle.fontWeight,
+        lineHeight: headingStyle.lineHeight,
+        letterSpacing: headingStyle.letterSpacing,
+      },
+      descriptionBox: rect(description),
+      countBox: rect(count),
+      dividerBox: rect(divider),
+      firstCardBox: rect(firstCard),
+      secondCardBox: rect(secondCard),
+      dividerY: divider ? divider.getBoundingClientRect().bottom : null,
       sectionTop: sectionRect.top,
     };
   });
@@ -54,7 +83,7 @@ try {
   if (Math.abs(geometry.sectionTop) > 1) throw new Error(`Projects should begin at the viewport top; found ${geometry.sectionTop}px.`);
   await page.screenshot({ path: imagePath, type: "png", animations: "disabled" });
   const imageHash = createHash("sha256").update(await readFile(imagePath)).digest("hex");
-  await writeFile(metadataPath, `${JSON.stringify({ viewport, ...geometry, imageHash }, null, 2)}\n`, "utf8");
+  await writeFile(metadataPath, `${JSON.stringify({ viewport, deviceScaleFactor: 1, ...geometry, imageHash }, null, 2)}\n`, "utf8");
   console.log(`Captured ${imagePath} at ${viewport.width}×${viewport.height}.`);
   console.log(`Projects heading at x=${geometry.headingBox.x}, y=${geometry.headingBox.y}; SHA-256 ${imageHash}.`);
 } finally {
