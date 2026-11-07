@@ -37,6 +37,7 @@ The visual reference was not copied. Decorative SVGs come from the user's Figma 
 | `npm run test:e2e` | 8 passed, 2 expected viewport-condition skips; desktop and mobile Chromium projects |
 | Responsive overflow sweep | Passed at 320, 360, 390, 768, 834, 1024, 1280 and 1440px |
 | `npm run capture:header` | Passed at 1440×900; screenshot and metadata regenerated |
+| Production HTTP smoke check | Home, Seek and Auto Downloader routes each returned HTTP 200 |
 
 Playwright's Chromium download timed out, so local browser checks use the installed Chrome executable. The checks do not substitute for iOS/Android hardware, Safari/Firefox, screen-reader and contrast reviews, WebGL context-loss testing, or performance checks on low-power devices. Playwright logs a `THREE.Clock` deprecation warning from the rendering dependency path; it does not fail the browser suite.
 
