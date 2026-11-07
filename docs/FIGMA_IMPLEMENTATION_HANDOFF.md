@@ -2,11 +2,11 @@
 ## Figma → Implementation Handoff v1.0
 
 **Prepared:** 6 November 2026<br>
-**Status:** The responsive local implementation and initial motion system are in place. Product evidence, exact motion alignment, full accessibility/device QA, and release content remain open.<br>
+**Status:** Responsive layouts and the desktop laptop-to-Projects handoff have been calibrated against the inspected Figma frames and verified in local Chromium. Product evidence, assistive-technology and real-device review, and release approval remain open.<br>
 **Figma source of truth:** https://www.figma.com/design/8hd7sFkwoZfQvpt1t2QhOO<br>
 **Motion technique reference:** https://github.com/Jonathan-Jesni/portfolio-ver-2
 
-> The prototype links below describe Figma navigation and visual states; they do not demonstrate GSAP or WebGL animation. An original WebGL scene now exists in the local app, but its exact Figma alignment and target-device performance still need review. Actual product screenshots and final public profile details must be supplied or independently verified before release.
+> The prototype links below describe Figma navigation and visual states; they do not demonstrate GSAP or WebGL animation. The connected motion-context inspection returned no timed tracks for the storyboard frames. The local GSAP/Three.js sequence is implemented independently from those visual guides. Actual product screenshots and final public profile details must be supplied or independently verified before release.
 
 ## 1. Completed Figma work
 
@@ -45,20 +45,39 @@ The desktop prototype includes a command-palette design frame. These screen-to-s
 | `color/bg/hover` | `#253436` | Selected/hover UI |
 | `color/text/primary` | `#F4F6F0` | Primary heading and labels |
 | `color/text/secondary` | `#A6B5B0` | Reading text |
-| `color/text/subdued` | `#72827D` | Hints and annotations (test contrast) |
+| `color/text/subdued` | `#72827D` | Figma handoff value for hints and annotations |
 | `color/accent/lime` | `#D4F29A` | Key CTA and focus accent |
 | `color/accent/mint` | `#9FD2BA` | Secondary active/positive accents |
 | `color/accent/warm` | `#E9AA8A` | Rare warm highlight |
 | `color/border/subtle` | `#293738` | Quiet separators |
 | `color/border/strong` | `#4E625E` | Interactive boundaries |
 
-Use the **Figma variables** as the source of truth; the values above are handoff snapshots, not a substitute for exported tokens. The connected tool returned bindings for inspected nodes, but a complete variable and text-style export still belongs to the implementation milestone.
+The inspected Figma handoff lists subdued text as `#72827D`. The implementation uses `#758580`, a subtle lift that measures 4.56:1 against the `#121A1B` panel and clears WCAG AA for the small project metadata text. The connected tool returned bindings for inspected nodes; a full variable and text-style export has not been performed, so treat this table as the inspected handoff snapshot rather than a generated token package.
 
 **Typography:** DM Sans for display, headings and body; IBM Plex Mono for technical metadata and command/navigation labels. The design system includes eleven text styles. Use `next/font` or another equivalent locally optimized loading strategy. Don't bundle or distribute font files separately without confirming the font license.
 
 **Spacing scale:** `4, 8, 12, 16, 24, 32, 48, 64, 96px`. **Radii:** `8, 14, 24px`, plus pill radius. Use CSS variables generated from Figma values.
 
 **Design references:** 1440px desktop, 834px tablet, 390px mobile. These are target artboard widths—not rigid browser breakpoints. Choose CSS breakpoints after testing intermediate widths (320, 360, 768, 1024, 1280px).
+
+## 2.1 Final measured layout and motion calibration
+
+The live final Projects frame is `5:85` at 1440×900 and is the layout authority. Storyboard frames `7:31` (KF-02) and `7:42` (KF-03) guide the animation only: their Projects heading origins differ from each other and from the final frame, so those positions are not used as final DOM coordinates.
+
+| Final Projects element | Figma target at 1440×900 | Verified local browser |
+| --- | ---: | ---: |
+| Eyebrow marker | x=80, y=155, 26×2 | x=80, y=155, 26×2 |
+| Accent bar | x=75, y=167, 86×5 | x=75, y=167, 86×5 |
+| Eyebrow | x=75, y=188, IBM Plex Mono 13px | x=75, y=188 |
+| Heading | x=73, y=229, width 950, DM Sans Bold 104px | x=73, y=228.8, width 950 |
+| Description | x=79, y=476, DM Sans 19px | x=79, y=475.7 |
+| Case-study count | x=1089, y=430, Mono 13px | x=1088.6, y=429.8 |
+| Divider | y=533, width 1286 | y=533, width 1286 |
+| First / second card | x=77 / 728, y=556, height 251 | x=77 / 727.5, y=556, height 251 |
+
+The capture workflow stores the full measured boxes and image hash in `public/assets/projects-header.json`; the current screenshot hash is `818bd59261cd6523ced8040654544ccf1168e8754f0054d437c55c913416101f`. Regenerate it with `npm run capture:header` after Projects typography or layout changes.
+
+The desktop/tablet/mobile hero was inspected at 1440×900, 834×1112 and 390×844. The production visual sweep also checks 1280×800 DPR 2, 1600×900 DPR 1.5, 320×740 DPR 2 and all three reference artboards at their listed DPRs. The laptop-to-DOM heading mirror remained within 0.75 CSS pixels at scroll samples 0.82, 0.91, 0.98 and 1.0; the scene, backdrop and bloom all reach zero opacity at the endpoint. This validates sampled geometry and layer state in Chromium, not continuous motion feel on physical devices.
 
 ## 3. Content architecture
 
@@ -171,4 +190,4 @@ The [architecture record](ARCHITECTURE_PROPOSAL.md) describes the app as built, 
 
 ## 7. Next action
 
-**Next:** verify actual product details and replace or retain the clearly labeled concept previews, then calibrate the screen/DOM transition against live browser captures. Finish real-device, accessibility and performance reviews before choosing deployment settings. The coordinate values currently visible in KF-02 and KF-03 do not align with each other or the live Projects design frame; use the live DOM as the measured source of truth and preserve the mismatch as an open visual-review item.
+**Next:** verify project features, stacks, repositories, release URLs and screenshots from their source projects. Complete screen-reader and real-device/browser reviews, then obtain owner approval before publication. The desktop transition is aligned and its static checkpoints pass locally; continuous performance on low-power devices and Safari/Firefox remains unverified. See [`PROGRESS.md`](PROGRESS.md) for the latest release checks and [`VERCEL_DEPLOYMENT.md`](VERCEL_DEPLOYMENT.md) for local deployment preparation. No Vercel account has been connected and nothing has been deployed.

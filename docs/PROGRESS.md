@@ -1,31 +1,25 @@
-﻿# Implementation progress
+# Implementation progress
 
 - Updated: 7 November 2026
 - Branch: `main`
-- State: Local implementation is committed after final review; no deployment has been made.
+- Publication state: local work only; nothing has been pushed or deployed.
 
-## What was inspected
+## Figma and implementation review
 
-- Read `AGENTS.md`, `README.md`, `docs/ROADMAP.md`, and the original `docs/FIGMA_IMPLEMENTATION_HANDOFF.md` before moving beyond repository setup.
-- Used the connected Figma file `8hd7sFkwoZfQvpt1t2QhOO` to inspect the design system (`3:48`), desktop hero and Projects/content frames (`5:3`, `5:85`, `6:35`, `6:92`, `6:135`), mobile (`11:3`, `11:26`, `11:51`), tablet and reduced-motion frames (`13:9`, `13:121`), and motion acceptance/keyframes (`7:31`, `7:42`, `7:55`).
-- Confirmed the Figma prototype demonstrates page navigation rather than WebGL/GSAP behavior. App preview illustrations are concept artwork, not verified product captures.
-- Inspected the repository's existing documentation-only baseline and kept the source and media implementation independent from Jonathan Jesni's reference portfolio.
+- Re-read `AGENTS.md`, `README.md`, `docs/ROADMAP.md`, `docs/ARCHITECTURE_PROPOSAL.md`, and this handoff before release refinement.
+- Inspected the connected Figma design system (`3:48`), desktop hero and final Projects (`5:3`, `5:85`), related desktop screens (`6:35`, `6:92`, `6:135`), mobile (`11:3`, `11:26`, `11:51`), tablet/reduced-motion (`13:9`, `13:121`), and motion keyframes (`7:31`, `7:42`, `7:55`).
+- The prototype shows navigation between Figma frames, not WebGL or GSAP. Figma motion-context inspection returned no timed tracks; local motion timing remains an original implementation guided by storyboards.
+- KF-02 and KF-03 show different Projects-heading coordinates. The final Projects frame is the layout authority. Desktop, tablet, mobile and several intermediate DPR cases were compared with production browser captures.
 
-## Architecture and why it fits
+## Architecture and calibration
 
-- Next.js App Router with React and TypeScript provides static semantic page content and prerendered project routes. Core reading and navigation remain available if the 3D layer is absent.
-- Shared responsive React components implement navigation, project cards, sections and the command palette. Handwritten CSS custom properties map cleanly to the Figma tokens and avoid an unnecessary styling framework.
-- GSAP ScrollTrigger maps scroll position to an original Three.js / React Three Fiber laptop lid and camera. The laptop is made from original geometry. After camera push-in, the laptop screen uses a screenshot of the real Projects DOM; the canvas fades and the same DOM remains in document flow.
-- The canvas only runs for large, fine-pointer, non-reduced-motion contexts. Mobile, tablet, reduced-motion and WebGL-unavailable paths retain the same HTML content. No extra smooth-scroll or physics library was added without a clear need.
-- `npm run capture:header` regenerates the 1440×900 DOM screenshot and JSON measurements/hash so approved heading changes can be calibrated against the current page rather than a stale image.
-
-## Figma alignment and open information
-
-The measured local Projects heading is x=77, y=231, compared with x=73, y=229 in the live Figma Projects frame. That is a 4px horizontal and 2px vertical offset to tune before claiming pixel alignment. The motion handoff itself also disagrees: KF-02 places the heading at x=105, y=333 and KF-03 at x=73, y=278, neither matching the final Projects frame. Browser-based measurement of the live DOM is the implementation reference; visual review of the scroll transition is still required.
-
-Release content remains incomplete. The actual feature sets, technology stacks, source links, release URLs and screenshots for Seek and Auto Downloader are unverified. The portfolio owner must confirm final biography, public contact and résumé choices. No invented product claims or metrics were added. Concept UI is visibly labeled as concept artwork.
-
-The visual reference was not copied. Decorative SVGs come from the user's Figma file. DM Sans and IBM Plex Mono come from local Fontsource packages with OFL-1.1. Current direct dependency versions are pinned in `package.json`; the present npm audit reports no known vulnerabilities.
+- Semantic Next.js/React/TypeScript pages remain readable and navigable without WebGL. Project pages are statically generated from local typed data.
+- GSAP ScrollTrigger maps document scroll to the original Three.js laptop lid and camera. A current screenshot of the real Projects DOM appears on the laptop screen; the live DOM remains the accessible source of text and links.
+- The final Projects heading measures x=73, y=228.8, width=950 at 1440×900, matching Figma x=73, y=229 within 0.3 CSS px. Marker, accent, eyebrow, count, divider and card geometry also pass the visual assertions.
+- Across handoff samples 0.82, 0.91, 0.98 and 1.0, the live heading and mirrored texture heading stay within 0.75 CSS px. The canvas, backdrop and bloom fully fade at the endpoint; no residual bloom remains.
+- `npm run capture:header` regenerated `public/assets/projects-header.png` and `public/assets/projects-header.json` at 1440×900. SHA-256: `818bd59261cd6523ced8040654544ccf1168e8754f0054d437c55c913416101f`.
+- Three.js keyboard geometry is instanced; captured textures are disposed; a WebGL context-loss event unmounts the scene and reveals the static fallback. Reduced-motion, touch and narrow-screen layouts omit the cinematic canvas.
+- Project copy remains conservative: Seek is identified as a Windows file-discovery project; Auto Downloader as a browser extension for repetitive downloads. Feature lists, current status, technical stacks, repositories, release links and real screenshots still need source verification. The interface labels all UI illustrations as concepts.
 
 ## Verification
 
@@ -33,19 +27,26 @@ The visual reference was not copied. Decorative SVGs come from the user's Figma 
 | --- | --- |
 | `npm run lint` | Passed |
 | `npm run typecheck` | Passed |
-| `npm run build` | Passed; home and both project pages prerender |
-| `npm run test:e2e` | 8 passed, 2 expected viewport-condition skips; desktop and mobile Chromium projects |
-| Responsive overflow sweep | Passed at 320, 360, 390, 768, 834, 1024, 1280 and 1440px |
-| `npm run capture:header` | Passed at 1440×900; screenshot and metadata regenerated |
-| Production HTTP smoke check | Home, Seek and Auto Downloader routes each returned HTTP 200 |
+| `npm run test:e2e -- --workers=4` | 14 passed, 6 expected viewport-specific skips against the production build in desktop and mobile Chromium |
+| `npm run test:visual` | Passed against production at 1440×900 DPR 1, 1280×800 DPR 2, 1600×900 DPR 1.5, 834×1112 DPR 2, 390×844 DPR 3 and 320×740 DPR 2 |
+| `npm run capture:header` | Passed; current screenshot and measured metadata regenerated |
+| `npm run build` | Passed; home, favicon and both project routes are prerendered |
+| Production route smoke | `/`, `/projects/seek`, `/projects/auto-downloader` and `/icon.svg` returned HTTP 200 with expected content |
+| `npm audit --audit-level=moderate` | Passed; zero known vulnerabilities |
+| Lighthouse, desktop | Performance 100, accessibility 100, best practices 100, SEO 100; FCP/LCP 0.2s, TBT 60ms, CLS 0.016 |
+| Lighthouse, mobile | Performance 99, accessibility 100, best practices 100, SEO 100; FCP/LCP 0.8s, TBT 90ms, CLS 0.002 |
 
-Playwright's Chromium download timed out, so local browser checks use the installed Chrome executable. The checks do not substitute for iOS/Android hardware, Safari/Firefox, screen-reader and contrast reviews, WebGL context-loss testing, or performance checks on low-power devices. Playwright logs a `THREE.Clock` deprecation warning from the rendering dependency path; it does not fail the browser suite.
+Browser checks used installed Chrome and local optimized production output. Lighthouse ran through temporary `npx` use; it was not added as a dependency. Lab scores are not field Core Web Vitals. Screenshots and reports are in ignored `test-results/`.
 
-## Next work
+## Remaining release blockers
 
-1. Verify project details and replace concept previews with approved product captures when available.
-2. Calibrate and review the laptop-to-Projects transition at reference and intermediate desktop sizes.
-3. Complete keyboard/screen-reader, contrast, real mobile, browser compatibility and low-power performance reviews.
-4. Confirm public contact/profile content and only then prepare and approve release configuration.
+1. Verify project behavior, implementation status, stacks, source repositories, release URLs and screenshots against the actual projects.
+2. Confirm final public biography, contact method and résumé destination.
+3. Review with screen readers, Safari/Firefox, physical mobile devices and low-power hardware; judge continuous motion feel on target hardware.
+4. Obtain final owner approval before connecting Vercel, pushing, adding a domain or deploying.
 
-No site has been deployed and no domain or repository-visibility setting has been changed.
+Vercel's project setup is documented in [`VERCEL_DEPLOYMENT.md`](VERCEL_DEPLOYMENT.md). Node.js `24.x` is declared as the local/deployment engine. No Vercel account, project, environment variable, domain or repository setting was changed.
+
+## Local commits
+
+- Implementation/refinement: `d50e698` (`Calibrate cinematic Projects handoff`).

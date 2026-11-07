@@ -18,7 +18,7 @@ The [architecture record](docs/ARCHITECTURE_PROPOSAL.md) describes the implement
 
 ## Run locally
 
-Requirements: Node.js 24 or a compatible supported release and npm.
+Requirements: Node.js 24.x and npm. The supported runtime is recorded in `package.json` and `package-lock.json`.
 
 ```bash
 npm install
@@ -31,14 +31,18 @@ Useful checks:
 npm run lint
 npm run typecheck
 npm run test:e2e
+npm run test:visual
 npm run build
+npm audit --audit-level=moderate
 ```
 
-To regenerate the laptop screen capture, start the dev server in one terminal, then run `npm run capture:header` in another. It updates `public/assets/projects-header.png` and its measured geometry/hash in `public/assets/projects-header.json` at a 1440 × 900 viewport.
+To regenerate the laptop screen capture, start the dev server in one terminal, then run `npm run capture:header` in another. It updates `public/assets/projects-header.png` and its measured geometry/hash in `public/assets/projects-header.json` at a 1440 × 900 viewport. Run `npm run test:visual` with the site running to compare Figma coordinates and the handoff across desktop, tablet, mobile and multiple device pixel ratios.
 
 ## Implementation
 
 The app uses Next.js App Router, React and TypeScript with handwritten CSS tokens and responsive components. Static semantic content and project routes remain available without WebGL. GSAP ScrollTrigger drives a custom Three.js / React Three Fiber laptop scene on capable desktop devices; ordinary HTML remains the source of truth for Projects. Details are in the [architecture record](docs/ARCHITECTURE_PROPOSAL.md).
+
+Vercel setup is documented in [`docs/VERCEL_DEPLOYMENT.md`](docs/VERCEL_DEPLOYMENT.md). The project uses the standard Next.js preset and package scripts; no deployment has been created or connected.
 
 ## Creative reference and reuse
 
