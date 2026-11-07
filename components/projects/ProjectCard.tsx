@@ -9,7 +9,7 @@ export function ProjectCard({ project, index }: { project: PortfolioProject; ind
     <Link className="project-card" href={`/projects/${project.slug}`}>
       <div className="project-card__preview">
         <ProjectPreview kind={kind} />
-        <span className="project-card__concept-label">CONCEPT UI · NOT AN APP SCREENSHOT</span>
+        <span className="project-card__concept-label">{project.previewDisclosure}</span>
       </div>
       <div className="project-card__body">
         <p className="eyebrow">{String(index + 1).padStart(2, "0")} / {project.category}</p>

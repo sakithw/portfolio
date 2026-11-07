@@ -8,7 +8,8 @@
     "start": "next start --hostname 127.0.0.1",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test:e2e": "playwright test",
+    "test:e2e": "playwright test --project=desktop-chromium --project=mobile-chromium",
+    "test:browser-matrix": "playwright test",
     "test:visual": "node scripts/verify-visual.mjs",
     "capture:header": "node scripts/capture-header.mjs"
   },

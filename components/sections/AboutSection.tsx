@@ -1,8 +1,8 @@
 const tools = ["Next.js", "TypeScript", "React", "CSS", "Three.js", "GSAP"];
 const journey = [
-  { step: "01 / STUDY", title: "Information Technology", copy: "Undergraduate at the University of Moratuwa." },
-  { step: "02 / SEEK", title: "Windows file discovery", copy: "A project named Seek. Its features and release status need source review." },
-  { step: "03 / EXTENSION", title: "Auto Downloader", copy: "A browser extension for repetitive downloads. Implementation details need review." },
+  { step: "01 / STUDY", title: "BSc (Hons) Information Technology", copy: "Pursuing the degree at the University of Moratuwa, Sri Lanka." },
+  { step: "02 / SEEK", title: "Windows file search", copy: "A local-first Windows 11 app with Everything filename search and opt-in local content indexing." },
+  { step: "03 / EXTENSION", title: "Auto Downloader", copy: "A released Chrome extension that attempts one guarded click on a manually opened supported file page." },
 ];
 
 export function AboutSection() {
@@ -14,8 +14,8 @@ export function AboutSection() {
             <p className="eyebrow">A PERSON BEHIND THE PIXELS</p>
             <h2 id="about-heading">Curious.<br />Hands-on.<br /><span>Always building.</span></h2>
             <p className="about-copy__description">
-              I’m an Information Technology undergraduate at the <strong>University of Moratuwa</strong>.
-              I learn by turning ideas into software people can use.
+              I’m pursuing a BSc (Hons) in Information Technology at the <strong>University of Moratuwa, Sri Lanka</strong>.
+              I learn through hands-on projects and by turning concepts into practical software.
             </p>
           </div>
           <div className="skills-panel" aria-labelledby="skills-heading">
@@ -23,7 +23,7 @@ export function AboutSection() {
             <div className="skill-list">
               {tools.map((tool) => <span className="skill-tag" key={tool}>{tool}</span>)}
             </div>
-            <p className="skills-note">The portfolio stack is listed here; project stacks remain unverified.</p>
+            <p className="skills-note">Portfolio technologies; project technologies are listed on their detail pages.</p>
           </div>
         </div>
       </section>

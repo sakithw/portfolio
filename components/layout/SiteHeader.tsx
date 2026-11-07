@@ -23,11 +23,13 @@ export function SiteHeader() {
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const paletteTriggerRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
+        if (document.activeElement === document.body) paletteTriggerRef.current?.focus({ preventScroll: true });
         setPaletteOpen(true);
       }
       if (event.key === "Escape" && menuOpen) {
@@ -70,7 +72,16 @@ export function SiteHeader() {
           ))}
         </nav>
         <div className="header-actions">
-          <button aria-label="Open command palette" className="palette-trigger" onClick={() => setPaletteOpen(true)} type="button">
+          <button
+            aria-label="Open command palette"
+            className="palette-trigger"
+            onClick={() => {
+              paletteTriggerRef.current?.focus({ preventScroll: true });
+              setPaletteOpen(true);
+            }}
+            ref={paletteTriggerRef}
+            type="button"
+          >
             <span>CTRL</span> K
           </button>
           <a className="header-github" href="https://github.com/sakithw" rel="noreferrer" target="_blank">

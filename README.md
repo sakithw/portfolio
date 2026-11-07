@@ -2,7 +2,7 @@
 
 An original, immersive developer portfolio by Sakith Wijesinghe.
 
-**Status:** Responsive portfolio and original cinematic laptop transition implemented locally. The site is not yet ready to publish: project evidence, release URLs, final biography/contact details, and release approval remain open.
+**Status:** Responsive portfolio and original cinematic laptop transition implemented locally. Project claims have been checked against local project sources and public GitHub release metadata. Seek remains an unpublished local preview without a public source/release link; Auto Downloader has a public v1.0.0 release. Final owner review items are listed in [docs/RELEASE_APPROVAL_CHECKLIST.md](docs/RELEASE_APPROVAL_CHECKLIST.md).
 
 ## Design source of truth
 
@@ -21,7 +21,7 @@ The [architecture record](docs/ARCHITECTURE_PROPOSAL.md) describes the implement
 Requirements: Node.js 24.x and npm. The supported runtime is recorded in `package.json` and `package-lock.json`.
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
@@ -30,7 +30,9 @@ Useful checks:
 ```bash
 npm run lint
 npm run typecheck
+npx playwright install chromium firefox webkit
 npm run test:e2e
+npm run test:browser-matrix
 npm run test:visual
 npm run build
 npm audit --audit-level=moderate

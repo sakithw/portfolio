@@ -12,22 +12,22 @@
 | Phase | Status | Evidence / remaining work |
 | --- | --- | --- |
 | 1 — Architecture and scaffold | **Complete** | Next.js App Router, TypeScript, local fonts, CSS tokens, project routes, Node 24 engine, lint/typecheck/build scripts. |
-| 2 — Responsive accessible UI | **Complete for local Chromium** | Desktop, tablet and mobile layouts; semantic sections; functional navigation and command palette. The responsive sweep covers 320–1600px and 6 viewport/DPR cases; Lighthouse accessibility is 100 on desktop and mobile. Assistive technology and physical devices still need human review. |
-| 3 — Original cinematic scene | **Implemented and locally calibrated** | Original geometry laptop, GSAP ScrollTrigger, measured DOM texture, instanced keyboard, resource disposal and context-loss fallback. Sampled transitions and endpoint pass in Chromium; low-power and cross-browser feel need device review. No Jonathan Jesni code or assets were reused. |
-| 4 — Laptop-to-Projects handoff | **Complete for tested Chromium sizes** | Capture hash and geometry are current. Figma final Projects geometry matches within the visual test tolerances; mirrored heading alignment stays within 0.75 CSS pixels at four transition samples. KF-02/KF-03 remain storyboard guidance because their positions disagree with the final frame. |
-| 5 — Interactions and polish | **Complete for local implementation** | Command palette, keyboard focus return, skip link, mobile menu, project routes, reduced-motion, unsupported-WebGL and context-loss fallbacks pass E2E checks. Project previews remain disclosed concept art; unverified claims were removed. |
-| 6 — Quality and device checks | **Automated local checks complete** | Lint, TypeScript, production build, 14 Playwright checks, 6 viewport-specific skips, visual/DPR sweep, npm audit and local Lighthouse pass. Physical iOS/Android, Safari/Firefox and screen-reader review remain open. |
-| 7 — Release preparation | **Prepared locally; publication gated** | Vercel Node 24 configuration and deployment guide are ready. Production routes return HTTP 200. Do not connect, push or deploy until product evidence, public profile/contact content and owner approval are confirmed. |
+| 2 — Responsive accessible UI | **Automated browser checks complete** | Desktop and mobile layouts, keyboard navigation, command palette, reduced motion and fallback content pass Chromium, Firefox, and Playwright WebKit checks. Physical devices and assistive technology still need human review. |
+| 3 — Original cinematic scene | **Implemented and locally calibrated** | Original laptop geometry, GSAP ScrollTrigger, measured DOM texture, instanced keyboard, demand rendering, texture disposal and context-loss fallback are in place. Sampled transitions pass production Chrome; physical GPU/motion review remains open. No Jonathan Jesni code or assets were reused. |
+| 4 — Laptop-to-Projects handoff | **Complete for tested viewport/DPR samples** | Final Figma Projects heading x=73/y=228.8, divider y=533 and 251px cards pass at 1440x900 DPR 1. The heading and mirrored texture align at four handoff samples; the six-case DPR sweep passes. KF-02/KF-03 remain storyboard guidance because their positions disagree with the final frame. |
+| 5 — Interactions and content polish | **Complete for verified local content** | Command palette, focus return, skip link, mobile menu, project routes, reduced motion, unsupported-WebGL and context-loss fallbacks pass. Project facts and extension release links are verified. Seek remains a labeled preview without a public source/release URL; its interface art remains disclosed concept UI. |
+| 6 — Quality and device checks | **Automated checks complete; manual checks open** | Lint, TypeScript, production build, 36 passing Playwright checks (8 viewport-specific skips), six-viewport/DPR sweep, 82 extension source tests, zero-vulnerability npm audit, and Lighthouse lab runs pass. Physical iOS/Android, actual Safari, screen-reader and low-power GPU checks remain open. |
+| 7 — Release preparation | **Prepared locally; owner decisions remain** | Node 24 Vercel configuration, environment checklist and post-deploy smoke steps are documented. Production routes and metadata were smoke-tested. Do not connect, push or deploy before owner review and explicit authorization. |
 
 ## Content and publication gates
 
-- [ ] Confirm Seek and extension features, technology stacks, source repositories and release links.
+- [x] Verify project features, technology stacks, source links and release status against local sources and public GitHub metadata. Seek has no discoverable public repo/release; the extension has a public v1.0.0 release.
 - [x] Keep conceptual previews explicitly labeled and remove unverified product status/platform claims.
-- [ ] Verify Seek and extension features, technology stacks, source repositories, release URLs and real screenshots.
+- [x] Use the extension's packaged icon and disclose that no release popup screenshot exists; keep Seek's illustrative UI labeled as concept art.
 - [ ] Confirm final public biography, contact method and résumé destination.
-- [x] Check reduced motion, unsupported WebGL, WebGL context loss, keyboard navigation and contrast in local Chromium.
+- [x] Check reduced motion, unsupported WebGL, WebGL context loss, keyboard navigation and content across Chromium, Firefox, and WebKit.
 - [x] Calibrate the laptop screen-to-DOM heading and final Projects layout against the tested Figma frame.
-- [ ] Review with assistive technology and on real mobile/low-power devices and Safari/Firefox.
+- [ ] Review with assistive technology and on real mobile/Safari devices and low-power hardware. WebKit emulation does not replace real Safari.
 - [x] Prepare Vercel settings documentation and declare the Node 24 runtime; no project/account has been connected.
 - [ ] Obtain final release approval before connecting, pushing or deploying.
 

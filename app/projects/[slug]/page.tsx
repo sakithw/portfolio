@@ -15,7 +15,16 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: ProjectPageProps): Promise<Metadata> {
   const { slug } = await params;
   const project = getProject(slug);
-  return project ? { title: project.title, description: project.shortDescription } : {};
+  if (!project) return {};
+  return {
+    title: project.title,
+    description: project.shortDescription,
+    openGraph: {
+      title: project.title,
+      description: project.shortDescription,
+      type: "article",
+    },
+  };
 }
 
 export default async function ProjectPage({ params }: ProjectPageProps) {
@@ -31,29 +40,33 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       <main className="project-detail" id="project-content">
         <div className="project-detail__inner">
           <Link className="project-detail__back" href="/#projects">← ALL PROJECTS</Link>
-          <p className="eyebrow">{project.previewLabel} / {project.status}</p>
+          <p className="eyebrow">{project.category} / {project.status}</p>
           <h1>{project.title}</h1>
           <p className="project-detail__lead">{project.shortDescription}</p>
           <div className="project-detail__preview">
             <ProjectPreview kind={kind} />
-            <p className="project-detail__caption">CONCEPT UI · NOT A SCREENSHOT OF THE RELEASED APPLICATION</p>
+            <p className="project-detail__caption">{project.previewDisclosure}</p>
           </div>
           <div className="project-detail__facts">
             <section className="project-detail__fact">
-              <h2>CONFIRMED IN THE DESIGN HANDOFF</h2>
-              {project.verifiedDetails.map((detail) => <p key={detail}>{detail}</p>)}
+              <h2>VERIFIED PROJECT DETAILS</h2>
+              <ul className="project-detail__list">
+                {project.verifiedDetails.map((detail) => <li key={detail}>{detail}</li>)}
+              </ul>
             </section>
             <section className="project-detail__fact">
-              <h2>DETAILS PENDING SOURCE REVIEW</h2>
-              <p>Implemented features, technology choices, screenshots, and release links are not included until verified against the project itself.</p>
+              <h2>TECHNOLOGY / AVAILABILITY</h2>
+              <ul className="project-detail__technologies">
+                {project.technologyStack.map((technology) => <li key={technology}>{technology}</li>)}
+              </ul>
+              <p className="project-detail__availability">{project.availability}</p>
             </section>
           </div>
-          <p className="project-detail__note">
-            This page uses concept copy and an illustrative preview from the Obsidian design. It does not claim that the pictured interface is a working product capture.
-          </p>
+          <p className="project-detail__note">{project.previewNote}</p>
           <div className="project-detail__actions">
             <ActionLink href="/#projects" variant="secondary">Back to selected work</ActionLink>
-            <ActionLink external href="https://github.com/sakithw">Visit GitHub profile</ActionLink>
+            {project.sourceUrl && <ActionLink external href={project.sourceUrl} variant="secondary">View GitHub source</ActionLink>}
+            {project.releaseUrl && <ActionLink external href={project.releaseUrl}>Download v1.0.0</ActionLink>}
           </div>
         </div>
       </main>

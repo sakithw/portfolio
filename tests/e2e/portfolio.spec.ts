@@ -1,13 +1,15 @@
 import { expect, test } from "@playwright/test";
 
-test("home page exposes the portfolio sections and verified project previews", async ({ page }) => {
+test("home page exposes its sections and clearly labeled project previews", async ({ page }) => {
   await page.goto("/");
 
   await expect(page.getByRole("heading", { level: 1, name: /building things that feel alive/i })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Selected work" })).toBeAttached();
   await expect(page.getByRole("heading", { name: /curious.*hands-on.*always building/i })).toBeVisible();
   await expect(page.getByRole("link", { name: /seek/i })).toHaveAttribute("href", "/projects/seek");
-  await expect(page.getByText(/not an app screenshot/i).first()).toBeVisible();
+  await expect(page.getByText(/concept ui \/ not an app screenshot/i)).toBeVisible();
+  await expect(page.getByText(/packaged extension icon \/ no popup capture/i)).toBeVisible();
+  await expect(page.locator(".project-card__preview img")).toBeVisible();
 });
 
 test("command palette opens with the keyboard, filters, and navigates", async ({ page }) => {
@@ -35,12 +37,17 @@ test("command palette closes with Escape and returns focus to its trigger", asyn
   await expect(trigger).toBeFocused();
 });
 
-test("skip link is the first keyboard stop and reaches the main content", async ({ page }) => {
+test("skip link is keyboard reachable and reaches the main content", async ({ page }, testInfo) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  await page.keyboard.press("Tab");
-
+  await expect(page.locator(".intro-preloader")).toHaveCount(0);
   const skipLink = page.getByRole("link", { name: "Skip to content" });
+  if (testInfo.project.name === "desktop-webkit") {
+    // Playwright WebKit uses Safari's default tab-stop policy, which skips links until full keyboard access is enabled.
+    await skipLink.focus();
+  } else {
+    await page.keyboard.press("Tab");
+  }
   await expect(skipLink).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/#main-content$/);
@@ -107,12 +114,34 @@ test("mobile navigation opens, navigates, and closes", async ({ page, isMobile }
   await expect(page.getByRole("button", { name: "MENU +" })).toHaveAttribute("aria-expanded", "false");
 });
 
-test("project pages clearly identify conceptual previews and missing source details", async ({ page }) => {
+test("Seek details describe the verified local preview without inventing a public download", async ({ page }) => {
   await page.goto("/projects/seek");
 
   await expect(page.getByRole("heading", { level: 1, name: "Seek" })).toBeVisible();
-  await expect(page.getByText(/not a screenshot of the released application/i)).toBeVisible();
-  await expect(page.getByText(/technology choices, screenshots, and release links are not included/i)).toBeVisible();
+  await expect(page.getByText(/concept ui \/ not an app screenshot/i)).toBeVisible();
+  const technologyList = page.locator(".project-detail__technologies");
+  await expect(technologyList.getByText("Everything SDK 2", { exact: true })).toBeVisible();
+  await expect(technologyList.getByText("SQLite FTS5", { exact: true })).toBeVisible();
+  await expect(page.getByText(/No public repository or release was found/i)).toBeVisible();
+  await expect(page.getByRole("link", { name: /View GitHub source/i })).toHaveCount(0);
+});
+
+test("Auto Downloader links its public source and v1.0.0 package", async ({ page }) => {
+  await page.goto("/projects/auto-downloader");
+
+  await expect(page.getByRole("heading", { level: 1, name: "Auto Downloader" })).toBeVisible();
+  await expect(page.getByText(/Automation is off by default/i)).toBeVisible();
+  await expect(page.getByText(/not affiliated with FitGirl Repacks or FuckingFast/i)).toBeVisible();
+  await expect(page.getByText(/popup screenshot has not been captured/i)).toBeVisible();
+  await expect(page.getByRole("link", { name: /View GitHub source/i })).toHaveAttribute(
+    "href",
+    "https://github.com/sakithw/FitGirl-FuckingFast-Auto-Downloader",
+  );
+  await expect(page.getByRole("link", { name: /Download v1.0.0/i })).toHaveAttribute(
+    "href",
+    "https://github.com/sakithw/FitGirl-FuckingFast-Auto-Downloader/releases/download/v1.0.0/FitGirl-FuckingFast-Auto-Downloader-v1.0.0.zip",
+  );
+  await expect(page.locator(".project-detail__preview img")).toBeVisible();
 });
 
 test("layout stays within the tested responsive viewport widths", async ({ page, isMobile }) => {

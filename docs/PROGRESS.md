@@ -19,7 +19,11 @@
 - Across handoff samples 0.82, 0.91, 0.98 and 1.0, the live heading and mirrored texture heading stay within 0.75 CSS px. The canvas, backdrop and bloom fully fade at the endpoint; no residual bloom remains.
 - `npm run capture:header` regenerated `public/assets/projects-header.png` and `public/assets/projects-header.json` at 1440×900. SHA-256: `818bd59261cd6523ced8040654544ccf1168e8754f0054d437c55c913416101f`.
 - Three.js keyboard geometry is instanced; captured textures are disposed; a WebGL context-loss event unmounts the scene and reveals the static fallback. Reduced-motion, touch and narrow-screen layouts omit the cinematic canvas.
-- Project copy remains conservative: Seek is identified as a Windows file-discovery project; Auto Downloader as a browser extension for repetitive downloads. Feature lists, current status, technical stacks, repositories, release links and real screenshots still need source verification. The interface labels all UI illustrations as concepts.
+- Project facts now use the local Seek source and the extension source plus GitHub release API. Seek is a Windows 11 x64 C#/WPF .NET 10 preview (1.0.0-preview.6); Everything 1.4.1+ desktop client is required for filename search, while content search uses an opt-in local SQLite FTS5 index. Its expected GitHub URL returned 404 and Seek was absent from the owner's public repository list. No public repo or release link is shown.
+- Auto Downloader is a JavaScript Chrome Manifest V3 extension for manually opened HTTPS pages on the exact host `fuckingfast.co`. Its public repository is `sakithw/FitGirl-FuckingFast-Auto-Downloader`; GitHub lists v1.0.0 and the downloadable ZIP. Automation is off by default and makes one guarded click attempt per eligible document, with no retry or link opening. The local fixture tests passed 82/82. Its README says there is no release popup screenshot.
+- The packaged extension icon was copied into `public/assets/auto-downloader-icon-128.png` (SHA-256 `5B0493D829672143F655DDA06FC0EFEA7F348E2EA327EA9E81EFD6E4214161C8`). Seek's current UI capture was not reused because the available capture predates the current preview. Seek's card remains clearly labeled concept UI; the extension uses its real packaged icon, not a fabricated popup.
+- Seek's local `docs/DEVELOPMENT_STATUS.md` describes an older source HEAD (`420a255`) than the inspected checkout (`cfb7dda`); its historical test counts are not attributed to the current checkout. The extension's local release-candidate notes also conflict with the published GitHub release metadata, so the live API and root README were used for public release status.
+- Public GitHub profile README verifies the degree and University of Moratuwa wording used in the short bio. The portfolio still exposes only GitHub; no email or resume link was added. Owner decisions are collected in `RELEASE_APPROVAL_CHECKLIST.md`.
 
 ## Verification
 
@@ -27,26 +31,32 @@
 | --- | --- |
 | `npm run lint` | Passed |
 | `npm run typecheck` | Passed |
-| `npm run test:e2e -- --workers=4` | 14 passed, 6 expected viewport-specific skips against the production build in desktop and mobile Chromium |
+| `npm ci` | Passed in an isolated folder using the exact lockfile. In-place clean install hit EPERM because the pre-existing `next start` process on port 3000 held the native SWC file; that process was left running. Dependencies were restored with `npm install`, and lint, typecheck, and build then passed. |
+| `npm run test:browser-matrix -- --workers=3` | 36 passed, 8 expected viewport-specific skips across desktop Chromium, mobile Chrome emulation, Firefox 159, and Playwright WebKit 27.2 against the production build |
 | `npm run test:visual` | Passed against production at 1440×900 DPR 1, 1280×800 DPR 2, 1600×900 DPR 1.5, 834×1112 DPR 2, 390×844 DPR 3 and 320×740 DPR 2 |
 | `npm run capture:header` | Passed; current screenshot and measured metadata regenerated |
 | `npm run build` | Passed; home, favicon and both project routes are prerendered |
-| Production route smoke | `/`, `/projects/seek`, `/projects/auto-downloader` and `/icon.svg` returned HTTP 200 with expected content |
+| Production route smoke | Home, both project pages, `/icon.svg`, and the extension icon asset returned HTTP 200; a nonexistent route returned the designed 404. Project Open Graph metadata and release/source URLs were checked. |
+| Extension source tests | `node tests/run.mjs`: 82 registered, 82 executed, 82 passed, 0 skipped |
 | `npm audit --audit-level=moderate` | Passed; zero known vulnerabilities |
-| Lighthouse, desktop | Performance 100, accessibility 100, best practices 100, SEO 100; FCP/LCP 0.2s, TBT 40ms, CLS 0.016 |
-| Lighthouse, mobile | Performance 99, accessibility 100, best practices 100, SEO 100; FCP/LCP 0.8s, TBT 90ms, CLS 0.002 |
+| Lighthouse, desktop lab run | Performance 99, accessibility 100, best practices 100, SEO 100; FCP/LCP 229ms, TBT 65ms, CLS 0.0165 |
+| Lighthouse, mobile lab run | Performance 100, accessibility 100, best practices 100, SEO 100; FCP/LCP 814ms, TBT 65ms, CLS 0.0020 |
 
-Browser checks used installed Chrome and local optimized production output. Lighthouse ran through temporary `npx` use; it was not added as a dependency. Lab scores are not field Core Web Vitals. Screenshots and reports are in ignored `test-results/`.
+Browser tests ran against the optimized production build. Firefox and Playwright WebKit were installed for this task. The WebKit run is an engine test with a Safari-style default tab policy, not physical Safari. Because that policy tabs past links by default, the WebKit skip-link test focuses the link directly and activates it with Enter; Chromium and Firefox verify the first-Tab sequence. The browser matrix does not represent physical iOS/Android hardware, Safari UI settings, assistive technology, low-power GPU behavior, or real-world field Core Web Vitals. Lighthouse used temporary `npx` tooling and was not added as a dependency. Reports and screenshots are under ignored `test-results/`.
 
-## Remaining release blockers
+Code review confirmed the scene uses demand rendering, caps DPR at 1.5, instantiates keyboard geometry, disposes screen textures, unmounts on context loss, and reverts GSAP context/listeners on cleanup. Automated context-loss and transition tests passed; a hardware GPU memory profile was not available.
 
-1. Verify project behavior, implementation status, stacks, source repositories, release URLs and screenshots against the actual projects.
-2. Confirm final public biography, contact method and résumé destination.
-3. Review with screen readers, Safari/Firefox, physical mobile devices and low-power hardware; judge continuous motion feel on target hardware.
-4. Obtain final owner approval before connecting Vercel, pushing, adding a domain or deploying.
+## Owner decisions and remaining release checks
+
+1. Review the public bio/education wording and select whether to add LinkedIn or email. The current site only links to GitHub; no email or resume URL was invented.
+2. Decide whether Seek should remain listed as an unpublished local preview without a public source/release link, or provide public URLs.
+3. Provide a public resume URL or confirm omission, and choose the canonical domain before `metadataBase` can be set.
+4. Before public release, review on real iOS/Android devices and with a screen reader; evaluate motion on target low-power hardware. These checks were not possible in browser emulation.
+5. Obtain explicit authorization before connecting Vercel, pushing, setting a domain, or deploying.
 
 Vercel's project setup is documented in [`VERCEL_DEPLOYMENT.md`](VERCEL_DEPLOYMENT.md). Node.js `24.x` is declared as the local/deployment engine. No Vercel account, project, environment variable, domain or repository setting was changed.
 
 ## Local commits
 
 - Implementation/refinement: `d50e698` (`Calibrate cinematic Projects handoff`).
+- Final content/QA work is included in the local commit created after the checks above passed.

@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     template: "%s — Sakith Wijesinghe",
   },
   description:
-    "An independent portfolio by Sakith Wijesinghe, an IT undergraduate who builds thoughtful software and experimental interfaces.",
+    "A portfolio by Sakith Wijesinghe, an Information Technology undergraduate at the University of Moratuwa who learns through hands-on projects.",
   openGraph: {
     title: "Sakith Wijesinghe — Obsidian",
     description: "Thoughtful software. Experimental interactions.",

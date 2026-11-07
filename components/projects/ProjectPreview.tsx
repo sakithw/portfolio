@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 type ProjectPreviewProps = { kind: "seek" | "downloader" };
 
 export function ProjectPreview({ kind }: ProjectPreviewProps) {
@@ -5,23 +7,24 @@ export function ProjectPreview({ kind }: ProjectPreviewProps) {
     return (
       <div aria-hidden="true" className="product-preview product-preview--seek">
         <div className="preview-window-bar">SEEK / SEARCH</div>
-        <div className="preview-search">Search files...</div>
-        <div className="preview-file"><span /> project-spec.md</div>
-        <div className="preview-file"><span /> README.md</div>
-        <div className="preview-file"><span /> src/components</div>
-        <div className="preview-file"><span /> presentation.pdf</div>
+        <div className="preview-search">Filename search / content mode</div>
+        <div className="preview-file"><span /> Everything SDK 2</div>
+        <div className="preview-file"><span /> Opt-in SQLite FTS5</div>
+        <div className="preview-file"><span /> Selected folders only</div>
+        <div className="preview-file"><span /> Windows 11 x64</div>
       </div>
     );
   }
 
   return (
     <div aria-hidden="true" className="product-preview product-preview--downloader">
-      <div className="preview-window-bar">FAST DOWNLOAD</div>
-      <div className="preview-toggle-row"><span className="preview-toggle" /><span>ENABLED</span></div>
-      <p>Automation concept</p>
-      <div className="preview-file"><span /> file-part-01.bin</div>
-      <div className="preview-file"><span /> file-part-02.bin</div>
-      <div className="preview-file"><span /> file-part-03.bin</div>
+      <Image
+        alt=""
+        className="product-preview__extension-icon"
+        height={128}
+        src="/assets/auto-downloader-icon-128.png"
+        width={128}
+      />
     </div>
   );
 }
