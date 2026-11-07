@@ -52,7 +52,7 @@ This architecture preserves the designed laptop opening and camera-to-Projects r
 - `npm run capture:header` — passed at 1440×900 using the installed Chrome browser.
 - `npm audit --audit-level=moderate` — zero known vulnerabilities.
 - Production route smoke check — `/`, `/projects/seek`, `/projects/auto-downloader` and `/icon.svg` return HTTP 200 with the expected content.
-- Lighthouse on local production build — desktop scores are 100 in all four categories; mobile scores are 99 performance and 100 accessibility, best practices and SEO. Desktop LCP 0.2s / CLS 0.016; mobile LCP 0.8s / CLS 0.002. These are local lab measurements, not field Core Web Vitals.
+- Lighthouse on local production build — desktop scores are 100 in all four categories; mobile scores are 99 performance and 100 accessibility, best practices and SEO. Desktop FCP/LCP 0.2s, TBT 40ms / CLS 0.016; mobile FCP/LCP 0.8s, TBT 90ms / CLS 0.002. These are local lab measurements, not field Core Web Vitals.
 
 Playwright and Lighthouse use the installed Chrome browser; the Lighthouse CLI was invoked temporarily through `npx` and was not added as a project dependency. Visual and test screenshots/reports remain in ignored `test-results/`.
 

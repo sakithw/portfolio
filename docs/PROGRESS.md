@@ -33,7 +33,7 @@
 | `npm run build` | Passed; home, favicon and both project routes are prerendered |
 | Production route smoke | `/`, `/projects/seek`, `/projects/auto-downloader` and `/icon.svg` returned HTTP 200 with expected content |
 | `npm audit --audit-level=moderate` | Passed; zero known vulnerabilities |
-| Lighthouse, desktop | Performance 100, accessibility 100, best practices 100, SEO 100; FCP/LCP 0.2s, TBT 60ms, CLS 0.016 |
+| Lighthouse, desktop | Performance 100, accessibility 100, best practices 100, SEO 100; FCP/LCP 0.2s, TBT 40ms, CLS 0.016 |
 | Lighthouse, mobile | Performance 99, accessibility 100, best practices 100, SEO 100; FCP/LCP 0.8s, TBT 90ms, CLS 0.002 |
 
 Browser checks used installed Chrome and local optimized production output. Lighthouse ran through temporary `npx` use; it was not added as a dependency. Lab scores are not field Core Web Vitals. Screenshots and reports are in ignored `test-results/`.
