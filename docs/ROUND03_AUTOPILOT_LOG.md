@@ -15,7 +15,9 @@
 - Added a verified-facts project chooser below the calibrated Projects cards, direct Journey links for verified project milestones, and runtime-profile explanations in the Engineering Lab.
 - Updated E2E coverage for the Project Universe, Journey links, system-flow buttons, device profiles and existing route selectors.
 - Current branch: `main`.
-- Starting commit: `93b9fc9`; this milestone is awaiting its local commit after final build verification.
+- Starting commit: `93b9fc9`.
+- Verified implementation/evidence commit: `f931cf7` (`feat: add evidence-led project and runtime explorers`).
+- Follow-up verification and documentation updates are in progress; no push or deploy.
 
 ### Verification baseline
 
@@ -27,16 +29,16 @@
 - `npm run lint`: passed, four existing warnings in `.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs`.
 - `npm run typecheck`: passed.
 - Focused `npm run test:e2e -- --grep 'home page exposes|command palette opens with the keyboard|Project Universe|Journey project milestones' --workers=1` against the production preview: 8/8 passed on desktop/mobile Chromium.
+- After explicit keyboard assertions were added for Project Universe (Enter) and the reduced-motion Lab profile (Space), the focused `home page exposes|Project Universe|Journey project milestones` set passed 6/6 on desktop/mobile Chromium; the standalone command-palette test passed 2/2 across those viewports.
 - `npm run test:browser-matrix -- --workers=1`: 38 passed, 17 failed, 9 skipped. WebKit's applicable tests passed. Firefox repeatedly reported `browserContext.newPage: Target crashed`; one desktop Chromium command-palette run timed out at `searchbox.press("ArrowDown")` while the same test passed alone and in focused desktop/mobile runs. Treat the Firefox run as an environment/browser crash and the Chromium palette issue as a matrix-only flake; neither was reproduced in the focused run.
-- Screenshot capture via Playwright's default Chromium failed with: `Executable doesn't exist at C:\Users\LENOVO\AppData\Local\ms-playwright\chromium_headless_shell-1254\chrome-headless-shell.exe`. Using installed Chrome (`channel: 'chrome'`) succeeded and captured eight chapter screenshots with no page errors. The initial capture was taken before the intro overlay detached; it was replaced with captures taken after `.intro-preloader` detached.
+- Screenshot capture via Playwright's default Chromium failed with: `Executable doesn't exist at C:\Users\LENOVO\AppData\Local\ms-playwright\chromium_headless_shell-1254\chrome-headless-shell.exe`. Using installed Chrome (`channel: 'chrome'`) succeeded and captured eight full-viewport desktop/mobile chapter screenshots with no page errors. The initial capture overlapped the intro overlay and fixed viewport UI because locator screenshots clipped the page; the committed captures were replaced with full viewport captures after `.intro-preloader` detached.
 - Figma MCP tools are unavailable in this session; visual review used the checked-in handoff measurements and current browser rendering.
 
 ### Remaining work
 
-1. Create a descriptive local commit for the verified implementation, evidence and documentation.
-2. Continue refinement of mobile chapter choreography and finale using only verified information; do not add unapproved contact destinations.
-3. Review the one matrix-only palette timeout and Firefox browser crash without repeating the same full matrix command.
-4. Keep the local production preview at `http://localhost:3000` running. Do not push or deploy.
+1. Continue refinement of mobile chapter choreography and finale using only verified information; do not add unapproved contact destinations.
+2. Review the one matrix-only palette timeout and Firefox browser crash without repeating the same full matrix command.
+3. Keep the local production preview at `http://localhost:3000` running. Do not push or deploy.
 
 ### Production verification
 

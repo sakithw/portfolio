@@ -24,7 +24,7 @@ The overnight autopilot brief refers to a complete Round 03 specification, but n
 
 - **Implemented:** add a keyboard-operable runtime-profile explainer for capable desktop, touch/tablet, reduced-motion and unsupported-WebGL paths.
 - Its copy explicitly says it is a selectable model, not a device detector; the four profile details mirror the actual runtime paths.
-- Desktop/mobile Chromium and WebKit checks pass. A screenshot review artifact from locator clipping includes fixed viewport UI; chapter appearance was also checked in viewport screenshots.
+- Desktop/mobile Chromium and WebKit checks pass. Eight full-viewport desktop/mobile captures are in `audit/evidence/round03/`; they were taken with installed Chrome after the intro overlay detached and recorded zero page errors.
 
 ### 3. Mobile story and Finale
 
@@ -39,7 +39,7 @@ The overnight autopilot brief refers to a complete Round 03 specification, but n
 - Focused desktop/mobile Chromium tests pass for Project Universe, Journey links, responsive Lab controls and command-palette keyboard flow.
 - Full browser matrix: 38 passed, 17 failed, 9 skipped. WebKit passed its applicable checks; Firefox contexts crashed. One desktop Chromium palette run timed out in the full matrix after passing in focused runs. Details are in the Round 03 progress log.
 - Eight desktop/mobile chapter screenshots are saved under `audit/evidence/round03/` with no page errors during capture.
-- Latest production build and route smoke pass; the existing production preview responds on `127.0.0.1:3000`. No push or deploy.
+- Latest production build and route smoke pass; the existing production preview responds on `127.0.0.1:3000`. The implementation/evidence commit is `f931cf7`. No push or deploy.
 
 ## Acceptance checks
 

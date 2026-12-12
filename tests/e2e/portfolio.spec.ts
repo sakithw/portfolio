@@ -21,7 +21,9 @@ test("home page exposes its sections and clearly labeled project previews", asyn
   await expect(systemsFlow.getByRole("button")).toHaveCount(4);
   await systemsFlow.getByRole("button", { name: /React Three Fiber/i }).click();
   await expect(lab.getByText(/one demand-rendered canvas/i)).toBeVisible();
-  await lab.locator(".architecture-lab__profile-options").getByRole("button", { name: "Reduced motion" }).click();
+  const reducedMotion = lab.locator(".architecture-lab__profile-options").getByRole("button", { name: "Reduced motion" });
+  await reducedMotion.focus();
+  await reducedMotion.press("Space");
   await expect(lab.getByText(/canvas is not mounted/i)).toBeVisible();
 });
 
@@ -35,6 +37,11 @@ test("Project Universe switches factual project evidence and keeps a direct case
   await expect(explorer.getByText(/published on github as v1.0.0/i)).toBeVisible();
   await expect(explorer.getByRole("list", { name: /auto downloader technologies/i }).getByText("Manifest V3")).toBeVisible();
   await expect(explorer.getByRole("link", { name: /open auto downloader case study/i })).toHaveAttribute("href", "/projects/auto-downloader");
+  const seek = explorer.getByRole("button", { name: /seek/i });
+  await seek.focus();
+  await seek.press("Enter");
+  await expect(seek).toHaveAttribute("aria-pressed", "true");
+  await expect(explorer.getByText(/preview 1\.0\.0-preview\.6/i)).toBeVisible();
 });
 
 test("Journey project milestones link to their verified case studies", async ({ page }) => {
