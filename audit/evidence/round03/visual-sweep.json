@@ -1,0 +1,737 @@
+{
+  "screenshots": "C:\\Project\\Other\\portfolio\\test-results\\visual-sweep",
+  "results": [
+    {
+      "id": "desktop-1440-dpr1",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "cinematic": true,
+      "initial": {
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "documentWidth": 1440,
+        "heroHeading": {
+          "x": 73,
+          "y": 223,
+          "width": 760,
+          "height": 305.71875
+        },
+        "heroEyebrow": {
+          "x": 92,
+          "y": 154.5,
+          "width": 218.40625,
+          "height": 17
+        },
+        "heroDescription": {
+          "x": 82,
+          "y": 602.71875,
+          "width": 781,
+          "height": 42.53125
+        },
+        "heroArt": {
+          "x": 744,
+          "y": 251,
+          "width": 650,
+          "height": 458
+        },
+        "laptopScreen": {
+          "x": 802,
+          "y": 304,
+          "width": 498,
+          "height": 301
+        },
+        "laptopScreenCopy": {
+          "x": 952.78125,
+          "y": 358.5,
+          "width": 191.40625,
+          "height": 112
+        },
+        "heroAction": {
+          "x": 80,
+          "y": 716.25,
+          "width": 189.546875,
+          "height": 54
+        }
+      },
+      "projects": {
+        "eyebrowMarker": {
+          "x": 80,
+          "y": 155,
+          "width": 26,
+          "height": 2
+        },
+        "marker": {
+          "x": 75,
+          "y": 167,
+          "width": 86,
+          "height": 5
+        },
+        "eyebrow": {
+          "x": 75,
+          "y": 188,
+          "width": 1288,
+          "height": 17.796875
+        },
+        "heading": {
+          "x": 73,
+          "y": 228.796875,
+          "width": 950,
+          "height": 232.9375
+        },
+        "description": {
+          "x": 79,
+          "y": 475.734375,
+          "width": 944,
+          "height": 21.265625
+        },
+        "count": {
+          "x": 1088.59375,
+          "y": 429.796875,
+          "width": 218.40625,
+          "height": 15.59375
+        },
+        "dividerY": 533,
+        "firstCard": {
+          "x": 77,
+          "y": 556,
+          "width": 626.546875,
+          "height": 251
+        },
+        "secondCard": {
+          "x": 727.546875,
+          "y": 556,
+          "width": 635.4375,
+          "height": 251
+        }
+      },
+      "motionStates": {
+        "sceneReady": true,
+        "samples": [
+          {
+            "progress": 0.82,
+            "alignment": {
+              "actual": {
+                "x": 73,
+                "y": 552.796875,
+                "width": 950,
+                "height": 232.9375
+              },
+              "mirror": {
+                "x": 73,
+                "y": 552.796875,
+                "width": 950,
+                "height": 232.9375
+              }
+            }
+          },
+          {
+            "progress": 0.91,
+            "alignment": {
+              "actual": {
+                "x": 73,
+                "y": 390.796875,
+                "width": 950,
+                "height": 232.9375
+              },
+              "mirror": {
+                "x": 73,
+                "y": 390.796875,
+                "width": 950,
+                "height": 232.9375
+              }
+            }
+          },
+          {
+            "progress": 0.98,
+            "alignment": {
+              "actual": {
+                "x": 73,
+                "y": 264.796875,
+                "width": 950,
+                "height": 232.9375
+              },
+              "mirror": {
+                "x": 73,
+                "y": 264.796875,
+                "width": 950,
+                "height": 232.9375
+              }
+            }
+          },
+          {
+            "progress": 1,
+            "alignment": {
+              "actual": {
+                "x": 73,
+                "y": 228.796875,
+                "width": 950,
+                "height": 232.9375
+              },
+              "mirror": {
+                "x": 73,
+                "y": 228.796875,
+                "width": 950,
+                "height": 232.9375
+              }
+            }
+          }
+        ],
+        "handoffFade": {
+          ".experience-stage__glow": 0,
+          ".experience-stage__backdrop": 0,
+          ".experience-canvas": 0
+        }
+      }
+    },
+    {
+      "id": "desktop-1280-dpr2",
+      "width": 1280,
+      "height": 800,
+      "dpr": 2,
+      "cinematic": true,
+      "initial": {
+        "viewport": {
+          "width": 1280,
+          "height": 800,
+          "dpr": 2
+        },
+        "documentWidth": 1280,
+        "heroHeading": {
+          "x": 73,
+          "y": 203,
+          "width": 760,
+          "height": 273.09375
+        },
+        "heroEyebrow": {
+          "x": 92,
+          "y": 134.5,
+          "width": 218.40625,
+          "height": 17
+        },
+        "heroDescription": {
+          "x": 82,
+          "y": 550.09375,
+          "width": 781,
+          "height": 42.53125
+        },
+        "heroArt": {
+          "x": 584,
+          "y": 231,
+          "width": 650,
+          "height": 458
+        },
+        "laptopScreen": {
+          "x": 642,
+          "y": 284,
+          "width": 498,
+          "height": 301
+        },
+        "laptopScreenCopy": {
+          "x": 792.78125,
+          "y": 338.5,
+          "width": 191.40625,
+          "height": 112
+        },
+        "heroAction": {
+          "x": 80,
+          "y": 663.625,
+          "width": 189.546875,
+          "height": 54
+        }
+      },
+      "projects": {
+        "eyebrowMarker": {
+          "x": 69.546875,
+          "y": 154.625,
+          "width": 26,
+          "height": 2
+        },
+        "marker": {
+          "x": 64.546875,
+          "y": 166.625,
+          "width": 86,
+          "height": 5
+        },
+        "eyebrow": {
+          "x": 64.546875,
+          "y": 187.625,
+          "width": 1148.90625,
+          "height": 17.796875
+        },
+        "heading": {
+          "x": 62.546875,
+          "y": 228.421875,
+          "width": 950,
+          "height": 232.9375
+        },
+        "description": {
+          "x": 68.546875,
+          "y": 475.359375,
+          "width": 944,
+          "height": 21.265625
+        },
+        "count": {
+          "x": 939.046875,
+          "y": 429.421875,
+          "width": 218.40625,
+          "height": 15.59375
+        },
+        "dividerY": 532.625,
+        "firstCard": {
+          "x": 66.546875,
+          "y": 555.625,
+          "width": 557.484375,
+          "height": 251
+        },
+        "secondCard": {
+          "x": 648.03125,
+          "y": 555.625,
+          "width": 565.421875,
+          "height": 251
+        }
+      },
+      "motionStates": {
+        "sceneReady": true,
+        "samples": [
+          {
+            "progress": 0.82,
+            "alignment": {
+              "actual": {
+                "x": 62.546875,
+                "y": 522.421875,
+                "width": 950,
+                "height": 232.9375
+              },
+              "mirror": {
+                "x": 62.546875,
+                "y": 522.421875,
+                "width": 950,
+                "height": 232.9375
+              }
+            }
+          },
+          {
+            "progress": 0.91,
+            "alignment": {
+              "actual": {
+                "x": 62.546875,
+                "y": 375.421875,
+                "width": 950,
+                "height": 232.9375
+              },
+              "mirror": {
+                "x": 62.546875,
+                "y": 375.421875,
+                "width": 950,
+                "height": 232.9375
+              }
+            }
+          },
+          {
+            "progress": 0.98,
+            "alignment": {
+              "actual": {
+                "x": 62.546875,
+                "y": 261.421875,
+                "width": 950,
+                "height": 232.9375
+              },
+              "mirror": {
+                "x": 62.546875,
+                "y": 261.421875,
+                "width": 950,
+                "height": 232.9375
+              }
+            }
+          },
+          {
+            "progress": 1,
+            "alignment": {
+              "actual": {
+                "x": 62.546875,
+                "y": 228.421875,
+                "width": 950,
+                "height": 232.9375
+              },
+              "mirror": {
+                "x": 62.546875,
+                "y": 228.046875,
+                "width": 950,
+                "height": 232.9375
+              }
+            }
+          }
+        ],
+        "handoffFade": {
+          ".experience-stage__glow": 0,
+          ".experience-stage__backdrop": 0,
+          ".experience-canvas": 0
+        }
+      }
+    },
+    {
+      "id": "desktop-1600-dpr1_5",
+      "width": 1600,
+      "height": 900,
+      "dpr": 1.5,
+      "cinematic": true,
+      "initial": {
+        "viewport": {
+          "width": 1600,
+          "height": 900,
+          "dpr": 1.5
+        },
+        "documentWidth": 1600,
+        "heroHeading": {
+          "x": 153,
+          "y": 223,
+          "width": 760,
+          "height": 305.71875
+        },
+        "heroEyebrow": {
+          "x": 172,
+          "y": 154.5,
+          "width": 218.40625,
+          "height": 17
+        },
+        "heroDescription": {
+          "x": 162,
+          "y": 602.71875,
+          "width": 781,
+          "height": 42.53125
+        },
+        "heroArt": {
+          "x": 824,
+          "y": 251,
+          "width": 650,
+          "height": 458
+        },
+        "laptopScreen": {
+          "x": 882,
+          "y": 304,
+          "width": 498,
+          "height": 301
+        },
+        "laptopScreenCopy": {
+          "x": 1032.78125,
+          "y": 358.5,
+          "width": 191.40625,
+          "height": 112
+        },
+        "heroAction": {
+          "x": 160,
+          "y": 716.25,
+          "width": 189.546875,
+          "height": 54
+        }
+      },
+      "projects": {
+        "eyebrowMarker": {
+          "x": 160,
+          "y": 155,
+          "width": 26,
+          "height": 2
+        },
+        "marker": {
+          "x": 155,
+          "y": 167,
+          "width": 86,
+          "height": 5
+        },
+        "eyebrow": {
+          "x": 155,
+          "y": 188,
+          "width": 1288,
+          "height": 17.796875
+        },
+        "heading": {
+          "x": 153,
+          "y": 228.796875,
+          "width": 950,
+          "height": 232.9375
+        },
+        "description": {
+          "x": 159,
+          "y": 475.734375,
+          "width": 944,
+          "height": 21.265625
+        },
+        "count": {
+          "x": 1168.59375,
+          "y": 429.796875,
+          "width": 218.40625,
+          "height": 15.59375
+        },
+        "dividerY": 533,
+        "firstCard": {
+          "x": 157,
+          "y": 556,
+          "width": 626.546875,
+          "height": 251
+        },
+        "secondCard": {
+          "x": 807.546875,
+          "y": 556,
+          "width": 635.4375,
+          "height": 251
+        }
+      },
+      "motionStates": {
+        "sceneReady": true,
+        "samples": [
+          {
+            "progress": 0.82,
+            "alignment": {
+              "actual": {
+                "x": 153,
+                "y": 552.796875,
+                "width": 950,
+                "height": 232.9375
+              },
+              "mirror": {
+                "x": 153,
+                "y": 552.796875,
+                "width": 950,
+                "height": 232.9375
+              }
+            }
+          },
+          {
+            "progress": 0.91,
+            "alignment": {
+              "actual": {
+                "x": 153,
+                "y": 390.796875,
+                "width": 950,
+                "height": 232.9375
+              },
+              "mirror": {
+                "x": 153,
+                "y": 390.796875,
+                "width": 950,
+                "height": 232.9375
+              }
+            }
+          },
+          {
+            "progress": 0.98,
+            "alignment": {
+              "actual": {
+                "x": 153,
+                "y": 264.796875,
+                "width": 950,
+                "height": 232.9375
+              },
+              "mirror": {
+                "x": 153,
+                "y": 264.796875,
+                "width": 950,
+                "height": 232.9375
+              }
+            }
+          },
+          {
+            "progress": 1,
+            "alignment": {
+              "actual": {
+                "x": 153,
+                "y": 228.796875,
+                "width": 950,
+                "height": 232.9375
+              },
+              "mirror": {
+                "x": 153,
+                "y": 228.796875,
+                "width": 950,
+                "height": 232.9375
+              }
+            }
+          }
+        ],
+        "handoffFade": {
+          ".experience-stage__glow": 0,
+          ".experience-stage__backdrop": 0,
+          ".experience-canvas": 0
+        }
+      }
+    },
+    {
+      "id": "tablet-834-dpr2",
+      "width": 834,
+      "height": 1112,
+      "dpr": 2,
+      "cinematic": false,
+      "initial": {
+        "viewport": {
+          "width": 834,
+          "height": 1112,
+          "dpr": 2
+        },
+        "documentWidth": 834,
+        "heroHeading": {
+          "x": 42,
+          "y": 210.390625,
+          "width": 750,
+          "height": 261.796875
+        },
+        "heroEyebrow": {
+          "x": 48,
+          "y": 169,
+          "width": 266.40625,
+          "height": 14.390625
+        },
+        "heroDescription": {
+          "x": 48,
+          "y": 504.1875,
+          "width": 725,
+          "height": 46
+        },
+        "heroArt": {
+          "x": 166,
+          "y": 623.1875,
+          "width": 502,
+          "height": 308
+        },
+        "laptopScreen": {
+          "x": 206.15625,
+          "y": 650.90625,
+          "width": 421.671875,
+          "height": 231
+        },
+        "laptopScreenCopy": {
+          "x": 261.109375,
+          "y": 724.40625,
+          "width": 150,
+          "height": 84
+        },
+        "heroAction": {
+          "x": 48,
+          "y": 970.1875,
+          "width": 189.546875,
+          "height": 54
+        }
+      },
+      "motionStates": []
+    },
+    {
+      "id": "mobile-390-dpr3",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "cinematic": false,
+      "initial": {
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "dpr": 3
+        },
+        "documentWidth": 390,
+        "heroHeading": {
+          "x": 24,
+          "y": 165.1875,
+          "width": 342,
+          "height": 166.078125
+        },
+        "heroEyebrow": {
+          "x": 24,
+          "y": 132,
+          "width": 112.203125,
+          "height": 13.1875
+        },
+        "heroDescription": {
+          "x": 24,
+          "y": 374.265625,
+          "width": 335,
+          "height": 54.234375
+        },
+        "heroArt": {
+          "x": 24,
+          "y": 467.5,
+          "width": 342,
+          "height": 208
+        },
+        "laptopScreen": {
+          "x": 47.9375,
+          "y": 496.609375,
+          "width": 294.109375,
+          "height": 162.234375
+        },
+        "laptopScreenCopy": {
+          "x": 119.984375,
+          "y": 544.71875,
+          "width": 150,
+          "height": 66
+        },
+        "heroAction": {
+          "x": 24,
+          "y": 699.5,
+          "width": 189.546875,
+          "height": 54
+        }
+      },
+      "motionStates": []
+    },
+    {
+      "id": "mobile-320-dpr2",
+      "width": 320,
+      "height": 740,
+      "dpr": 2,
+      "cinematic": false,
+      "initial": {
+        "viewport": {
+          "width": 320,
+          "height": 740,
+          "dpr": 2
+        },
+        "documentWidth": 320,
+        "heroHeading": {
+          "x": 20,
+          "y": 165.1875,
+          "width": 280,
+          "height": 145.734375
+        },
+        "heroEyebrow": {
+          "x": 20,
+          "y": 132,
+          "width": 112.203125,
+          "height": 13.1875
+        },
+        "heroDescription": {
+          "x": 20,
+          "y": 353.921875,
+          "width": 280,
+          "height": 54.234375
+        },
+        "heroArt": {
+          "x": 20,
+          "y": 447.15625,
+          "width": 280,
+          "height": 208
+        },
+        "laptopScreen": {
+          "x": 39.59375,
+          "y": 476.265625,
+          "width": 240.796875,
+          "height": 162.234375
+        },
+        "laptopScreenCopy": {
+          "x": 84.984375,
+          "y": 524.375,
+          "width": 150,
+          "height": 66
+        },
+        "heroAction": {
+          "x": 20,
+          "y": 679.15625,
+          "width": 189.546875,
+          "height": 54
+        }
+      },
+      "motionStates": []
+    }
+  ]
+}

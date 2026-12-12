@@ -69,6 +69,7 @@ export function CinematicExperience({ children, intro }: { children: ReactNode; 
           onUpdate: () => invalidateSceneRef.current?.(),
           scrollTrigger: {
             trigger: hasWebGL ? sequence : stage,
+            endTrigger: hasWebGL ? stage : undefined,
             start: "top top",
             end: "bottom bottom",
             scrub: 0.65,

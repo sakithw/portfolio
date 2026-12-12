@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
-import { mkdir } from "node:fs/promises";
+import { mkdir, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { chromium } from "@playwright/test";
 
@@ -102,10 +102,13 @@ try {
         assert.ok(Math.abs(projects.secondCard.x - 727) <= 1, `Figma second card x expected 727, got ${projects.secondCard.x}`);
       }
 
-      const scene = await page.locator(".experience-stage").evaluate((stage) => ({
-        start: stage.getBoundingClientRect().top + scrollY,
-        scrollRange: stage.getBoundingClientRect().height - innerHeight,
-      }));
+      const scene = await page.locator(".experience-sequence").evaluate((sequence) => {
+        const stage = sequence.querySelector(".experience-stage");
+        if (!stage) throw new Error("Cinematic stage not found.");
+        const start = sequence.getBoundingClientRect().top + scrollY;
+        const end = stage.getBoundingClientRect().bottom + scrollY;
+        return { start, scrollRange: end - innerHeight - start };
+      });
       const sceneReady = await page.locator(".experience-stage__sticky").evaluate((element) => element.classList.contains("is-scene-ready"));
       for (const progress of [0.82, 0.91, 0.98, 1]) {
         await page.evaluate(({ start, scrollRange, progress }) => scrollTo(0, start + scrollRange * progress), { ...scene, progress });
@@ -128,6 +131,8 @@ try {
           animations: "disabled",
         });
         if (progress === 1) {
+          await page.waitForFunction(() => [".experience-stage__glow", ".experience-stage__backdrop", ".experience-canvas"]
+            .every((selector) => Number.parseFloat(getComputedStyle(document.querySelector(selector)).opacity) <= 0.01), null, { timeout: 3000 });
           await page.screenshot({ path: resolve(outputDirectory, `${scenario.id}-projects.png`), animations: "disabled" });
         }
       }
@@ -148,4 +153,6 @@ try {
   await browser.close();
 }
 
-console.log(JSON.stringify({ screenshots: outputDirectory, results }, null, 2));
+const evidencePath = resolve(process.cwd(), "audit/evidence/round03/visual-sweep.json");
+await writeFile(evidencePath, `${JSON.stringify({ screenshots: outputDirectory, results }, null, 2)}\n`, "utf8");
+console.log(`Visual sweep passed. Measurements recorded in ${evidencePath}`);
