@@ -1,0 +1,76 @@
+{
+  "visuals": [
+    {
+      "viewport": "1920x1080",
+      "status": 200,
+      "laptopAnimation": "hero-laptop-drift",
+      "screenSweep": "hero-screen-sweep",
+      "width": 1920,
+      "height": 5334,
+      "canvas": 1
+    },
+    {
+      "viewport": "1440x900",
+      "status": 200,
+      "laptopAnimation": "hero-laptop-drift",
+      "screenSweep": "hero-screen-sweep",
+      "width": 1440,
+      "height": 4813,
+      "canvas": 1
+    },
+    {
+      "viewport": "1366x768",
+      "status": 200,
+      "laptopAnimation": "hero-laptop-drift",
+      "screenSweep": "hero-screen-sweep",
+      "width": 1366,
+      "height": 4628,
+      "canvas": 1
+    },
+    {
+      "viewport": "768x1024",
+      "status": 200,
+      "laptopAnimation": "hero-laptop-drift",
+      "screenSweep": "hero-screen-sweep",
+      "width": 768,
+      "height": 4082,
+      "canvas": 0
+    },
+    {
+      "viewport": "390x844",
+      "status": 200,
+      "laptopAnimation": "hero-laptop-drift",
+      "screenSweep": "hero-screen-sweep",
+      "width": 390,
+      "height": 4153,
+      "canvas": 0
+    }
+  ],
+  "seek20": {
+    "statuses": [
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200
+    ],
+    "failures": 0
+  },
+  "reducedMotionAnimation": "none",
+  "errors": []
+}

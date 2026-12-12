@@ -10,7 +10,7 @@
 - **Reproduction:** Open the homepage, wait for network idle, then open `/projects/seek`; in one audit run it failed. Immediately opening the URL directly in a fresh Chrome page returned 200 and rendered the project content. Failure was not deterministic on retry.
 - **Expected:** A generated project slug resolves to its detail page on every navigation and refresh.
 - **Actual:** One 500 and client-side JSON parse exception in a route-sweep run; immediate direct retry returned 200.
-- **Root cause:** Unknown. No `JSON.parse` call was found in the app's `app`, `components`, or `lib` source. Suspected route-transition / browser hydration / server transient is not established. Do not treat suspicion as diagnosis.
+- **Root cause:** Unknown. No `JSON.parse` call was found in the app's `app`, `components`, or `lib` source. A clean optimized build returned 200 for 20/20 subsequent direct requests, but this does not identify or rule out the cause of the initial transient. Do not treat suspicion as diagnosis or current stability as proof of resolution.
 - **Relevant files:** `app/projects/[slug]/page.tsx`, `lib/projects.ts`, and runtime/build output (needs a reproducible trace to pinpoint).
 - **Recommended fix:** First reproduce with server logs and a clean production build; capture response body, React/Next server stack, and client chunk request timing. Only fix after root cause is established.
 - **Verification:** Repeat direct route, homepage card navigation, refresh, and back/forward at least 20 times in Chromium and Firefox/WebKit; require zero 5xx, unhandled rejections, or hydration errors.
@@ -23,4 +23,4 @@
 - Low (P3): 0 verified functional bugs
 - Unverified suspicions: none reported as bugs
 
-The home route and Auto Downloader detail route returned 200. A second direct Seek navigation returned 200. No console error was captured, although a page exception was captured in the broader sweep. No failed network request appeared in that run.
+The home route and Auto Downloader detail route returned 200. In the follow-up clean production run, 20/20 direct Seek requests returned 200 and the E2E Seek detail check passed. The initial page exception remains unexplained. No failed network request appeared in either recorded sweep.

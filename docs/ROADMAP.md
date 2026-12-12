@@ -19,6 +19,19 @@
 | 6 — Quality and device checks | **Automated checks complete; manual checks open** | Lint, TypeScript, production build, 36 passing Playwright checks (8 viewport-specific skips), six-viewport/DPR sweep, 82 extension source tests, zero-vulnerability npm audit, and Lighthouse lab runs pass. Physical iOS/Android, actual Safari, screen-reader and low-power GPU checks remain open. |
 | 7 — Release preparation | **Prepared locally; owner decisions remain** | Node 24 Vercel configuration, environment checklist and post-deploy smoke steps are documented. Production routes and metadata were smoke-tested. Do not connect, push or deploy before owner review and explicit authorization. |
 
+## Obsidian 2.0 cinematic rounds
+
+| Round | Status | Evidence / remaining work |
+|---|---|---|
+| 00 — Browser audit | **Complete** | Baseline screenshots and browser review committed in `812836f`; one intermittent Seek 500 recorded, with unknown cause. |
+| 01 — Core recovery and opening transformation | **In progress** | Production build and 16 applicable Chromium E2E checks pass. Opening now has kinetic typography, screen light sweep, laptop drift and mobile light movement; reduced-motion disables these keyframes. Clean production Chrome returned 200 for 20/20 repeated direct Seek requests. The prior intermittent 500 is not proven resolved. Hero-to-3D asset continuity, complete camera timeline review and fully cinematic Chapters 03–06 remain open. |
+
+- [x] Record current motion ownership, lifecycle and six-chapter status in [`MOTION_ARCHITECTURE.md`](MOTION_ARCHITECTURE.md).
+- [ ] Diagnose the intermittent Seek route 500 if it reappears; retain production route regression coverage.
+- [ ] Develop a continuous, measurable hero-to-laptop transition without altering the calibrated Projects handoff.
+- [ ] Add real project evidence only after owner-approved captures are available; do not fabricate UI or capabilities.
+- [ ] Design meaningful Engineering Lab, Journey, Finale, and mobile cinematic chapters with accessible no-motion alternatives.
+
 ## Content and publication gates
 
 - [x] Verify project features, technology stacks, source links and release status against local sources and public GitHub metadata. Seek has no discoverable public repo/release; the extension has a public v1.0.0 release.
