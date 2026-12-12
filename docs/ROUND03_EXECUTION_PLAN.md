@@ -39,7 +39,7 @@ The overnight autopilot brief refers to a complete Round 03 specification, but n
 - Focused desktop/mobile Chromium tests pass for Project Universe, Journey links, responsive Lab controls and command-palette keyboard flow.
 - Full browser matrix: 38 passed, 17 failed, 9 skipped. WebKit passed its applicable checks; Firefox contexts crashed. One desktop Chromium palette run timed out in the full matrix after passing in focused runs. Details are in the Round 03 progress log.
 - Eight desktop/mobile chapter screenshots are saved under `audit/evidence/round03/` with no page errors during capture.
-- Latest production build and route smoke pass; the existing production preview responds on `127.0.0.1:3000`. The implementation/evidence commit is `f931cf7`. No push or deploy.
+- Latest production build and route smoke pass; the existing production preview responds on `127.0.0.1:3000`. Commits: `f931cf7` (implementation and initial evidence), `72c5651` (keyboard checks and final viewport screenshots). No push or deploy.
 
 ## Acceptance checks
 

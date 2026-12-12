@@ -17,7 +17,8 @@
 - Current branch: `main`.
 - Starting commit: `93b9fc9`.
 - Verified implementation/evidence commit: `f931cf7` (`feat: add evidence-led project and runtime explorers`).
-- Follow-up verification and documentation updates are in progress; no push or deploy.
+- Follow-up test/evidence commit: `72c5651` (`test: verify cinematic chapter keyboard controls`).
+- Documentation now records both commits; no push or deploy.
 
 ### Verification baseline
 

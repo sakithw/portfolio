@@ -130,4 +130,4 @@ Vercel's project setup is documented in [`VERCEL_DEPLOYMENT.md`](VERCEL_DEPLOYME
 - Figma tools were not exposed in this session; no new Figma measurements were claimed. The round preserves the checked-in measured layout contract.
 - `npm run build` passed with both project routes prerendered. Post-build smoke requests to `/`, `/projects/seek` and `/projects/auto-downloader` at `http://127.0.0.1:3000` all returned HTTP 200. The pre-existing preview remains responsive. A read-only `Get-NetTCPConnection` query for port 3000 returned Windows sandbox `Access denied`, so the listening PID could not be recorded.
 - No new dependencies were introduced. No push or deploy occurred.
-- Implementation and initial evidence commit: `f931cf7` (`feat: add evidence-led project and runtime explorers`). A follow-up commit will record the refreshed full-viewport captures and explicit keyboard checks.
+- Implementation and initial evidence commit: `f931cf7` (`feat: add evidence-led project and runtime explorers`). Follow-up keyboard and final viewport evidence commit: `72c5651` (`test: verify cinematic chapter keyboard controls`).
