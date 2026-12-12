@@ -23,7 +23,7 @@ function supportsWebGL() {
   }
 }
 
-export function CinematicExperience({ children }: { children: ReactNode }) {
+export function CinematicExperience({ children, intro }: { children: ReactNode; intro: ReactNode }) {
   const sequenceRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLElement>(null);
   const stickyRef = useRef<HTMLDivElement>(null);
@@ -50,70 +50,104 @@ export function CinematicExperience({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const preferred = window.matchMedia("(min-width: 1200px) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
-    if (!preferred.matches) return;
-    const hasWebGL = supportsWebGL();
-    const capabilityFrame = requestAnimationFrame(() => setWebglAvailable(hasWebGL));
-
     gsap.registerPlugin(ScrollTrigger);
     const sequence = sequenceRef.current;
     const sticky = stickyRef.current;
     const stage = stageRef.current;
     if (!sequence || !sticky || !stage) return;
 
+    let revertMotion: () => void = () => undefined;
     const setHandoffOrigin = () => {
       const projects = sequence.querySelector<HTMLElement>("#projects");
       if (projects) sticky.style.setProperty("--handoff-origin-y", `${projects.getBoundingClientRect().top}px`);
     };
 
-    const context = gsap.context(() => {
-      const timeline = gsap.timeline({
-        defaults: { ease: "none" },
-        onUpdate: () => invalidateSceneRef.current?.(),
-        scrollTrigger: {
-          trigger: stage,
-          start: "top top",
-          end: "bottom bottom",
-          scrub: 0.65,
-          invalidateOnRefresh: true,
-          onUpdate: setHandoffOrigin,
-          onRefresh: setHandoffOrigin,
-        },
-      });
+    const attachMotion = (hasWebGL: boolean) => {
+      const context = gsap.context(() => {
+        const timeline = gsap.timeline({
+          defaults: { ease: "none" },
+          onUpdate: () => invalidateSceneRef.current?.(),
+          scrollTrigger: {
+            trigger: hasWebGL ? sequence : stage,
+            start: "top top",
+            end: "bottom bottom",
+            scrub: 0.65,
+            invalidateOnRefresh: true,
+            onUpdate: setHandoffOrigin,
+            onRefresh: setHandoffOrigin,
+          },
+        });
 
-      timeline.fromTo(motionRef.current, { value: 0 }, { value: 1, duration: 1 }, 0);
-      if (storyCopyRef.current) timeline.to(storyCopyRef.current, { autoAlpha: 0, y: -24, duration: 0.2 }, 0.32);
-      if (!hasWebGL && fallbackRef.current) {
-        timeline.fromTo(lidRef.current, { rotationX: 50 }, { rotationX: 0, duration: 0.36 }, 0.05);
-        timeline.to(fallbackRef.current, { scale: 2.9, y: "-9vh", duration: 0.54 }, 0.37);
-        timeline.to(fallbackRef.current, { autoAlpha: 0, duration: 0.08 }, 0.92);
+        if (hasWebGL) {
+          timeline.fromTo(motionRef.current, { value: 0 }, { value: 1, duration: 1 }, 0);
+          if (storyCopyRef.current) {
+            timeline.fromTo(storyCopyRef.current, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.08 }, 0.43);
+            timeline.to(storyCopyRef.current, { autoAlpha: 0, y: -24, duration: 0.14 }, 0.7);
+          }
+          if (handoffRef.current) timeline.fromTo(handoffRef.current, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.08 }, 0.91);
+          if (backdropRef.current) timeline.to(backdropRef.current, { autoAlpha: 0, duration: 0.05 }, 0.95);
+          if (glowRef.current) timeline.to(glowRef.current, { autoAlpha: 0, duration: 0.05 }, 0.95);
+          if (sceneRef.current) timeline.to(sceneRef.current, { autoAlpha: 0, duration: 0.05 }, 0.96);
+        } else {
+          if (fallbackRef.current) {
+            timeline.fromTo(lidRef.current, { rotationX: 50 }, { rotationX: 0, duration: 0.36 }, 0.05);
+            timeline.to(fallbackRef.current, { scale: 2.9, y: "-9vh", duration: 0.54 }, 0.37);
+            timeline.to(fallbackRef.current, { autoAlpha: 0, duration: 0.08 }, 0.92);
+          }
+          if (storyCopyRef.current) timeline.to(storyCopyRef.current, { autoAlpha: 0, y: -24, duration: 0.2 }, 0.32);
+          if (handoffRef.current) timeline.fromTo(handoffRef.current, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.16 }, 0.82);
+          if (backdropRef.current) timeline.to(backdropRef.current, { autoAlpha: 0, duration: 0.1 }, 0.9);
+          if (glowRef.current) timeline.to(glowRef.current, { autoAlpha: 0, duration: 0.1 }, 0.9);
+          if (sceneRef.current) timeline.to(sceneRef.current, { autoAlpha: 0, duration: 0.1 }, 0.91);
+        }
+        setHandoffOrigin();
+      }, sequence);
+
+      const onResize = () => ScrollTrigger.refresh();
+      window.addEventListener("resize", onResize);
+      return () => {
+        window.removeEventListener("resize", onResize);
+        context.revert();
+      };
+    };
+
+    const updateCapability = () => {
+      revertMotion();
+      revertMotion = () => undefined;
+      setWebglAvailable(false);
+      setWebglReady(false);
+      if (!preferred.matches) {
+        ScrollTrigger.refresh();
+        return;
       }
-      if (handoffRef.current) timeline.fromTo(handoffRef.current, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.16 }, 0.82);
-      if (backdropRef.current) timeline.to(backdropRef.current, { autoAlpha: 0, duration: 0.1 }, 0.9);
-      if (glowRef.current) timeline.to(glowRef.current, { autoAlpha: 0, duration: 0.1 }, 0.9);
-      if (sceneRef.current) timeline.to(sceneRef.current, { autoAlpha: 0, duration: 0.1 }, 0.91);
-      setHandoffOrigin();
-    }, sequence);
+      const hasWebGL = supportsWebGL();
+      setWebglAvailable(hasWebGL);
+      revertMotion = attachMotion(hasWebGL);
+      ScrollTrigger.refresh();
+    };
 
-    const onResize = () => ScrollTrigger.refresh();
-    window.addEventListener("resize", onResize);
+    preferred.addEventListener("change", updateCapability);
+    updateCapability();
     return () => {
-      cancelAnimationFrame(capabilityFrame);
-      window.removeEventListener("resize", onResize);
-      context.revert();
+      preferred.removeEventListener("change", updateCapability);
+      revertMotion();
     };
   }, []);
 
   return (
-    <div className="experience-sequence" ref={sequenceRef}>
+    <div className={`experience-sequence${webglReady ? " experience-sequence--scene-ready" : ""}`} ref={sequenceRef}>
+      <div className="experience-canvas-host" aria-hidden="true">
+        <div className="experience-canvas" ref={sceneRef}>
+          {webglAvailable && <LaptopScene motion={motionRef} onContextLost={handleSceneFailure} onReady={handleSceneReady} />}
+        </div>
+      </div>
+      {intro}
       <section aria-labelledby="experience-title" className="experience-stage" ref={stageRef}>
         <div className={`experience-stage__sticky${webglReady ? " is-scene-ready" : ""}`} ref={stickyRef}>
           <div className="experience-stage__backdrop" ref={backdropRef} />
           <div aria-hidden="true" className="experience-stage__glow" ref={glowRef}>
             <Image alt="" height={345} src="/assets/laptop-bloom.svg" width={454} />
             <Image alt="" height={194} src="/assets/laptop-bloom-center.svg" width={263} />
-          </div>
-          <div aria-hidden="true" className="experience-canvas" ref={sceneRef}>
-            {webglAvailable && <LaptopScene motion={motionRef} onContextLost={handleSceneFailure} onReady={handleSceneReady} />}
           </div>
           <div aria-hidden="true" className="experience-fallback" ref={fallbackRef}>
             <div className="experience-laptop__lid" ref={lidRef}>

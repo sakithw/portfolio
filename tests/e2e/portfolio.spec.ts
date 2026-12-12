@@ -22,8 +22,14 @@ test("home page exposes its sections and clearly labeled project previews", asyn
   await expect(lab.getByText(/one demand-rendered canvas/i)).toBeVisible();
 });
 
-test("command palette opens with the keyboard, filters, and navigates", async ({ page }) => {
+test("command palette opens with the keyboard, filters, and navigates", async ({ page, isMobile }) => {
   await page.goto("/");
+  if (isMobile) {
+    const menuButton = page.locator(".mobile-menu-trigger");
+    await menuButton.click();
+    await expect(menuButton).toHaveAttribute("aria-expanded", "true");
+    await menuButton.click();
+  }
   await page.keyboard.press("Control+k");
 
   const dialog = page.getByRole("dialog", { name: "Find your way around." });
@@ -76,6 +82,50 @@ test("reduced motion keeps semantic Projects available without loading a WebGL s
   ).toBe("none");
   await expect(page.getByRole("heading", { name: "Selected work" })).toBeVisible();
   await expect(page.getByRole("link", { name: /seek/i })).toBeVisible();
+});
+
+test("desktop laptop scene remains a single canvas from the hero through the Projects handoff", async ({ page, isMobile }) => {
+  test.skip(isMobile, "The continuous WebGL scene is limited to large fine-pointer viewports.");
+  await page.goto("/");
+
+  const stage = page.locator(".experience-stage__sticky");
+  await expect(stage).toHaveClass(/is-scene-ready/);
+  await expect(page.locator(".hero-art .laptop-fallback")).toHaveCSS("visibility", "hidden");
+  await expect(page.locator(".experience-canvas-host canvas")).toHaveCount(1);
+
+  const canvasHost = page.locator(".experience-canvas-host");
+  for (const scrollY of [0, 360, 900, 1350]) {
+    await page.evaluate((position) => window.scrollTo(0, position), scrollY);
+    await expect.poll(() => canvasHost.evaluate((element) => Math.round(element.getBoundingClientRect().top))).toBe(0);
+    await expect(page.locator(".experience-canvas-host canvas")).toHaveCount(1);
+  }
+
+  await page.evaluate(() => window.scrollTo(0, 360));
+  await expect.poll(() => canvasHost.evaluate((element) => Math.round(element.getBoundingClientRect().top))).toBe(0);
+  await expect(page.locator(".experience-canvas-host canvas")).toHaveCount(1);
+});
+
+test("the WebGL scene follows desktop capability changes after resizing", async ({ page, isMobile }) => {
+  test.skip(isMobile, "Capability changes are checked from a desktop viewport.");
+  await page.goto("/");
+
+  await expect(page.locator(".experience-canvas-host canvas")).toHaveCount(1);
+  await page.setViewportSize({ width: 1024, height: 768 });
+  await expect(page.locator(".experience-canvas-host canvas")).toHaveCount(0);
+  await expect(page.locator(".hero-art .laptop-fallback")).toBeVisible();
+
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await expect(page.locator(".experience-canvas-host canvas")).toHaveCount(1);
+  await expect(page.locator(".experience-sequence")).toHaveClass(/experience-sequence--scene-ready/);
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(page.locator(".experience-canvas-host canvas")).toHaveCount(0);
+  await expect(page.locator(".experience-stage")).toBeHidden();
+  await expect(page.locator(".hero-art .laptop-fallback")).toBeVisible();
+
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await expect(page.locator(".experience-canvas-host canvas")).toHaveCount(1);
+  await expect(page.locator(".experience-sequence")).toHaveClass(/experience-sequence--scene-ready/);
 });
 
 test("unsupported WebGL uses the CSS laptop fallback and keeps Projects usable", async ({ page, isMobile }) => {
@@ -182,10 +232,11 @@ test("Journey progress and the contact aperture follow scroll without removing c
   const journey = page.locator("#journey");
   const progress = page.locator(".journey-progress");
   await expect(page.getByRole("heading", { name: "The journey" })).toBeVisible();
-  await page.evaluate(() => {
-    const section = document.querySelector<HTMLElement>("#journey");
-    if (section) window.scrollTo(0, section.offsetTop + section.offsetHeight * 0.55);
+  const journeyBounds = await journey.evaluate((section) => {
+    const rect = section.getBoundingClientRect();
+    return { top: rect.top + window.scrollY, height: rect.height };
   });
+  await page.evaluate(({ top, height }) => window.scrollTo(0, top + height * 0.55), journeyBounds);
   await expect
     .poll(() => progress.evaluate((element) => {
       const matrix = new DOMMatrixReadOnly(getComputedStyle(element).transform);

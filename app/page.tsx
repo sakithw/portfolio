@@ -12,8 +12,7 @@ export default function Home() {
       <a className="skip-link" href="#main-content">Skip to content</a>
       <SiteHeader />
       <main id="main-content">
-        <HeroSection />
-        <CinematicExperience>
+        <CinematicExperience intro={<HeroSection />}>
           <ProjectsSection />
         </CinematicExperience>
         <CinematicNarrative>

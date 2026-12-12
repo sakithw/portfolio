@@ -6,6 +6,7 @@
 - **Opening viewport:** `app/components.css` owns the small, decorative-but-scene-linked opening motion: headline clip reveal, laptop drift, screen light sweep, and a restrained mobile light shift. These effects operate on separate hero elements and do not write to GSAP-controlled transforms. `prefers-reduced-motion` disables them.
 - **Laptop chapter:** `components/cinematic/CinematicExperience.tsx` owns desktop capability detection, one GSAP timeline, one ScrollTrigger, the chapter progress ref, handoff DOM geometry, and cleanup. The browser's native scroll position is authoritative; Lenis is intentionally absent.
 - **3D rendering:** `components/cinematic/LaptopScene.tsx` owns the React Three Fiber canvas and laptop resources. `useFrame` reads the shared progress ref, updates lid/camera/texture, and uses demand rendering invalidated by GSAP updates. Scene cleanup disposes textures; context loss switches to the HTML fallback.
+- **Continuous desktop opening:** the same canvas and laptop model now begin beneath the hero and remain mounted through the Projects handoff. The shared timeline maps its first half from a compact opening pose into the existing chapter pose; its second half preserves the calibrated laptop-to-DOM sequence. The hero's CSS laptop is hidden only after the WebGL scene reports ready.
 - **Project handoff:** the actual Projects DOM is kept semantic and visible. A measured screenshot texture and mirror provide the visual screen blend; sampled geometry is documented in `FIGMA_IMPLEMENTATION_HANDOFF.md`.
 - **Responsive and reduced motion:** desktop WebGL is restricted to a wide, fine-pointer, no-preference device. Tablet/mobile use a lightweight CSS composition and native scroll. Reduced motion removes the cinematic stage and opening keyframes while retaining headings, routes and links.
 
@@ -31,11 +32,15 @@
 
 ## Round 02 additions and verification
 
+- The desktop hero and laptop chapter share a single sticky canvas host, avoiding a second scene or a cross-fade between separate laptop renderings. On a 0–1 scene progress range, 0–0.5 maps the hero pose to the established Chapter 02 pose, and 0.5–1 preserves the chapter choreography and Projects handoff.
+- WebGL is gated to wide, fine-pointer, no-preference devices. Media-query capability changes remove or rebuild the scene and GSAP motion; tablet/mobile, reduced-motion, unsupported-WebGL and context-loss states continue to use semantic HTML and the CSS laptop fallback.
+- The production browser matrix passed 46 tests with 10 expected skips across desktop Chromium, mobile Chromium, Firefox and WebKit. It exercised the continuous single-canvas sequence, reverse scrolling, viewport capability changes, static fallbacks, reduced motion and Journey progress. The test run is automated emulation, not real-device or screen-reader evidence.
+
 - `components/cinematic/CinematicNarrative.tsx` owns Journey and Finale scroll effects inside a scoped GSAP context. It returns immediately for `prefers-reduced-motion`, uses responsive transforms for the Journey marker, and reverts the context and media handlers on unmount.
 - `components/sections/ArchitectureLab.tsx` maps the actual page, GSAP progress, R3F canvas and Projects DOM. It is interactive HTML, not a physics simulation. Its selected detail is announced through `aria-live`.
 - `components/projects/ProjectWorkflow.tsx` describes verified Seek and Auto Downloader stages. It is disclosed as an explanation, not a running simulation.
 - Round 02 Playwright evidence sampled laptop progress at 0.25, 0.50, 0.75, then reversed through 0.50 and 0.25. Chromium showed no page errors or failed network requests in that capture. Five viewport measurements showed no horizontal overflow. Desktop widths mounted one canvas; tablet and mobile mounted none.
-- The desktop hero illustration is still separate from the Chapter 02 Three.js laptop. The rendered 1440px screenshot confirms both scenes in sequence, so the requested continuous object transformation is not complete.
+- On the supported desktop path, the hero illustration is replaced by the same R3F laptop scene before the scroll sequence begins, and that scene remains through the Projects handoff. The CSS laptop remains a separately rendered fallback on unsupported or reduced-motion paths.
 - Round 02 screenshot captures are under `audit/evidence/round02/`. Chromium emulation does not measure real GPU memory, stable FPS, physical mobile behavior, actual Safari or assistive technology.
 
 The storyboard and implementation remain intentionally distinct. Chapters 03–06 now have interactive or scroll-reactive elements, but those elements do not make every chapter a complete cinematic experience.

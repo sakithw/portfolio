@@ -664,6 +664,30 @@
 .experience-sequence {
   position: relative;
   isolation: isolate;
+  background: var(--color-bg-hero);
+}
+
+.experience-canvas-host {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  height: 100svh;
+  margin-bottom: -100svh;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.experience-sequence--scene-ready .hero-section {
+  background: transparent;
+}
+
+.experience-sequence--scene-ready .hero-art .laptop-fallback {
+  visibility: hidden;
+  animation-play-state: paused;
+}
+
+.experience-sequence--scene-ready .experience-stage__backdrop {
+  background: transparent;
 }
 
 .experience-stage {
@@ -711,7 +735,6 @@
 
 .experience-canvas {
   position: absolute;
-  z-index: 2;
   inset: 0;
   pointer-events: none;
 }

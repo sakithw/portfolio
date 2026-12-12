@@ -153,9 +153,11 @@ function LaptopModel({ motion, invalidate, onReady }: {
 
   useFrame(({ camera }) => {
     const progress = motion.current.value;
-    const opening = smoothstep((progress - 0.02) / 0.32);
-    const zoom = smoothstep((progress - 0.36) / 0.56);
-    const activeTexture = progress > 0.45 && capturedTexture.current ? capturedTexture.current : screenTexture;
+    const chapterProgress = Math.max(0, Math.min(1, (progress - 0.5) / 0.5));
+    const introProgress = smoothstep(progress / 0.5);
+    const opening = smoothstep((chapterProgress - 0.02) / 0.32);
+    const zoom = smoothstep((chapterProgress - 0.36) / 0.56);
+    const activeTexture = chapterProgress > 0.45 && capturedTexture.current ? capturedTexture.current : screenTexture;
     if (screenMaterial.current && screenMaterial.current.map !== activeTexture) {
       screenMaterial.current.map = activeTexture;
       screenMaterial.current.needsUpdate = true;
@@ -163,10 +165,11 @@ function LaptopModel({ motion, invalidate, onReady }: {
 
     if (lid.current) lid.current.rotation.x = -1.18 + opening * 1.08;
     if (root.current) {
-      const scale = 0.94 + zoom * 1.8;
+      const stageScale = 0.94 + zoom * 1.8;
+      const scale = 0.68 + (stageScale - 0.68) * introProgress;
       root.current.scale.setScalar(scale);
-      root.current.position.y = -0.1 + zoom * 0.18;
-      root.current.position.x = 1.1 - zoom * 0.9;
+      root.current.position.y = 0.65 + (-0.1 + zoom * 0.18 - 0.65) * introProgress;
+      root.current.position.x = 0.55 + (1.1 - zoom * 0.9 - 0.55) * introProgress;
     }
 
     camera.position.set(0, 1.7 - zoom * 0.9, 5.8 - zoom * 4.05);
