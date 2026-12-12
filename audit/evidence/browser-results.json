@@ -1,0 +1,320 @@
+{
+  "engine": "Google Chrome via Playwright",
+  "startedAt": "2026-12-12T16:02:51.513Z",
+  "pages": [
+    {
+      "url": "http://127.0.0.1:3000/",
+      "viewport": "1440x900 DPR1",
+      "title": "Sakith Wijesinghe — Developer, maker, and curious by default",
+      "sections": [
+        {
+          "id": "home",
+          "heading": "BUILDING\nTHINGS THAT\nFEEL ALIVE.",
+          "height": 900,
+          "top": 0
+        },
+        {
+          "id": null,
+          "heading": "THE EXPERIENCE\nSTARTS HERE.",
+          "height": 1800,
+          "top": 900
+        },
+        {
+          "id": null,
+          "heading": "",
+          "height": 900,
+          "top": 2700
+        },
+        {
+          "id": "projects",
+          "heading": "SELECTED\nWORK.",
+          "height": 919,
+          "top": 1800
+        },
+        {
+          "id": "about",
+          "heading": "CURIOUS.\nHANDS-ON.\nALWAYS BUILDING.",
+          "height": 822,
+          "top": 2719
+        },
+        {
+          "id": "journey",
+          "heading": "The journey",
+          "height": 526,
+          "top": 3541
+        },
+        {
+          "id": "contact",
+          "heading": "HAVE AN IDEA WORTH BUILDING?",
+          "height": 676,
+          "top": 4067
+        }
+      ],
+      "canvas": 1,
+      "bodyHeight": 4813,
+      "links": [
+        {
+          "text": "Skip to content",
+          "href": "http://127.0.0.1:3000/#main-content",
+          "target": ""
+        },
+        {
+          "text": "SW.",
+          "href": "http://127.0.0.1:3000/",
+          "target": ""
+        },
+        {
+          "text": "Work",
+          "href": "http://127.0.0.1:3000/#projects",
+          "target": ""
+        },
+        {
+          "text": "About",
+          "href": "http://127.0.0.1:3000/#about",
+          "target": ""
+        },
+        {
+          "text": "Journey",
+          "href": "http://127.0.0.1:3000/#journey",
+          "target": ""
+        },
+        {
+          "text": "Contact",
+          "href": "http://127.0.0.1:3000/#contact",
+          "target": ""
+        },
+        {
+          "text": "Work",
+          "href": "http://127.0.0.1:3000/#projects",
+          "target": ""
+        },
+        {
+          "text": "About",
+          "href": "http://127.0.0.1:3000/#about",
+          "target": ""
+        },
+        {
+          "text": "Contact",
+          "href": "http://127.0.0.1:3000/#contact",
+          "target": ""
+        },
+        {
+          "text": "Visit GitHub\n↗",
+          "href": "https://github.com/sakithw",
+          "target": "_blank"
+        },
+        {
+          "text": "01\nWORK",
+          "href": "http://127.0.0.1:3000/#projects",
+          "target": ""
+        },
+        {
+          "text": "02\nABOUT",
+          "href": "http://127.0.0.1:3000/#about",
+          "target": ""
+        },
+        {
+          "text": "03\nCONTACT",
+          "href": "http://127.0.0.1:3000/#contact",
+          "target": ""
+        },
+        {
+          "text": "04\nHOME",
+          "href": "http://127.0.0.1:3000/",
+          "target": ""
+        },
+        {
+          "text": "01Seek / File searchPROJECT",
+          "href": "http://127.0.0.1:3000/projects/seek",
+          "target": ""
+        },
+        {
+          "text": "02Auto DownloaderPROJECT",
+          "href": "http://127.0.0.1:3000/projects/auto-downloader",
+          "target": ""
+        },
+        {
+          "text": "03My journey & skillsABOUT",
+          "href": "http://127.0.0.1:3000/#journey",
+          "target": ""
+        },
+        {
+          "text": "04Start a conversationCONTACT",
+          "href": "http://127.0.0.1:3000/#contact",
+          "target": ""
+        },
+        {
+          "text": "Explore projects\n↗",
+          "href": "http://127.0.0.1:3000/#projects",
+          "target": ""
+        },
+        {
+          "text": "Visit GitHub\n↗",
+          "href": "https://github.com/sakithw",
+          "target": "_blank"
+        },
+        {
+          "text": "SEEK / SEARCH\nFilename search / content mode\nEverything SDK 2\nOpt-in SQLite FTS5\nSelected folders only\nWindows 11 x64\nCONCEPT UI / NOT AN APP SCREENSHOT\n\n01 / WINDOWS\n\nSeek\n\nLocal-first Windows 11 file search with opt-in content indexing.\n\nWINDOWS / PREVIEW.6\n↗",
+          "href": "http://127.0.0.1:3000/projects/seek",
+          "target": ""
+        },
+        {
+          "text": "PACKAGED EXTENSION ICON / NO POPUP CAPTURE\n\n02 / EXTENSION\n\nAuto Downloader\n\nA Chrome extension that attempts one guarded click on supported download pages.\n\nCHROME / V1.0.0\n↗",
+          "href": "http://127.0.0.1:3000/projects/auto-downloader",
+          "target": ""
+        },
+        {
+          "text": "Connect on GitHub\n↗",
+          "href": "https://github.com/sakithw",
+          "target": "_blank"
+        },
+        {
+          "text": "BACK TO TOP ↑",
+          "href": "http://127.0.0.1:3000/#home",
+          "target": ""
+        }
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:3000/",
+      "viewport": "390x844 DPR1",
+      "bodyWidth": 390,
+      "viewportWidth": 390,
+      "horizontalOverflow": false,
+      "canvas": 0,
+      "menuButtons": [
+        "MENU +"
+      ]
+    },
+    {
+      "mobileAfterSeekClick": "http://127.0.0.1:3000/"
+    },
+    {
+      "url": "http://127.0.0.1:3000/projects/seek",
+      "status": 500,
+      "title": "",
+      "h1": [],
+      "links": [
+        {
+          "text": "Next.js 16.4.5 (stale)\nTurbopack",
+          "href": "https://nextjs.org/docs/messages/version-staleness"
+        }
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:3000/projects/auto-downloader",
+      "status": 200,
+      "title": "Auto Downloader — Sakith Wijesinghe",
+      "h1": [
+        "Auto Downloader"
+      ],
+      "links": [
+        {
+          "text": "Skip to content",
+          "href": "http://127.0.0.1:3000/projects/auto-downloader#project-content"
+        },
+        {
+          "text": "SW.",
+          "href": "http://127.0.0.1:3000/"
+        },
+        {
+          "text": "Work",
+          "href": "http://127.0.0.1:3000/#projects"
+        },
+        {
+          "text": "About",
+          "href": "http://127.0.0.1:3000/#about"
+        },
+        {
+          "text": "Journey",
+          "href": "http://127.0.0.1:3000/#journey"
+        },
+        {
+          "text": "Contact",
+          "href": "http://127.0.0.1:3000/#contact"
+        },
+        {
+          "text": "Work",
+          "href": "http://127.0.0.1:3000/#projects"
+        },
+        {
+          "text": "About",
+          "href": "http://127.0.0.1:3000/#about"
+        },
+        {
+          "text": "Contact",
+          "href": "http://127.0.0.1:3000/#contact"
+        },
+        {
+          "text": "Visit GitHub\n↗",
+          "href": "https://github.com/sakithw"
+        },
+        {
+          "text": "01\nWORK",
+          "href": "http://127.0.0.1:3000/#projects"
+        },
+        {
+          "text": "02\nABOUT",
+          "href": "http://127.0.0.1:3000/#about"
+        },
+        {
+          "text": "03\nCONTACT",
+          "href": "http://127.0.0.1:3000/#contact"
+        },
+        {
+          "text": "04\nHOME",
+          "href": "http://127.0.0.1:3000/"
+        },
+        {
+          "text": "01Seek / File searchPROJECT",
+          "href": "http://127.0.0.1:3000/projects/seek"
+        },
+        {
+          "text": "02Auto DownloaderPROJECT",
+          "href": "http://127.0.0.1:3000/projects/auto-downloader"
+        },
+        {
+          "text": "03My journey & skillsABOUT",
+          "href": "http://127.0.0.1:3000/#journey"
+        },
+        {
+          "text": "04Start a conversationCONTACT",
+          "href": "http://127.0.0.1:3000/#contact"
+        },
+        {
+          "text": "← ALL PROJECTS",
+          "href": "http://127.0.0.1:3000/#projects"
+        },
+        {
+          "text": "Back to selected work\n↗",
+          "href": "http://127.0.0.1:3000/#projects"
+        },
+        {
+          "text": "View GitHub source\n↗",
+          "href": "https://github.com/sakithw/FitGirl-FuckingFast-Auto-Downloader"
+        },
+        {
+          "text": "Download v1.0.0\n↗",
+          "href": "https://github.com/sakithw/FitGirl-FuckingFast-Auto-Downloader/releases/download/v1.0.0/FitGirl-FuckingFast-Auto-Downloader-v1.0.0.zip"
+        },
+        {
+          "text": "HOME ↑",
+          "href": "http://127.0.0.1:3000/"
+        }
+      ]
+    }
+  ],
+  "reference": {
+    "status": 200,
+    "title": "Jonathan Jesni: AI & Systems Developer",
+    "url": "https://www.jonathanjesni.com/",
+    "bodyText": "> INIT RENDER PIPELINE ...\n> VISUAL STAGE READY [OK]\n> FETCHING: BLOB B10654A8 ... [OK]\n> FETCHING: BLOB 8A323917 ... [OK]\n> FETCHING: BLOB 44A4B9F7 ... [OK]\n> FETCHING: BLOB 2EBD9148 ... [OK]\n> FETCHING: DRACO_WASM_WRAPPER.JS ... [OK]\n> FETCHING: DRACO_DECODER.WASM ... [OK]\n> FETCHING: HARDWARE_LAPTOP.GLB ... [OK]\n> SYSTEM READY. [OK]\n_\nSkip to main content\n{J}\nProjects\nSkills\nAbout\nContact\nResume\n↗\nJ\no\nn\na\nt\nh\na\nn\nJ\ne\ns\nn\ni\nI engineer self-modifying models, computer vision pipelines, and multi-agent infrastructure from training through deployment.\n\nFinal-year CS at IIIT Pune, Class of 2027. Open to junior AI/ML roles\n and internships.\n\nExplore featured work\nConnect on LinkedIn\nView resume\n↗\nPROJECTS\nSelected Work\nSELECTED WORK\n01 / 03\nNeuro-Genesis Engine title card - self-expanding Mixture-of-Experts, AMD Developer Hackathon Act II\nNeuro-Genesis Engine\nSelf-Modifying Mixture-of-Experts\n\n300-step self-expanding MoE · 4 → 11 experts · ROCm 7.2\n\nBuilt a self-modifying Mixture-of-Experts system that detects training plateaus, asks a local Gemma model to generate new PyTorch expert modules, and hot-swaps validated code into the live network. An AST screen, sandboxed execution, smoke tests, and automatic rollback protect the training run while the model expands from four to eleven experts on AMD ROCm hardware.\n\nDetected loss plateaus and expanded from 4 to 11 experts\nGenerated new PyTorch modules with local Gemma-2-2b-it\nValidated code through AST screening, sandboxing, and rollback\nAgentic AI\nMixture-of-Experts\nAMD/ROCm\nView Source\nRun Visualizer\n‹\n›\nHigh-precision medical image segmentation, Hybrid Xception-VGG DoubleUNet\nModified Double U-Net\nMedical Image Segmentation\n\n0.85 F1 (BUSI, 3-class) · ~25% faster training (AMP)\n\nBuilt a dual-stacked U-Net for three-class breast ultrasound segmentation, combining VGG-19, DenseNet-121, and Xception encoders with attention-gated feature fusion. Mixed-precision training and a combined cross-entropy and Dice objective improved training efficiency while handling class imbalance, reaching a validation F1 of roughly 0.85 on the BUSI dataset.\n\nFused three pretrained encoders through attention gates\nHandled background, benign, and malignant classes\nCut training time by roughly 25% with AMP\nDeep Learning\nMedical Imaging\nComputer Vision\nView Source\n‹\n›\nBandWidth cover\nBandWidth\nAutonomous Multi-Agent CI/CD Pipeline\n\n~2-3 min autonomous review cycle · 30+ autonomous PR cycles, zero dropped handoffs\n\nBuilt a five-agent, cross-model pipeline that autonomously reviews, tests, fixes, and documents GitHub pull requests across six containerized services. A Flask webhook engine routes PR events through sandboxed pytest validation and the GitHub API, while deterministic handoffs keep the workflow recoverable. The system completed more than 30 autonomous review cycles on Google Cloud without dropping an agent handoff.\n\nOrchestrated 5 agents across 6 containerized services\nExecuted sandboxed tests and pushed autonomous fix commits\nCompleted 30+ review cycles with zero dropped handoffs\nAgentic AI\nMulti-Agent\nCI/CD\nView Source\nLive Demo\n01\nNeuro-Genesis Engine\n02\nModified Double U-Net\n03\nBandWidth\nMORE WORK\nAdditional systems\n04\nSynthRescue\n\nAutonomous AI Triage & Synthetic Data Engine\n\n96.7% precision (held-out synthetic val) · >56% false positive reduction vs baseline YOLOv8 · ~4.5s end-to-end\n+\n05\nLudex\n\nHybrid Game Recommendation System\n\n+12-18% NDCG vs standalone CF/CBF baselines (Steam interaction data) · +20% catalog coverage\n+\n\nThere's more on GitHub.\n\nView all repositories\n02 / IN PROGRESS\nLIVE PIPELINES\nCurrently building\nACTIVE\nnode_00\nAgent Observability & RAG Tooling\n[RESEARCH]\n→\n[PROTOTYPE]\n→\n[EVALUATE]\n→\n[REFINE]\n→\n[DEPLOY]\n\nInstrumenting BandWidth's multi-agent runs - trace capture, handoff timelines, and RAG pipeline tooling.\n\nAGENTIC AI\nRAG\nLLMOPS\nCONTRIBUTING\nnode_01\nOpen Source — Roboflow RF-DETR\n[ISSUE]\n→\n[PATCH]\n→\n[REVIEW]\n→\n[MERGE]\n→\n[RELEASE]\n\nContributing to RF-DETR, Roboflow's real-time detection transformer. First patch merged and shipped in v1.9.2 — strict-typing the save_grids module boundary, credited by name in the release notes. Now working through further type-safety issues in the repo.\n\nPYTHON\nTYPE SAFETY\nOPEN SOURCE\n03 / SKILLS\nDRAG TO INTERACT\nThe stack\n\nTechnologies and frameworks I use to engineer robust, scalable systems.\n\n04 / PROFILE\n}<//} =>\nAbout me\n\nI'm a final-year Computer Science student at IIIT Pune who builds real tools, not just coursework. My focus areas are AI/ML, computer vision, and systems design, and I gravitate toward projects that solve practical, tangible problems.\n\nWhether it's training a dual-stacked U-Net for medical image segmentation, generating synthetic disaster scene data in Blender, or engineering a deterministic document converter, I focus on software that works in the real world.\n\nFinal-year CS @ IIIT Pune (Class of 2027) · open to Junior AI/ML roles & internships.\n\nguest@jonathan: ~\n➡︎\n~\nG\nG\nG\nG\nG\nG\ne\ne\ne\ne\ne\ne\nt\nt\nt\n",
+    "canvas": 1,
+    "sections": 5
+  },
+  "consoleErrors": [],
+  "pageErrors": [
+    "Unexpected end of JSON input"
+  ],
+  "failedRequests": []
+}

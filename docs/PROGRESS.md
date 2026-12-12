@@ -60,3 +60,13 @@ Vercel's project setup is documented in [`VERCEL_DEPLOYMENT.md`](VERCEL_DEPLOYME
 
 - Implementation/refinement: `d50e698` (`Calibrate cinematic Projects handoff`).
 - Final content/QA work is included in the local commit created after the checks above passed.
+
+## Comprehensive browser audit (12 December 2026)
+
+- Started from clean `main` at `e08a348`; no changes were present after that milestone. No application code or dependencies were changed during this audit.
+- The connected computer-use browser failed to initialize with a Windows sandbox helper error. As a fallback, installed Google Chrome was controlled using the repository's installed Playwright package against the optimized local production server.
+- Inspected local home at 1440×900 and mobile emulation at 390×844; sampled scroll positions, checked Ctrl+K/Escape command palette, mobile menu expanded state, reduced-motion canvas fallback, overflow, direct project routes, console/page exceptions and request failures. Captured full-page/hero/mobile/menu and project route screenshots under `audit/evidence/`.
+- Home and Auto Downloader returned HTTP 200. Seek returned HTTP 500 once in the route sweep with `Unexpected end of JSON input`; a fresh direct retry returned HTTP 200 and showed all expected verified content. Root cause is unknown; this is logged as one intermittent P1 finding, not a confirmed deterministic defect. No code fix was attempted.
+- The reference website loaded with HTTP 200 and exposed a WebGL canvas plus project/profile content. Its full-page screenshot did not faithfully capture canvas/lazy content; reference motion, mobile and interaction quality remain unverified. No code or assets were copied.
+- Playwright Chromium results do not count as connected desktop Chrome, physical mobile, Safari, Firefox, assistive-technology, GPU memory, or frame-rate testing. Fresh Figma tool access was unavailable; checked-in handoff measurements were used as historical design evidence.
+- Full audit reports, severity/reproduction details, comparison scores with confidence limits, and staged plan are in `audit/PORTFOLIO_AUDIT.md`, `audit/BUG_REPORT.md`, `audit/CINEMATIC_GAP_ANALYSIS.md`, `audit/CINEMATIC_REDESIGN_PLAN.md`, and `audit/BROWSER_TEST_REPORT.md`.
