@@ -396,6 +396,23 @@
   font-style: normal;
 }
 
+.hero-title__line {
+  animation: hero-title-arrive 850ms cubic-bezier(0.2, 0.72, 0.22, 1) both;
+}
+
+.hero-title__line:nth-of-type(2) {
+  animation-delay: 100ms;
+}
+
+.hero-title__line:nth-of-type(3) {
+  animation-delay: 190ms;
+}
+
+@keyframes hero-title-arrive {
+  from { clip-path: inset(0 0 100%); transform: translateY(0.16em) scaleX(0.936); }
+  to { clip-path: inset(0); transform: translateY(0) scaleX(0.936); }
+}
+
 .hero-description {
   margin: 74px 0 0 9px;
   color: var(--color-text-secondary);
@@ -428,6 +445,28 @@
   margin: 63px -27px 0 0;
   overflow: hidden;
   border-radius: 6px;
+  perspective: 1200px;
+}
+
+.hero-art::after {
+  position: absolute;
+  z-index: 3;
+  top: -55%;
+  left: 12%;
+  width: 76%;
+  height: 32%;
+  transform: rotate(-18deg);
+  background: linear-gradient(180deg, transparent, rgb(212 242 154 / 10%), rgb(212 242 154 / 2%), transparent);
+  content: "";
+  pointer-events: none;
+  animation: hero-screen-sweep 7s cubic-bezier(0.55, 0.08, 0.35, 0.96) 900ms infinite;
+}
+
+@keyframes hero-screen-sweep {
+  0%, 18% { top: -55%; opacity: 0; }
+  28% { opacity: 1; }
+  52% { top: 115%; opacity: 0; }
+  100% { top: 115%; opacity: 0; }
 }
 
 .hero-art__bloom,
@@ -465,6 +504,13 @@
   left: 0;
   width: 650px;
   height: 600px;
+  transform-origin: 50% 62%;
+  animation: hero-laptop-drift 8s ease-in-out 1s infinite;
+}
+
+@keyframes hero-laptop-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) rotateY(-2deg) rotateX(0.5deg); }
+  50% { transform: translate3d(0, -9px, 0) rotateY(2deg) rotateX(-0.5deg); }
 }
 
 .laptop-fallback__screen-frame {
@@ -2029,6 +2075,12 @@
     border-radius: 50%;
     background: var(--color-accent-lime);
     content: "";
+    animation: hero-mobile-light 6s ease-in-out 1s infinite alternate;
+  }
+
+  @keyframes hero-mobile-light {
+    from { transform: translate3d(-7px, 4px, 0) scale(0.92); opacity: 0.12; }
+    to { transform: translate3d(11px, -7px, 0) scale(1.08); opacity: 0.2; }
   }
 
   .hero-art__bloom,
@@ -2374,6 +2426,17 @@
 
   .experience-projects {
     margin-top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-title__line,
+  .hero-art::after,
+  .hero-art::before,
+  .laptop-fallback {
+    animation: none !important;
+    clip-path: none;
+    transform: none;
   }
 }
 

@@ -10,6 +10,12 @@ test("home page exposes its sections and clearly labeled project previews", asyn
   await expect(page.getByText(/concept ui \/ not an app screenshot/i)).toBeVisible();
   await expect(page.getByText(/packaged extension icon \/ no popup capture/i)).toBeVisible();
   await expect(page.locator(".project-card__preview img")).toBeVisible();
+  await expect
+    .poll(() => page.locator(".hero-art .laptop-fallback").evaluate((element) => getComputedStyle(element).animationName))
+    .toBe("hero-laptop-drift");
+  await expect
+    .poll(() => page.locator(".hero-art").evaluate((element) => getComputedStyle(element, "::after").animationName))
+    .toBe("hero-screen-sweep");
 });
 
 test("command palette opens with the keyboard, filters, and navigates", async ({ page }) => {
@@ -60,6 +66,10 @@ test("reduced motion keeps semantic Projects available without loading a WebGL s
 
   await expect(page.locator(".experience-stage")).toBeHidden();
   await expect(page.locator(".experience-canvas canvas")).toHaveCount(0);
+  await expect(page.locator(".hero-art .laptop-fallback")).toHaveCSS("animation-name", "none");
+  expect(
+    await page.locator(".hero-art").evaluate((element) => getComputedStyle(element, "::after").animationName),
+  ).toBe("none");
   await expect(page.getByRole("heading", { name: "Selected work" })).toBeVisible();
   await expect(page.getByRole("link", { name: /seek/i })).toBeVisible();
 });
