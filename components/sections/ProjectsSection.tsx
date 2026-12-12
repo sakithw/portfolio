@@ -1,5 +1,6 @@
 import { projects } from "@/lib/projects";
 import { ProjectCard } from "@/components/projects/ProjectCard";
+import { ProjectExplorer } from "@/components/projects/ProjectExplorer";
 
 export function ProjectsIntro({ className = "", headingId = "projects-heading" }: { className?: string; headingId?: string }) {
   return (
@@ -29,6 +30,7 @@ export function ProjectsSection() {
         <div className="project-grid">
           {projects.map((project, index) => <ProjectCard index={index} key={project.slug} project={project} />)}
         </div>
+        <ProjectExplorer />
       </div>
     </section>
   );

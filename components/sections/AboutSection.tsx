@@ -1,9 +1,10 @@
 import { ArchitectureLab } from "@/components/sections/ArchitectureLab";
+import Link from "next/link";
 
 const journey = [
   { step: "01 / STUDY", title: "BSc (Hons) Information Technology", copy: "Pursuing the degree at the University of Moratuwa, Sri Lanka." },
-  { step: "02 / SEEK", title: "Windows file search", copy: "A local-first Windows 11 app with Everything filename search and opt-in local content indexing." },
-  { step: "03 / EXTENSION", title: "Auto Downloader", copy: "A released Chrome extension that attempts one guarded click on a manually opened supported file page." },
+  { step: "02 / SEEK", title: "Windows file search", copy: "A local-first Windows 11 app with Everything filename search and opt-in local content indexing.", href: "/projects/seek" },
+  { step: "03 / EXTENSION", title: "Auto Downloader", copy: "A released Chrome extension that attempts one guarded click on a manually opened supported file page.", href: "/projects/auto-downloader" },
 ];
 
 export function AboutSection() {
@@ -31,7 +32,7 @@ export function AboutSection() {
             {journey.map((item) => (
               <article className="journey-step" key={item.step}>
                 <span>{item.step}</span>
-                <h3>{item.title}</h3>
+                {item.href ? <h3><Link href={item.href}>{item.title}<span aria-hidden="true"> ↗</span></Link></h3> : <h3>{item.title}</h3>}
                 <p>{item.copy}</p>
               </article>
             ))}

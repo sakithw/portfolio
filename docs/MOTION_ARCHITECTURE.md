@@ -40,9 +40,19 @@
 
 - `components/cinematic/CinematicNarrative.tsx` owns Journey and Finale scroll effects inside a scoped GSAP context. It returns immediately for `prefers-reduced-motion`, uses responsive transforms for the Journey marker, and reverts the context and media handlers on unmount.
 - `components/sections/ArchitectureLab.tsx` maps the actual page, GSAP progress, R3F canvas and Projects DOM. It is interactive HTML, not a physics simulation. Its selected detail is announced through `aria-live`.
+- The Engineering Lab also offers four selectable render profiles: capable desktop, touch/tablet, reduced motion, and unavailable WebGL. These descriptions follow the site's breakpoint, pointer, motion preference, canvas gate and fallback behavior. The controls are a factual explainer; they neither detect nor reconfigure the current device.
+- `components/projects/ProjectExplorer.tsx` reads only the established verified project records and selects a case study in accessible HTML. It sits after the calibrated project cards; it adds no canvas, scroll control or new motion owner.
+- `components/cinematic/CinematicNarrative.tsx` continues to apply a horizontal Journey marker above 700px and a vertical marker below 700px, and the contact aperture scales to 112vw on narrow layouts. Mobile uses CSS and native scrolling; it has no dedicated 3D camera sequence.
 - `components/projects/ProjectWorkflow.tsx` describes verified Seek and Auto Downloader stages. It is disclosed as an explanation, not a running simulation.
 - Round 02 Playwright evidence sampled laptop progress at 0.25, 0.50, 0.75, then reversed through 0.50 and 0.25. Chromium showed no page errors or failed network requests in that capture. Five viewport measurements showed no horizontal overflow. Desktop widths mounted one canvas; tablet and mobile mounted none.
 - On the supported desktop path, the hero illustration is replaced by the same R3F laptop scene before the scroll sequence begins, and that scene remains through the Projects handoff. The CSS laptop remains a separately rendered fallback on unsupported or reduced-motion paths.
 - Round 02 screenshot captures are under `audit/evidence/round02/`. Chromium emulation does not measure real GPU memory, stable FPS, physical mobile behavior, actual Safari or assistive technology.
 
 The storyboard and implementation remain intentionally distinct. Chapters 03–06 now have interactive or scroll-reactive elements, but those elements do not make every chapter a complete cinematic experience.
+
+## Round 03 verification note
+
+- Focused Project Universe, Journey, Lab and keyboard palette E2E checks passed on desktop/mobile Chromium. Applicable Playwright WebKit tests passed in the full matrix.
+- The latest full browser matrix reported 38 passed, 17 failed, and 9 skipped. All 17 failures were Firefox browser-context crashes (`browserContext.newPage: Target crashed`); a single desktop Chromium keyboard-palette test timed out in this full run but passed in focused runs. This is not evidence of a clean Firefox run.
+- Lint and TypeScript passed. Lint reported four existing warnings in the ignored `.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs` tooling file.
+- Screenshots are under `audit/evidence/round03/`. They are browser-emulated captures, not physical phone/tablet evidence.

@@ -2532,3 +2532,49 @@
   .contact-aperture { width: 112vw; }
 }
 @media (prefers-reduced-motion: reduce) { .journey-progress { transform: none; } }
+
+/* Evidence-led project selector, placed below the calibrated Projects cards. */
+.project-explorer { margin-top: clamp(72px, 10vw, 132px); padding: clamp(24px, 5vw, 56px); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-lg); background: radial-gradient(ellipse at 10% 0%, rgb(48 73 67 / 24%), transparent 58%), #0d1415; }
+.project-explorer__header { display: flex; align-items: end; justify-content: space-between; gap: 28px; margin-bottom: 32px; }
+.project-explorer__header .eyebrow { margin: 0 0 14px; color: var(--color-accent-lime); font: 9px var(--font-mono); letter-spacing: 0.05em; }
+.project-explorer__header h3 { margin: 0; font-size: clamp(32px, 5vw, 58px); letter-spacing: -0.06em; line-height: 0.96; }
+.project-explorer__header h3 span { color: var(--color-accent-lime); }
+.project-explorer__header > p { max-width: 28ch; margin: 0 0 4px; color: var(--color-text-secondary); font-size: 13px; line-height: 1.55; }
+.project-explorer__selectors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.project-explorer__selector { position: relative; display: grid; min-height: 86px; align-content: space-between; gap: 14px; padding: 16px 42px 16px 18px; border: 1px solid var(--color-border-subtle); border-radius: 10px; background: #0a1011; color: var(--color-text-primary); text-align: left; cursor: pointer; transition: background-color 180ms ease, border-color 180ms ease; }
+.project-explorer__selector > span, .project-explorer__stack > .eyebrow { color: var(--color-text-subdued); font: 9px var(--font-mono); letter-spacing: 0.05em; }
+.project-explorer__selector strong { font-size: 16px; font-weight: 500; }
+.project-explorer__selector i { position: absolute; top: 50%; right: 18px; color: var(--color-text-subdued); font-style: normal; transform: translateY(-50%); }
+.project-explorer__selector.is-active { border-color: var(--color-accent-lime); background: #172320; }
+.project-explorer__selector.is-active > span, .project-explorer__selector.is-active i { color: var(--color-accent-lime); }
+.project-explorer__selector:focus-visible, .project-explorer__link:focus-visible { outline: 2px solid var(--color-accent-lime); outline-offset: 3px; }
+.project-explorer__detail { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(260px, 0.9fr); gap: clamp(24px, 5vw, 60px); margin-top: 14px; padding: clamp(20px, 3vw, 32px); border: 1px solid var(--color-border-subtle); background: rgb(7 12 13 / 62%); }
+.project-explorer__summary > .eyebrow { margin: 0 0 13px; color: var(--color-accent-lime); font: 9px/1.6 var(--font-mono); }
+.project-explorer__summary > p:not(.eyebrow), .project-explorer__stack > p { margin: 0; color: var(--color-text-secondary); font-size: 13px; line-height: 1.65; }
+.project-explorer__link { display: inline-flex; align-items: center; gap: 8px; margin-top: 24px; color: var(--color-text-primary); font-size: 13px; text-decoration-color: var(--color-accent-lime); text-underline-offset: 5px; }
+.project-explorer__link span { color: var(--color-accent-lime); }
+.project-explorer__stack ul { display: flex; flex-wrap: wrap; gap: 7px; margin: 13px 0 17px; padding: 0; list-style: none; }
+.project-explorer__stack li { padding: 6px 9px; border: 1px solid var(--color-border-subtle); border-radius: 999px; color: var(--color-text-primary); font: 9px var(--font-mono); }
+.architecture-lab__profiles { margin-top: 26px; padding-top: 24px; border-top: 1px solid var(--color-border-subtle); }
+.architecture-lab__profiles h4 { margin: 9px 0 7px; font-size: 19px; letter-spacing: -0.035em; }
+.architecture-lab__profiles > div:first-child > p { margin: 0; color: var(--color-text-secondary); font-size: 12px; line-height: 1.5; }
+.architecture-lab__profile-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-top: 16px; }
+.architecture-lab__profile { min-height: 42px; padding: 8px 11px; border: 1px solid var(--color-border-subtle); border-radius: 7px; background: #0a1011; color: var(--color-text-secondary); text-align: left; font-size: 11px; cursor: pointer; }
+.architecture-lab__profile.is-active { border-color: var(--color-accent-lime); background: #172320; color: var(--color-accent-lime); }
+.architecture-lab__profile:focus-visible { outline: 2px solid var(--color-accent-lime); outline-offset: 2px; }
+.architecture-lab__profile-detail { min-height: 120px; margin-top: 10px; padding: 14px; border-left: 2px solid var(--color-accent-lime); background: #0b1213; }
+.architecture-lab__profile-detail > .eyebrow { color: var(--color-accent-lime); font: 9px var(--font-mono); }
+.architecture-lab__profile-detail > p { margin: 8px 0 12px; color: var(--color-text-secondary); font-size: 11px; line-height: 1.5; }
+.architecture-lab__profile-detail dl { display: grid; gap: 8px; margin: 0; }
+.architecture-lab__profile-detail dl > div { display: grid; grid-template-columns: 54px 1fr; gap: 8px; font-size: 10px; line-height: 1.5; }
+.architecture-lab__profile-detail dt { color: var(--color-text-primary); }
+.architecture-lab__profile-detail dd { margin: 0; color: var(--color-text-secondary); }
+.journey-step h3 a { color: inherit; text-decoration-color: transparent; text-underline-offset: 4px; transition: color 180ms ease, text-decoration-color 180ms ease; }
+.journey-step h3 a:hover, .journey-step h3 a:focus-visible { color: var(--color-accent-lime); text-decoration-color: currentColor; }
+@media (max-width: 699px) {
+  .project-explorer { margin-top: 64px; padding: 20px; }
+  .project-explorer__header { display: block; margin-bottom: 22px; }
+  .project-explorer__header > p { margin-top: 14px; }
+  .project-explorer__detail { grid-template-columns: 1fr; gap: 24px; padding: 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .project-explorer__selector, .journey-step h3 a { transition: none; } }

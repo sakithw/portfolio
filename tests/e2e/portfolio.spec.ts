@@ -6,7 +6,7 @@ test("home page exposes its sections and clearly labeled project previews", asyn
   await expect(page.getByRole("heading", { level: 1, name: /building things that feel alive/i })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Selected work" })).toBeAttached();
   await expect(page.getByRole("heading", { name: /curious.*hands-on.*always building/i })).toBeVisible();
-  await expect(page.getByRole("link", { name: /seek/i })).toHaveAttribute("href", "/projects/seek");
+  await expect(page.locator('.project-card[href="/projects/seek"]')).toHaveAttribute("href", "/projects/seek");
   await expect(page.getByText(/concept ui \/ not an app screenshot/i)).toBeVisible();
   await expect(page.getByText(/packaged extension icon \/ no popup capture/i)).toBeVisible();
   await expect(page.locator(".project-card__preview img")).toBeVisible();
@@ -17,13 +17,44 @@ test("home page exposes its sections and clearly labeled project previews", asyn
     .poll(() => page.locator(".hero-art").evaluate((element) => getComputedStyle(element, "::after").animationName))
     .toBe("hero-screen-sweep");
   const lab = page.getByRole("region", { name: /One story/ });
-  await expect(lab.getByRole("button")).toHaveCount(4);
-  await lab.getByRole("button", { name: /React Three Fiber/i }).click();
+  const systemsFlow = lab.locator(".architecture-lab__flow");
+  await expect(systemsFlow.getByRole("button")).toHaveCount(4);
+  await systemsFlow.getByRole("button", { name: /React Three Fiber/i }).click();
   await expect(lab.getByText(/one demand-rendered canvas/i)).toBeVisible();
+  await lab.locator(".architecture-lab__profile-options").getByRole("button", { name: "Reduced motion" }).click();
+  await expect(lab.getByText(/canvas is not mounted/i)).toBeVisible();
+});
+
+test("Project Universe switches factual project evidence and keeps a direct case-study link", async ({ page }) => {
+  await page.goto("/");
+  const explorer = page.getByRole("region", { name: /choose a project/i });
+  const downloader = explorer.getByRole("button", { name: /auto downloader/i });
+  await downloader.click();
+
+  await expect(downloader).toHaveAttribute("aria-pressed", "true");
+  await expect(explorer.getByText(/published on github as v1.0.0/i)).toBeVisible();
+  await expect(explorer.getByRole("list", { name: /auto downloader technologies/i }).getByText("Manifest V3")).toBeVisible();
+  await expect(explorer.getByRole("link", { name: /open auto downloader case study/i })).toHaveAttribute("href", "/projects/auto-downloader");
+});
+
+test("Journey project milestones link to their verified case studies", async ({ page }) => {
+  await page.goto("/");
+  const journey = page.locator("#journey");
+  await expect(journey.getByRole("link", { name: /windows file search/i })).toHaveAttribute("href", "/projects/seek");
+  await expect(journey.getByRole("link", { name: /auto downloader/i })).toHaveAttribute("href", "/projects/auto-downloader");
 });
 
 test("command palette opens with the keyboard, filters, and navigates", async ({ page, isMobile }) => {
   await page.goto("/");
+  const dialog = page.getByRole("dialog", { name: "Find your way around." });
+  if (!isMobile) {
+    // The desktop shortcut is registered after React hydrates. Opening and closing
+    // the actual control gives the browser a deterministic hydration boundary.
+    await page.getByRole("button", { name: "Open command palette" }).click();
+    await expect(dialog).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(dialog).not.toBeVisible();
+  }
   if (isMobile) {
     const menuButton = page.locator(".mobile-menu-trigger");
     await menuButton.click();
@@ -32,11 +63,12 @@ test("command palette opens with the keyboard, filters, and navigates", async ({
   }
   await page.keyboard.press("Control+k");
 
-  const dialog = page.getByRole("dialog", { name: "Find your way around." });
   await expect(dialog).toBeVisible();
-  await dialog.getByRole("searchbox").fill("auto");
+  const searchbox = dialog.getByRole("searchbox");
+  await searchbox.fill("auto");
   await expect(dialog.getByRole("option")).toHaveCount(1);
-  await dialog.getByRole("option").press("Enter");
+  await searchbox.press("ArrowDown");
+  await searchbox.press("Enter");
   await expect(page).toHaveURL(/\/projects\/auto-downloader$/);
 });
 
@@ -81,7 +113,7 @@ test("reduced motion keeps semantic Projects available without loading a WebGL s
     await page.locator(".hero-art").evaluate((element) => getComputedStyle(element, "::after").animationName),
   ).toBe("none");
   await expect(page.getByRole("heading", { name: "Selected work" })).toBeVisible();
-  await expect(page.getByRole("link", { name: /seek/i })).toBeVisible();
+  await expect(page.locator('.project-card[href="/projects/seek"]')).toBeVisible();
 });
 
 test("desktop laptop scene remains a single canvas from the hero through the Projects handoff", async ({ page, isMobile }) => {
@@ -142,7 +174,7 @@ test("unsupported WebGL uses the CSS laptop fallback and keeps Projects usable",
   await expect(page.locator(".experience-canvas canvas")).toHaveCount(0);
   await expect(page.locator(".experience-fallback")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Selected work" })).toBeVisible();
-  await expect(page.getByRole("link", { name: /seek/i })).toBeVisible();
+  await expect(page.locator('.project-card[href="/projects/seek"]')).toBeVisible();
 });
 
 test("WebGL context loss switches to the accessible static laptop fallback", async ({ page, isMobile }) => {
