@@ -1,6 +1,6 @@
 # Implementation progress
 
-- Updated: 7 November 2026
+- Updated: 13 December 2026
 - Branch: `main`
 - Publication state: local work only; nothing has been pushed or deployed.
 
@@ -93,3 +93,14 @@ Vercel's project setup is documented in [`VERCEL_DEPLOYMENT.md`](VERCEL_DEPLOYME
 - The focused production E2E run passed 18 tests with 6 expected skips. The 4-project matrix produced 27 passed, 7 skipped, and 14 failed. WebKit passed 11 with one expected skip. All 12 Firefox tests failed at `browserContext.newPage: Target crashed`, including when run alone with one worker. Two Chromium command-palette checks timed out only in the full parallel matrix; the same command-palette flow passed in the focused run. The current evidence therefore does not establish a Firefox product defect, but Firefox compatibility remains unverified in this machine.
 - Started the optimized production server with `npm.cmd start`; `http://127.0.0.1:3000` returned HTTP 200. A PID/listener mapping was not available in the PowerShell query, so only the successful route response is recorded. The server should be checked again before manual review.
 - No video was captured. No frame-rate, GPU-memory, or target-hardware performance profile was collected. The connected CUA browser is unavailable in this session, so Playwright is the browser automation source. Chromium/WebKit emulation does not represent actual Safari, Firefox, physical devices, or assistive technology.
+
+## Obsidian 2.0 — Round 02 continuous-scene completion (13 December 2026)
+
+- Joined the desktop hero and Chapter 02 laptop into one sticky, scroll-driven R3F canvas. Its first half transitions the model from the compact hero pose to the existing chapter pose; its second half retains the calibrated laptop-to-Projects handoff. The semantic Projects DOM remains the accessible source of content.
+- Kept WebGL gated to wide, fine-pointer, no-preference devices. Changes to viewport/input/reduced-motion capability tear down or restore the canvas and its GSAP timeline. CSS laptop and semantic content remain available for unsupported WebGL, narrow/touch layouts, reduced motion and context loss.
+- Added E2E coverage for a single canvas across the hero-to-Projects sequence and for capability changes. Fixed two cross-project test assumptions: mobile waits for the menu interaction before invoking the command-palette shortcut, and Journey scroll positioning uses `getBoundingClientRect().top + scrollY` rather than `offsetTop`.
+- Final serial Playwright browser matrix: **46 passed, 10 expected skips, 0 failed** across desktop Chromium, mobile Chromium, desktop Firefox and desktop WebKit. The skips are viewport-specific by design. This does not substitute for physical devices, actual Safari, assistive technology or target-GPU performance testing.
+- Production route smoke on the local optimized build: `/`, `/projects/seek` and `/projects/auto-downloader` all returned HTTP 200. The production preview is left available on `http://127.0.0.1:3000`.
+- Refreshed desktop checkpoints for awakening, bridge midpoint, chapter two, screen approach, Projects handoff and reverse bridge; replaced the mobile awakening screenshot with a stable iPhone 13 emulation viewport after the title reveal. Evidence and machine-readable results are in `audit/evidence/round03/`.
+- Dependency advisory remediation: the `appmod-cve-assessment` GitHub Security Advisories tool identified three `cross-spawn` findings and four `minimatch` findings across two scans. npm overrides now resolve `cross-spawn@7.1.1` and `minimatch@11.0.10`; the final tool report is empty and `npm audit --audit-level=low` reports zero vulnerabilities. See `audit/evidence/round02/cve-fix-summary.md` and the preserved numbered scans.
+- `npm run build`, `npm run lint`, `npm run typecheck`, and the 56-case browser matrix were verified during this continuation; the final matrix had no failures. Remaining limitations are physical/mobile/Safari/assistive-technology review, frame pacing and GPU-memory measurements, plus completing the cinematic treatment of Chapters 03–06.

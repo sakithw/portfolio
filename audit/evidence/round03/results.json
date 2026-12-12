@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-13",
+  "browserMatrix": {
+    "command": "npx playwright test --workers=1",
+    "total": 56,
+    "passed": 46,
+    "expectedSkipped": 10,
+    "failed": 0,
+    "projects": [
+      "desktop-chromium",
+      "mobile-chromium",
+      "desktop-firefox",
+      "desktop-webkit"
+    ]
+  },
+  "productionRouteSmoke": {
+    "baseUrl": "http://127.0.0.1:3000",
+    "routes": {
+      "/": 200,
+      "/projects/seek": 200,
+      "/projects/auto-downloader": 200
+    }
+  },
+  "dependencySecurity": {
+    "scanner": "appmod-cve-assessment (GitHub Security Advisories API)",
+    "resolvedOverrides": {
+      "cross-spawn": "7.1.1",
+      "minimatch": "11.0.10"
+    },
+    "finalFindings": 0,
+    "npmAuditFindingsAtLowOrHigher": 0,
+    "reportDirectory": "audit/evidence/round02/"
+  },
+  "screenshots": {
+    "desktopAwakening": "desktop-awakening.png",
+    "desktopBridgeMidpoint": "desktop-bridge-midpoint.png",
+    "desktopChapterTwo": "desktop-chapter-two.png",
+    "desktopScreenApproach": "desktop-screen-approach.png",
+    "desktopProjectsHandoff": "desktop-projects-handoff.png",
+    "desktopReverseBridge": "desktop-reverse-bridge.png",
+    "mobileAwakening": {
+      "file": "mobile-awakening.png",
+      "viewport": "iPhone 13 emulation",
+      "capture": "viewport screenshot after intro title reveal"
+    }
+  },
+  "limitations": [
+    "Emulated browser runs do not replace physical-device, actual Safari, or assistive-technology review.",
+    "No target-hardware frame-rate or GPU-memory profile was collected.",
+    "Chapters 03-06 remain partially implemented."
+  ]
+}
