@@ -1,0 +1,80 @@
+{
+  "viewports": [
+    {
+      "size": "1920x1080",
+      "status": 200,
+      "viewport": 1920,
+      "doc": 1920,
+      "height": 5512,
+      "canvas": 1
+    },
+    {
+      "size": "1440x900",
+      "status": 200,
+      "viewport": 1440,
+      "doc": 1440,
+      "height": 4991,
+      "canvas": 1
+    },
+    {
+      "size": "1366x768",
+      "status": 200,
+      "viewport": 1366,
+      "doc": 1366,
+      "height": 4806,
+      "canvas": 1
+    },
+    {
+      "size": "768x1024",
+      "status": 200,
+      "viewport": 768,
+      "doc": 768,
+      "height": 4375,
+      "canvas": 0
+    },
+    {
+      "size": "390x844",
+      "status": 200,
+      "viewport": 390,
+      "doc": 390,
+      "height": 4629,
+      "canvas": 0
+    }
+  ],
+  "routes": [
+    {
+      "slug": "seek",
+      "status": 200,
+      "heading": "Seek"
+    },
+    {
+      "slug": "auto-downloader",
+      "status": 200,
+      "heading": "Auto Downloader"
+    }
+  ],
+  "motion": [
+    {
+      "progress": 0.25,
+      "scrollY": 1350
+    },
+    {
+      "progress": 0.5,
+      "scrollY": 1800
+    },
+    {
+      "progress": 0.75,
+      "scrollY": 2250
+    },
+    {
+      "progress": 0.5,
+      "scrollY": 1800
+    },
+    {
+      "progress": 0.25,
+      "scrollY": 1350
+    }
+  ],
+  "errors": [],
+  "failed": []
+}

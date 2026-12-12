@@ -25,12 +25,18 @@
 |---|---|---|
 | 00 — Browser audit | **Complete** | Baseline screenshots and browser review committed in `812836f`; one intermittent Seek 500 recorded, with unknown cause. |
 | 01 — Core recovery and opening transformation | **In progress** | Production build and 16 applicable Chromium E2E checks pass. Opening now has kinetic typography, screen light sweep, laptop drift and mobile light movement; reduced-motion disables these keyframes. Clean production Chrome returned 200 for 20/20 repeated direct Seek requests. The prior intermittent 500 is not proven resolved. Hero-to-3D asset continuity, complete camera timeline review and fully cinematic Chapters 03–06 remain open. |
+| 02 — Comprehensive cinematic transformation | **Partially implemented; local changes awaiting commit** | Added interactive verified project workflow explainers, an accessible portfolio architecture map, scroll-driven Journey progress/reveals, and a contact aperture. Production build, lint, TypeScript, and 18 Playwright checks passed with 6 expected skips. Existing screenshots measure five viewport widths and forward/reverse laptop progress with no overflow, page errors, or failed requests. Hero and 3D laptop remain separate. Chapters 03–06 are not complete cinematic worlds, and mobile retains a CSS hero with no camera sequence. Git staging was blocked by `.git/index.lock: Permission denied`. |
 
 - [x] Record current motion ownership, lifecycle and six-chapter status in [`MOTION_ARCHITECTURE.md`](MOTION_ARCHITECTURE.md).
 - [ ] Diagnose the intermittent Seek route 500 if it reappears; retain production route regression coverage.
 - [ ] Develop a continuous, measurable hero-to-laptop transition without altering the calibrated Projects handoff.
 - [ ] Add real project evidence only after owner-approved captures are available; do not fabricate UI or capabilities.
 - [ ] Design meaningful Engineering Lab, Journey, Finale, and mobile cinematic chapters with accessible no-motion alternatives.
+- [ ] Connect the first-view laptop composition to the original R3F model with one measurable, continuous transition.
+- [ ] Expand the Project Universe beyond case-study links without inventing live project behavior or assets.
+- [ ] Develop a purposeful Engineering Lab simulation only if it can remain lightweight, keyboard accessible, and factually grounded. The current implementation is an interactive architecture map, not physics.
+- [ ] Extend the Journey and Finale only with verified milestones and owner-approved contact methods.
+- [ ] Capture real-hardware frame pacing and mobile/Safari/assistive-technology behavior. Emulated browser checks do not provide these measurements.
 
 ## Content and publication gates
 

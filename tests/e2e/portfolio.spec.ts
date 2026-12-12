@@ -16,6 +16,10 @@ test("home page exposes its sections and clearly labeled project previews", asyn
   await expect
     .poll(() => page.locator(".hero-art").evaluate((element) => getComputedStyle(element, "::after").animationName))
     .toBe("hero-screen-sweep");
+  const lab = page.getByRole("region", { name: /One story/ });
+  await expect(lab.getByRole("button")).toHaveCount(4);
+  await lab.getByRole("button", { name: /React Three Fiber/i }).click();
+  await expect(lab.getByText(/one demand-rendered canvas/i)).toBeVisible();
 });
 
 test("command palette opens with the keyboard, filters, and navigates", async ({ page }) => {
@@ -134,6 +138,10 @@ test("Seek details describe the verified local preview without inventing a publi
   await expect(technologyList.getByText("SQLite FTS5", { exact: true })).toBeVisible();
   await expect(page.getByText(/No public repository or release was found/i)).toBeVisible();
   await expect(page.getByRole("link", { name: /View GitHub source/i })).toHaveCount(0);
+  const workflow = page.getByRole("region", { name: "Explore the workflow" });
+  await expect(workflow.getByRole("button", { name: /optional local index/i })).toHaveAttribute("aria-pressed", "false");
+  await workflow.getByRole("button", { name: /optional local index/i }).click();
+  await expect(workflow.getByText(/There is no OCR/i)).toBeVisible();
 });
 
 test("Auto Downloader links its public source and v1.0.0 package", async ({ page }) => {
@@ -152,6 +160,9 @@ test("Auto Downloader links its public source and v1.0.0 package", async ({ page
     "https://github.com/sakithw/FitGirl-FuckingFast-Auto-Downloader/releases/download/v1.0.0/FitGirl-FuckingFast-Auto-Downloader-v1.0.0.zip",
   );
   await expect(page.locator(".project-detail__preview img")).toBeVisible();
+  const workflow = page.getByRole("region", { name: "Explore the workflow" });
+  await workflow.getByRole("button", { name: /one guarded click/i }).click();
+  await expect(workflow.getByText(/does not retry/i)).toBeVisible();
 });
 
 test("layout stays within the tested responsive viewport widths", async ({ page, isMobile }) => {
@@ -164,4 +175,23 @@ test("layout stays within the tested responsive viewport widths", async ({ page,
       .poll(() => page.evaluate(() => document.documentElement.scrollWidth), { message: `No horizontal overflow at ${width}px` })
       .toBeLessThanOrEqual(width);
   }
+});
+
+test("Journey progress and the contact aperture follow scroll without removing content", async ({ page }) => {
+  await page.goto("/");
+  const journey = page.locator("#journey");
+  const progress = page.locator(".journey-progress");
+  await expect(page.getByRole("heading", { name: "The journey" })).toBeVisible();
+  await page.evaluate(() => {
+    const section = document.querySelector<HTMLElement>("#journey");
+    if (section) window.scrollTo(0, section.offsetTop + section.offsetHeight * 0.55);
+  });
+  await expect
+    .poll(() => progress.evaluate((element) => {
+      const matrix = new DOMMatrixReadOnly(getComputedStyle(element).transform);
+      return innerWidth <= 699 ? matrix.d : matrix.a;
+    }))
+    .toBeGreaterThan(0.2);
+  await expect(page.getByRole("link", { name: /Connect on GitHub/i })).toBeAttached();
+  await expect(journey.getByRole("article")).toHaveCount(3);
 });

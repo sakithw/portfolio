@@ -4,6 +4,7 @@ export function ContactSection() {
   return (
     <>
       <section aria-labelledby="contact-heading" className="contact-section" id="contact">
+        <div aria-hidden="true" className="contact-aperture" />
         <div className="contact-section__content">
           <p className="eyebrow">06 / THE NEXT CONVERSATION</p>
           <h2 id="contact-heading">Have an idea <span>worth building?</span></h2>

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { ProjectPreview } from "@/components/projects/ProjectPreview";
+import { ProjectWorkflow } from "@/components/projects/ProjectWorkflow";
 import { ActionLink } from "@/components/ui/ActionLink";
 import { getProject, projects } from "@/lib/projects";
 
@@ -47,6 +48,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             <ProjectPreview kind={kind} />
             <p className="project-detail__caption">{project.previewDisclosure}</p>
           </div>
+          <ProjectWorkflow slug={project.slug} />
           <div className="project-detail__facts">
             <section className="project-detail__fact">
               <h2>VERIFIED PROJECT DETAILS</h2>

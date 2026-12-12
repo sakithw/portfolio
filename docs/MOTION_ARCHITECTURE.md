@@ -22,11 +22,20 @@
 
 | Chapter | Current state | Next intended step |
 |---|---|---|
-| 01 — The Awakening | Editorial hero now has staged kinetic type, a floating laptop illustration, screen sweep, and mobile light movement. | Make the opening object transform continuously into the 3D scene; measure the transition rather than hiding the switch. |
-| 02 — Enter My World | Existing original GSAP/Three.js scroll chapter, camera/lid motion and Projects handoff remain intact. | Record and inspect the full timeline at slow, fast, reverse and resize scroll speeds on target hardware. |
-| 03 — The Project Universe | Factual project cards and detail routes; preview assets clearly disclose concept art/icon. | Add owner-approved product captures and evidence-led demos. |
-| 04 — The Engineering Lab | Current skills panel is a list of portfolio technologies. No physics scene exists. | Design an original interactive engineering demo only after defining its purpose and accessible fallback. |
-| 05 — The Journey | Three static journey cards. | Plan a scroll-linked timeline that preserves readable linear content. |
-| 06 — The Finale | Editorial contact section with GitHub action. | Resolve owner-approved contact details, then design a chapter-ending visual resolution. |
+| 01 — The Awakening | Staged title reveal, laptop illustration drift, screen sweep and mobile light movement. | Join the CSS illustration to the same 3D object through one measured scene. |
+| 02 — Enter My World | Original GSAP ScrollTrigger drives the R3F laptop lid, camera, screen texture and live Projects handoff on capable desktop devices. | Capture additional fast-scroll, resize and target-hardware frame pacing evidence. The current screenshots sample forward and reverse progress. |
+| 03 — The Project Universe | Factual project cards and detail routes. Routes now include accessible interactive explainers of documented project behavior. | Build a richer homepage exploration only when it can preserve evidence integrity and Figma handoff geometry. |
+| 04 — The Engineering Lab | A keyboard-operable four-layer architecture map replaces the portfolio technology badge list. | No physics scene exists. A meaningful simulation needs a separate purpose and a low-cost accessible alternative. |
+| 05 — The Journey | Verified education and project nodes sit on a responsive path. ScrollTrigger reveals them and draws the progress marker. | Extend the story only with verified milestones. The cards currently have no fabricated dates or inferred chronology. |
+| 06 — The Finale | ScrollTrigger scales and rotates a CSS aperture around the existing GitHub action. | A camera-based ending and additional owner-approved contact methods remain open. |
 
-This is an incremental architecture, not a claim that all six chapters are implemented. The Round 01 opening effects are a first step; the experience still needs continuous hero-to-3D choreography and broader chapter storytelling.
+## Round 02 additions and verification
+
+- `components/cinematic/CinematicNarrative.tsx` owns Journey and Finale scroll effects inside a scoped GSAP context. It returns immediately for `prefers-reduced-motion`, uses responsive transforms for the Journey marker, and reverts the context and media handlers on unmount.
+- `components/sections/ArchitectureLab.tsx` maps the actual page, GSAP progress, R3F canvas and Projects DOM. It is interactive HTML, not a physics simulation. Its selected detail is announced through `aria-live`.
+- `components/projects/ProjectWorkflow.tsx` describes verified Seek and Auto Downloader stages. It is disclosed as an explanation, not a running simulation.
+- Round 02 Playwright evidence sampled laptop progress at 0.25, 0.50, 0.75, then reversed through 0.50 and 0.25. Chromium showed no page errors or failed network requests in that capture. Five viewport measurements showed no horizontal overflow. Desktop widths mounted one canvas; tablet and mobile mounted none.
+- The desktop hero illustration is still separate from the Chapter 02 Three.js laptop. The rendered 1440px screenshot confirms both scenes in sequence, so the requested continuous object transformation is not complete.
+- Round 02 screenshot captures are under `audit/evidence/round02/`. Chromium emulation does not measure real GPU memory, stable FPS, physical mobile behavior, actual Safari or assistive technology.
+
+The storyboard and implementation remain intentionally distinct. Chapters 03–06 now have interactive or scroll-reactive elements, but those elements do not make every chapter a complete cinematic experience.

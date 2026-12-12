@@ -4,6 +4,7 @@ import { ContactSection } from "@/components/sections/ContactSection";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { ProjectsSection } from "@/components/sections/ProjectsSection";
 import { CinematicExperience } from "@/components/cinematic/CinematicExperience";
+import { CinematicNarrative } from "@/components/cinematic/CinematicNarrative";
 
 export default function Home() {
   return (
@@ -15,8 +16,10 @@ export default function Home() {
         <CinematicExperience>
           <ProjectsSection />
         </CinematicExperience>
-        <AboutSection />
-        <ContactSection />
+        <CinematicNarrative>
+          <AboutSection />
+          <ContactSection />
+        </CinematicNarrative>
       </main>
     </>
   );
