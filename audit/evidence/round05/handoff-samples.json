@@ -1,0 +1,648 @@
+[
+  {
+    "viewport": {
+      "width": 1440,
+      "height": 900,
+      "dpr": 1
+    },
+    "progress": 0.8,
+    "scrollRange": {
+      "start": 0,
+      "range": 1800
+    },
+    "state": {
+      "scrollY": 1440,
+      "projectsOpacity": "0",
+      "projectsPointerEvents": "none",
+      "canvasOpacity": "1",
+      "heading": {
+        "x": 73,
+        "y": 588.796875,
+        "width": 950,
+        "height": 232.9375
+      },
+      "mirrorHeading": {
+        "x": 73,
+        "y": 588.796875,
+        "width": 950,
+        "height": 232.9375
+      },
+      "canvasCount": 1,
+      "canvasBackingSize": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    "file": "handoff-1440x900-p08.png",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "viewport": {
+      "width": 1440,
+      "height": 900,
+      "dpr": 1
+    },
+    "progress": 0.85,
+    "scrollRange": {
+      "start": 0,
+      "range": 1800
+    },
+    "state": {
+      "scrollY": 1530,
+      "projectsOpacity": "0",
+      "projectsPointerEvents": "none",
+      "canvasOpacity": "1",
+      "heading": {
+        "x": 73,
+        "y": 498.796875,
+        "width": 950,
+        "height": 232.9375
+      },
+      "mirrorHeading": {
+        "x": 73,
+        "y": 498.796875,
+        "width": 950,
+        "height": 232.9375
+      },
+      "canvasCount": 1,
+      "canvasBackingSize": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    "file": "handoff-1440x900-p085.png",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "viewport": {
+      "width": 1440,
+      "height": 900,
+      "dpr": 1
+    },
+    "progress": 0.9,
+    "scrollRange": {
+      "start": 0,
+      "range": 1800
+    },
+    "state": {
+      "scrollY": 1620,
+      "projectsOpacity": "0",
+      "projectsPointerEvents": "none",
+      "canvasOpacity": "1",
+      "heading": {
+        "x": 73,
+        "y": 408.796875,
+        "width": 950,
+        "height": 232.9375
+      },
+      "mirrorHeading": {
+        "x": 73,
+        "y": 408.796875,
+        "width": 950,
+        "height": 232.9375
+      },
+      "canvasCount": 1,
+      "canvasBackingSize": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    "file": "handoff-1440x900-p09.png",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "viewport": {
+      "width": 1440,
+      "height": 900,
+      "dpr": 1
+    },
+    "progress": 0.91,
+    "scrollRange": {
+      "start": 0,
+      "range": 1800
+    },
+    "state": {
+      "scrollY": 1638,
+      "projectsOpacity": "0.1011",
+      "projectsPointerEvents": "none",
+      "canvasOpacity": "1",
+      "heading": {
+        "x": 73,
+        "y": 390.796875,
+        "width": 950,
+        "height": 232.9375
+      },
+      "mirrorHeading": {
+        "x": 73,
+        "y": 390.796875,
+        "width": 950,
+        "height": 232.9375
+      },
+      "canvasCount": 1,
+      "canvasBackingSize": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    "file": "handoff-1440x900-p091.png",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "viewport": {
+      "width": 1440,
+      "height": 900,
+      "dpr": 1
+    },
+    "progress": 0.95,
+    "scrollRange": {
+      "start": 0,
+      "range": 1800
+    },
+    "state": {
+      "scrollY": 1710,
+      "projectsOpacity": "0.55",
+      "projectsPointerEvents": "none",
+      "canvasOpacity": "1",
+      "heading": {
+        "x": 73,
+        "y": 318.796875,
+        "width": 950,
+        "height": 232.9375
+      },
+      "mirrorHeading": {
+        "x": 73,
+        "y": 318.796875,
+        "width": 950,
+        "height": 232.9375
+      },
+      "canvasCount": 1,
+      "canvasBackingSize": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    "file": "handoff-1440x900-p095.png",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "viewport": {
+      "width": 1440,
+      "height": 900,
+      "dpr": 1
+    },
+    "progress": 0.98,
+    "scrollRange": {
+      "start": 0,
+      "range": 1800
+    },
+    "state": {
+      "scrollY": 1764,
+      "projectsOpacity": "0.8867",
+      "projectsPointerEvents": "none",
+      "canvasOpacity": "0.404",
+      "heading": {
+        "x": 73,
+        "y": 264.796875,
+        "width": 950,
+        "height": 232.9375
+      },
+      "mirrorHeading": {
+        "x": 73,
+        "y": 264.796875,
+        "width": 950,
+        "height": 232.9375
+      },
+      "canvasCount": 1,
+      "canvasBackingSize": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    "file": "handoff-1440x900-p098.png",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "viewport": {
+      "width": 1440,
+      "height": 900,
+      "dpr": 1
+    },
+    "progress": 1,
+    "scrollRange": {
+      "start": 0,
+      "range": 1800
+    },
+    "state": {
+      "scrollY": 1800,
+      "projectsOpacity": "1",
+      "projectsPointerEvents": "auto",
+      "canvasOpacity": "0",
+      "heading": {
+        "x": 73,
+        "y": 228.796875,
+        "width": 950,
+        "height": 232.9375
+      },
+      "mirrorHeading": {
+        "x": 73,
+        "y": 228.796875,
+        "width": 950,
+        "height": 232.9375
+      },
+      "canvasCount": 1,
+      "canvasBackingSize": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    "file": "handoff-1440x900-p1.png",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "viewport": {
+      "width": 1366,
+      "height": 768,
+      "dpr": 1
+    },
+    "progress": 0.85,
+    "scrollRange": {
+      "start": 0,
+      "range": 1614.953125
+    },
+    "state": {
+      "scrollY": 1373,
+      "projectsOpacity": "0",
+      "projectsPointerEvents": "none",
+      "canvasOpacity": "1",
+      "heading": {
+        "x": 67.03125,
+        "y": 470.75,
+        "width": 950,
+        "height": 232.9375
+      },
+      "mirrorHeading": {
+        "x": 67.03125,
+        "y": 470.75,
+        "width": 950,
+        "height": 232.9375
+      },
+      "canvasCount": 1,
+      "canvasBackingSize": {
+        "width": 1366,
+        "height": 768
+      }
+    },
+    "file": "handoff-1366x768-p085.png",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "viewport": {
+      "width": 1366,
+      "height": 768,
+      "dpr": 1
+    },
+    "progress": 0.91,
+    "scrollRange": {
+      "start": 0,
+      "range": 1614.953125
+    },
+    "state": {
+      "scrollY": 1470,
+      "projectsOpacity": "0.1035",
+      "projectsPointerEvents": "none",
+      "canvasOpacity": "1",
+      "heading": {
+        "x": 67.03125,
+        "y": 373.75,
+        "width": 950,
+        "height": 232.9375
+      },
+      "mirrorHeading": {
+        "x": 67.03125,
+        "y": 373.75,
+        "width": 950,
+        "height": 232.9375
+      },
+      "canvasCount": 1,
+      "canvasBackingSize": {
+        "width": 1366,
+        "height": 768
+      }
+    },
+    "file": "handoff-1366x768-p091.png",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "viewport": {
+      "width": 1366,
+      "height": 768,
+      "dpr": 1
+    },
+    "progress": 0.95,
+    "scrollRange": {
+      "start": 0,
+      "range": 1614.953125
+    },
+    "state": {
+      "scrollY": 1534,
+      "projectsOpacity": "0.5483",
+      "projectsPointerEvents": "none",
+      "canvasOpacity": "1",
+      "heading": {
+        "x": 67.03125,
+        "y": 309.75,
+        "width": 950,
+        "height": 232.9375
+      },
+      "mirrorHeading": {
+        "x": 67.03125,
+        "y": 309.75,
+        "width": 950,
+        "height": 232.9375
+      },
+      "canvasCount": 1,
+      "canvasBackingSize": {
+        "width": 1366,
+        "height": 768
+      }
+    },
+    "file": "handoff-1366x768-p095.png",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "viewport": {
+      "width": 1366,
+      "height": 768,
+      "dpr": 1
+    },
+    "progress": 0.98,
+    "scrollRange": {
+      "start": 0,
+      "range": 1614.953125
+    },
+    "state": {
+      "scrollY": 1583,
+      "projectsOpacity": "0.8888",
+      "projectsPointerEvents": "none",
+      "canvasOpacity": "0.4002",
+      "heading": {
+        "x": 67.03125,
+        "y": 260.75,
+        "width": 950,
+        "height": 232.9375
+      },
+      "mirrorHeading": {
+        "x": 67.03125,
+        "y": 260.75,
+        "width": 950,
+        "height": 232.9375
+      },
+      "canvasCount": 1,
+      "canvasBackingSize": {
+        "width": 1366,
+        "height": 768
+      }
+    },
+    "file": "handoff-1366x768-p098.png",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "viewport": {
+      "width": 1366,
+      "height": 768,
+      "dpr": 1
+    },
+    "progress": 1,
+    "scrollRange": {
+      "start": 0,
+      "range": 1614.953125
+    },
+    "state": {
+      "scrollY": 1615,
+      "projectsOpacity": "1",
+      "projectsPointerEvents": "auto",
+      "canvasOpacity": "0",
+      "heading": {
+        "x": 67.03125,
+        "y": 228.75,
+        "width": 950,
+        "height": 232.9375
+      },
+      "mirrorHeading": {
+        "x": 67.03125,
+        "y": 228.703125,
+        "width": 950,
+        "height": 232.9375
+      },
+      "canvasCount": 1,
+      "canvasBackingSize": {
+        "width": 1366,
+        "height": 768
+      }
+    },
+    "file": "handoff-1366x768-p1.png",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "viewport": {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1
+    },
+    "progress": 0.85,
+    "scrollRange": {
+      "start": 0,
+      "range": 2160
+    },
+    "state": {
+      "scrollY": 1836,
+      "projectsOpacity": "0",
+      "projectsPointerEvents": "none",
+      "canvasOpacity": "1",
+      "heading": {
+        "x": 313,
+        "y": 552.796875,
+        "width": 950,
+        "height": 232.9375
+      },
+      "mirrorHeading": {
+        "x": 313,
+        "y": 552.796875,
+        "width": 950,
+        "height": 232.9375
+      },
+      "canvasCount": 1,
+      "canvasBackingSize": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    "file": "handoff-1920x1080-p085.png",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "viewport": {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1
+    },
+    "progress": 0.91,
+    "scrollRange": {
+      "start": 0,
+      "range": 2160
+    },
+    "state": {
+      "scrollY": 1966,
+      "projectsOpacity": "0.1032",
+      "projectsPointerEvents": "none",
+      "canvasOpacity": "1",
+      "heading": {
+        "x": 313,
+        "y": 422.796875,
+        "width": 950,
+        "height": 232.9375
+      },
+      "mirrorHeading": {
+        "x": 313,
+        "y": 422.796875,
+        "width": 950,
+        "height": 232.9375
+      },
+      "canvasCount": 1,
+      "canvasBackingSize": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    "file": "handoff-1920x1080-p091.png",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "viewport": {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1
+    },
+    "progress": 0.95,
+    "scrollRange": {
+      "start": 0,
+      "range": 2160
+    },
+    "state": {
+      "scrollY": 2052,
+      "projectsOpacity": "0.55",
+      "projectsPointerEvents": "none",
+      "canvasOpacity": "1",
+      "heading": {
+        "x": 313,
+        "y": 336.796875,
+        "width": 950,
+        "height": 232.9375
+      },
+      "mirrorHeading": {
+        "x": 313,
+        "y": 336.796875,
+        "width": 950,
+        "height": 232.9375
+      },
+      "canvasCount": 1,
+      "canvasBackingSize": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    "file": "handoff-1920x1080-p095.png",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "viewport": {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1
+    },
+    "progress": 0.98,
+    "scrollRange": {
+      "start": 0,
+      "range": 2160
+    },
+    "state": {
+      "scrollY": 2117,
+      "projectsOpacity": "0.8877",
+      "projectsPointerEvents": "none",
+      "canvasOpacity": "0.4021",
+      "heading": {
+        "x": 313,
+        "y": 271.796875,
+        "width": 950,
+        "height": 232.9375
+      },
+      "mirrorHeading": {
+        "x": 313,
+        "y": 271.796875,
+        "width": 950,
+        "height": 232.9375
+      },
+      "canvasCount": 1,
+      "canvasBackingSize": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    "file": "handoff-1920x1080-p098.png",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "viewport": {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1
+    },
+    "progress": 1,
+    "scrollRange": {
+      "start": 0,
+      "range": 2160
+    },
+    "state": {
+      "scrollY": 2160,
+      "projectsOpacity": "1",
+      "projectsPointerEvents": "auto",
+      "canvasOpacity": "0",
+      "heading": {
+        "x": 313,
+        "y": 228.796875,
+        "width": 950,
+        "height": 232.9375
+      },
+      "mirrorHeading": {
+        "x": 313,
+        "y": 228.796875,
+        "width": 950,
+        "height": 232.9375
+      },
+      "canvasCount": 1,
+      "canvasBackingSize": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    "file": "handoff-1920x1080-p1.png",
+    "errors": [],
+    "failed": []
+  }
+]

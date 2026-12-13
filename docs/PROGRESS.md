@@ -144,3 +144,8 @@ Vercel's project setup is documented in [`VERCEL_DEPLOYMENT.md`](VERCEL_DEPLOYME
 - Installed Chrome browser emulation captured desktop, tablet and mobile layouts. No physical devices, real Safari, assistive technology, GPU profiling or frame-rate recording were tested. Figma MCP was unavailable; this round used the checked-in design measurements only.
 - Detailed findings and evidence locations are in [`ROUND04_AUTOPILOT_LOG.md`](ROUND04_AUTOPILOT_LOG.md) and `audit/evidence/round04/`. No physical devices, real Safari, assistive technology, GPU profiling or frame-rate recording were tested. Figma MCP was unavailable; checked-in measurements were used. See `ROADMAP.md` for remaining work.
 - Local implementation/evidence commit: `9955f6a` (`feat: refine cinematic Projects handoff`). No push or deployment.
+## Round 05 — final creative polish and validation
+
+No application source changes were justified by the visual audit. Desktop handoff frames at progress 0.80–1.00 confirm heading-box alignment and the expected crossfade; responsive captures report no horizontal overflow at the requested viewport sizes. Chromium production tests pass (26 passed, 10 inapplicable skips), as do TypeScript and lint (four pre-existing warnings in ignored modernization tooling). A minimal Firefox launch still fails before app assertions with `browser.newPage: Target crashed`. The optimized server remains at `http://127.0.0.1:3001`.
+
+See `docs/ROUND05_AUTOPILOT_LOG.md` and `docs/BROWSER_TEST_REPORT.md`. Screenshots and JSON measurements are in `audit/evidence/round05/`. Physical-device, screen-reader, Lighthouse, and GPU-memory testing have not been performed.

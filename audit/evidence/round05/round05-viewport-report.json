@@ -1,0 +1,838 @@
+[
+  {
+    "label": "390x844",
+    "innerWidth": 390,
+    "scrollWidth": 390,
+    "bodyWidth": 390,
+    "sections": [
+      {
+        "id": "home",
+        "top": 0,
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "",
+        "top": 0,
+        "width": 0,
+        "height": 0
+      },
+      {
+        "id": "",
+        "top": 0,
+        "width": 0,
+        "height": 0
+      },
+      {
+        "id": "projects",
+        "top": 844,
+        "width": 390,
+        "height": 2048
+      },
+      {
+        "id": "",
+        "top": 2077,
+        "width": 342,
+        "height": 731
+      },
+      {
+        "id": "about",
+        "top": 2892,
+        "width": 390,
+        "height": 1788
+      },
+      {
+        "id": "",
+        "top": 3417,
+        "width": 342,
+        "height": 1183
+      },
+      {
+        "id": "journey",
+        "top": 4680,
+        "width": 390,
+        "height": 704
+      },
+      {
+        "id": "contact",
+        "top": 5384,
+        "width": 390,
+        "height": 478
+      }
+    ],
+    "headings": [
+      {
+        "text": "Find your way around.",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      {
+        "text": "BUILDING THINGS THAT FEEL ALIVE.",
+        "rect": {
+          "x": 24,
+          "y": 165,
+          "w": 342,
+          "h": 166
+        }
+      },
+      {
+        "text": "The experiencestarts here.",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      {
+        "text": "Selectedwork.",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      {
+        "text": "SELECTED WORK.",
+        "rect": {
+          "x": 20,
+          "y": 981,
+          "w": 346,
+          "h": 117
+        }
+      },
+      {
+        "text": "CURIOUS. HANDS-ON. ALWAYS BUILDING.",
+        "rect": {
+          "x": 24,
+          "y": 3020,
+          "w": 342,
+          "h": 214
+        }
+      },
+      {
+        "text": "The journey",
+        "rect": {
+          "x": 24,
+          "y": 4747,
+          "w": 342,
+          "h": 39
+        }
+      },
+      {
+        "text": "HAVE AN IDEA WORTH BUILDING?",
+        "rect": {
+          "x": 24,
+          "y": 5506,
+          "w": 342,
+          "h": 151
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "label": "430x932",
+    "innerWidth": 430,
+    "scrollWidth": 430,
+    "bodyWidth": 430,
+    "sections": [
+      {
+        "id": "home",
+        "top": 0,
+        "width": 430,
+        "height": 932
+      },
+      {
+        "id": "",
+        "top": 0,
+        "width": 0,
+        "height": 0
+      },
+      {
+        "id": "",
+        "top": 0,
+        "width": 0,
+        "height": 0
+      },
+      {
+        "id": "projects",
+        "top": 932,
+        "width": 430,
+        "height": 2017
+      },
+      {
+        "id": "",
+        "top": 2177,
+        "width": 382,
+        "height": 688
+      },
+      {
+        "id": "about",
+        "top": 2949,
+        "width": 430,
+        "height": 1777
+      },
+      {
+        "id": "",
+        "top": 3496,
+        "width": 382,
+        "height": 1150
+      },
+      {
+        "id": "journey",
+        "top": 4725,
+        "width": 430,
+        "height": 684
+      },
+      {
+        "id": "contact",
+        "top": 5409,
+        "width": 430,
+        "height": 493
+      }
+    ],
+    "headings": [
+      {
+        "text": "Find your way around.",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      {
+        "text": "BUILDING THINGS THAT FEEL ALIVE.",
+        "rect": {
+          "x": 24,
+          "y": 165,
+          "w": 382,
+          "h": 166
+        }
+      },
+      {
+        "text": "The experiencestarts here.",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      {
+        "text": "Selectedwork.",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      {
+        "text": "SELECTED WORK.",
+        "rect": {
+          "x": 20,
+          "y": 1069,
+          "w": 386,
+          "h": 129
+        }
+      },
+      {
+        "text": "CURIOUS. HANDS-ON. ALWAYS BUILDING.",
+        "rect": {
+          "x": 24,
+          "y": 3077,
+          "w": 381,
+          "h": 236
+        }
+      },
+      {
+        "text": "The journey",
+        "rect": {
+          "x": 24,
+          "y": 4792,
+          "w": 382,
+          "h": 39
+        }
+      },
+      {
+        "text": "HAVE AN IDEA WORTH BUILDING?",
+        "rect": {
+          "x": 24,
+          "y": 5531,
+          "w": 382,
+          "h": 166
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "label": "768x1024",
+    "innerWidth": 768,
+    "scrollWidth": 768,
+    "bodyWidth": 768,
+    "sections": [
+      {
+        "id": "home",
+        "top": 0,
+        "width": 768,
+        "height": 1099
+      },
+      {
+        "id": "",
+        "top": 0,
+        "width": 0,
+        "height": 0
+      },
+      {
+        "id": "",
+        "top": 0,
+        "width": 0,
+        "height": 0
+      },
+      {
+        "id": "projects",
+        "top": 1099,
+        "width": 768,
+        "height": 1708
+      },
+      {
+        "id": "",
+        "top": 2107,
+        "width": 688,
+        "height": 588
+      },
+      {
+        "id": "about",
+        "top": 2807,
+        "width": 768,
+        "height": 1643
+      },
+      {
+        "id": "",
+        "top": 2957,
+        "width": 275,
+        "height": 1363
+      },
+      {
+        "id": "journey",
+        "top": 4450,
+        "width": 768,
+        "height": 577
+      },
+      {
+        "id": "contact",
+        "top": 5026,
+        "width": 768,
+        "height": 558
+      }
+    ],
+    "headings": [
+      {
+        "text": "Find your way around.",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      {
+        "text": "BUILDING THINGS THAT FEEL ALIVE.",
+        "rect": {
+          "x": 42,
+          "y": 210,
+          "w": 684,
+          "h": 241
+        }
+      },
+      {
+        "text": "The experiencestarts here.",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      {
+        "text": "Selectedwork.",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      {
+        "text": "SELECTED WORK.",
+        "rect": {
+          "x": 36,
+          "y": 1282,
+          "w": 358,
+          "h": 138
+        }
+      },
+      {
+        "text": "CURIOUS. HANDS-ON. ALWAYS BUILDING.",
+        "rect": {
+          "x": 40,
+          "y": 2999,
+          "w": 344,
+          "h": 220
+        }
+      },
+      {
+        "text": "The journey",
+        "rect": {
+          "x": 40,
+          "y": 4562,
+          "w": 688,
+          "h": 40
+        }
+      },
+      {
+        "text": "HAVE AN IDEA WORTH BUILDING?",
+        "rect": {
+          "x": 116,
+          "y": 5168,
+          "w": 535,
+          "h": 191
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "label": "1366x768",
+    "innerWidth": 1366,
+    "scrollWidth": 1366,
+    "bodyWidth": 1366,
+    "sections": [
+      {
+        "id": "home",
+        "top": 0,
+        "width": 1366,
+        "height": 847
+      },
+      {
+        "id": "",
+        "top": 847,
+        "width": 1366,
+        "height": 1536
+      },
+      {
+        "id": "",
+        "top": 2462,
+        "width": 1366,
+        "height": 768
+      },
+      {
+        "id": "projects",
+        "top": 1615,
+        "width": 1366,
+        "height": 1618
+      },
+      {
+        "id": "",
+        "top": 2554,
+        "width": 1224,
+        "height": 567
+      },
+      {
+        "id": "about",
+        "top": 3233,
+        "width": 1366,
+        "height": 1458
+      },
+      {
+        "id": "",
+        "top": 3383,
+        "width": 489,
+        "height": 1178
+      },
+      {
+        "id": "journey",
+        "top": 4692,
+        "width": 1366,
+        "height": 530
+      },
+      {
+        "id": "contact",
+        "top": 5222,
+        "width": 1366,
+        "height": 676
+      }
+    ],
+    "headings": [
+      {
+        "text": "Find your way around.",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      {
+        "text": "BUILDING THINGS THAT FEEL ALIVE.",
+        "rect": {
+          "x": 73,
+          "y": 203,
+          "w": 760,
+          "h": 291
+        }
+      },
+      {
+        "text": "",
+        "rect": {
+          "x": 71,
+          "y": 1074,
+          "w": 440,
+          "h": 215
+        }
+      },
+      {
+        "text": "",
+        "rect": {
+          "x": 67,
+          "y": 2691,
+          "w": 950,
+          "h": 233
+        }
+      },
+      {
+        "text": "SELECTED WORK.",
+        "rect": {
+          "x": 67,
+          "y": 1844,
+          "w": 950,
+          "h": 233
+        }
+      },
+      {
+        "text": "CURIOUS. HANDS-ON. ALWAYS BUILDING.",
+        "rect": {
+          "x": 71,
+          "y": 3425,
+          "w": 583,
+          "h": 361
+        }
+      },
+      {
+        "text": "The journey",
+        "rect": {
+          "x": 71,
+          "y": 4804,
+          "w": 1224,
+          "h": 63
+        }
+      },
+      {
+        "text": "HAVE AN IDEA WORTH BUILDING?",
+        "rect": {
+          "x": 249,
+          "y": 5364,
+          "w": 867,
+          "h": 309
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "label": "1440x900",
+    "innerWidth": 1440,
+    "scrollWidth": 1440,
+    "bodyWidth": 1440,
+    "sections": [
+      {
+        "id": "home",
+        "top": 0,
+        "width": 1440,
+        "height": 900
+      },
+      {
+        "id": "",
+        "top": 900,
+        "width": 1440,
+        "height": 1800
+      },
+      {
+        "id": "",
+        "top": 2700,
+        "width": 1440,
+        "height": 900
+      },
+      {
+        "id": "projects",
+        "top": 1800,
+        "width": 1440,
+        "height": 1618
+      },
+      {
+        "id": "",
+        "top": 2739,
+        "width": 1286,
+        "height": 567
+      },
+      {
+        "id": "about",
+        "top": 3418,
+        "width": 1440,
+        "height": 1425
+      },
+      {
+        "id": "",
+        "top": 3568,
+        "width": 516,
+        "height": 1145
+      },
+      {
+        "id": "journey",
+        "top": 4844,
+        "width": 1440,
+        "height": 530
+      },
+      {
+        "id": "contact",
+        "top": 5374,
+        "width": 1440,
+        "height": 676
+      }
+    ],
+    "headings": [
+      {
+        "text": "Find your way around.",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      {
+        "text": "BUILDING THINGS THAT FEEL ALIVE.",
+        "rect": {
+          "x": 73,
+          "y": 223,
+          "w": 760,
+          "h": 306
+        }
+      },
+      {
+        "text": "",
+        "rect": {
+          "x": 75,
+          "y": 1155,
+          "w": 440,
+          "h": 221
+        }
+      },
+      {
+        "text": "",
+        "rect": {
+          "x": 73,
+          "y": 2929,
+          "w": 950,
+          "h": 233
+        }
+      },
+      {
+        "text": "SELECTED WORK.",
+        "rect": {
+          "x": 73,
+          "y": 2029,
+          "w": 950,
+          "h": 233
+        }
+      },
+      {
+        "text": "CURIOUS. HANDS-ON. ALWAYS BUILDING.",
+        "rect": {
+          "x": 75,
+          "y": 3610,
+          "w": 583,
+          "h": 361
+        }
+      },
+      {
+        "text": "The journey",
+        "rect": {
+          "x": 75,
+          "y": 4956,
+          "w": 1290,
+          "h": 63
+        }
+      },
+      {
+        "text": "HAVE AN IDEA WORTH BUILDING?",
+        "rect": {
+          "x": 286,
+          "y": 5516,
+          "w": 867,
+          "h": 309
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "label": "1920x1080",
+    "innerWidth": 1920,
+    "scrollWidth": 1920,
+    "bodyWidth": 1920,
+    "sections": [
+      {
+        "id": "home",
+        "top": 0,
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "id": "",
+        "top": 1080,
+        "width": 1920,
+        "height": 2160
+      },
+      {
+        "id": "",
+        "top": 3240,
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "id": "projects",
+        "top": 2160,
+        "width": 1920,
+        "height": 1618
+      },
+      {
+        "id": "",
+        "top": 3099,
+        "width": 1286,
+        "height": 567
+      },
+      {
+        "id": "about",
+        "top": 3778,
+        "width": 1920,
+        "height": 1410
+      },
+      {
+        "id": "",
+        "top": 3928,
+        "width": 529,
+        "height": 1130
+      },
+      {
+        "id": "journey",
+        "top": 5189,
+        "width": 1920,
+        "height": 530
+      },
+      {
+        "id": "contact",
+        "top": 5719,
+        "width": 1920,
+        "height": 676
+      }
+    ],
+    "headings": [
+      {
+        "text": "Find your way around.",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      {
+        "text": "BUILDING THINGS THAT FEEL ALIVE.",
+        "rect": {
+          "x": 313,
+          "y": 223,
+          "w": 760,
+          "h": 306
+        }
+      },
+      {
+        "text": "",
+        "rect": {
+          "x": 295,
+          "y": 1373,
+          "w": 440,
+          "h": 221
+        }
+      },
+      {
+        "text": "",
+        "rect": {
+          "x": 313,
+          "y": 3469,
+          "w": 950,
+          "h": 233
+        }
+      },
+      {
+        "text": "SELECTED WORK.",
+        "rect": {
+          "x": 313,
+          "y": 2389,
+          "w": 950,
+          "h": 233
+        }
+      },
+      {
+        "text": "CURIOUS. HANDS-ON. ALWAYS BUILDING.",
+        "rect": {
+          "x": 295,
+          "y": 3970,
+          "w": 583,
+          "h": 361
+        }
+      },
+      {
+        "text": "The journey",
+        "rect": {
+          "x": 295,
+          "y": 5301,
+          "w": 1330,
+          "h": 63
+        }
+      },
+      {
+        "text": "HAVE AN IDEA WORTH BUILDING?",
+        "rect": {
+          "x": 526,
+          "y": 5861,
+          "w": 867,
+          "h": 309
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "route": "/projects/seek",
+    "status": 200,
+    "title": "Seek — Sakith Wijesinghe",
+    "h1": "Seek",
+    "errors": []
+  },
+  {
+    "route": "/projects/auto-downloader",
+    "status": 200,
+    "title": "Auto Downloader — Sakith Wijesinghe",
+    "h1": "Auto Downloader",
+    "errors": []
+  }
+]
