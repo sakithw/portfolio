@@ -23,6 +23,7 @@ Direct navigation to `/projects/seek` and `/projects/auto-downloader` returned H
 - `npm run lint`: passed with four existing unused-variable warnings in ignored `.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs`.
 - `npm run typecheck`: passed.
 - `npm run test:e2e` against `http://127.0.0.1:3001`: 26 passed, 10 skipped by device applicability (desktop and mobile Chromium projects).
+- `playwright test --project=desktop-webkit` against `http://127.0.0.1:3001`: 17 passed, one mobile-only navigation test skipped.
 - Minimal Firefox launch: failed before page assertions at `browser.newPage: Target crashed`. Firefox was not retried.
 - Production build: the currently served optimized build had already passed in the preceding milestone; this documentation-and-evidence round made no application source changes, so no new build was run.
 - Lighthouse, frame rate, GPU memory, and physical-device or assistive-technology measurements were not collected in this round.

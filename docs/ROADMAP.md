@@ -57,5 +57,5 @@ See [`PROGRESS.md`](PROGRESS.md) for the checks run and [`FIGMA_IMPLEMENTATION_H
 
 - Desktop laptop-to-Projects handoff geometry was rechecked at 1366 × 768, 1440 × 900, and 1920 × 1080. The mirrored and live headings align within 0.05 px in the measured browser boxes.
 - Responsive Chromium captures at 390 × 844, 430 × 932, 768 × 1024, 1366 × 768, 1440 × 900, and 1920 × 1080 show no horizontal overflow.
-- Chromium production E2E: 26 passed, 10 device-inapplicable skips. Lint and TypeScript passed. Firefox remains blocked by a browser page-process crash; physical-device, Lighthouse, and assistive-technology checks remain open.
+- Chromium production E2E: 26 passed, 10 device-inapplicable skips; desktop WebKit: 17 passed, one mobile-only skip. Lint and TypeScript passed. Firefox remains blocked by a browser page-process crash; physical-device, Lighthouse, and assistive-technology checks remain open.
 - Round 05 details: `docs/ROUND05_AUTOPILOT_LOG.md` and `docs/BROWSER_TEST_REPORT.md`.
