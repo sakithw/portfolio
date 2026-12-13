@@ -1,5 +1,24 @@
 # Browser test report
 
+## Round 04 follow-up (13 December 2026)
+
+- Installed Google Chrome under Playwright captured the optimized localhost build at 1440×900, plus 1200/1280/1600 desktop, 768 tablet and 390/430 mobile opening viewports. Scroll-progress captures use instant scrolling and sample the same 0–1 range as the production visual script. No browser console errors or failed requests were observed during the corrected desktop progress capture.
+- The opening laptop now clears the hero punctuation in the screenshot. During the late 3D zoom, the captured Projects texture and live Projects HTML are both visible for part of the sequence. The existing alignment test compares the live heading to a hidden HTML mirror; it does not measure projected WebGL pixels. The final canvas opacity is zero at progress 1. This is not a verified pixel-perfect screen-to-DOM transition.
+- Desktop/mobile Chromium command-palette regression after the state-race fix: 2/2 passed. The preceding full Chromium run had 24 passed, 1 failed palette close/reopen case, and 9 expected skips; full post-fix Chromium results are recorded in the Round 04 execution log.
+- Firefox 159 failed before application assertions when its tab/content process crashed (`Failed to launch tab subprocess @SB::LA::SpawnTarget`, then `browserContext.newPage: Target crashed`). Version matched the installed Playwright browser manifest. This is an environment-limited result, not a passing Firefox test.
+- A WebKit run was started concurrently with another Playwright command. Two tests reached `browserContext.close: ENOENT` while the shared `test-results/.playwright-artifacts-*` trace files were missing. These are concurrent test artifact collisions, so that run does not provide a reliable complete WebKit result; serial verification is recorded separately.
+- Viewport captures are browser emulation. No real Safari, physical device, assistive technology, GPU memory or frame-rate test was performed. Figma was unavailable through the connected tool; checked-in measurements were used.
+- Corrected captures: `evidence/round04/`. Detailed test status: [`../docs/ROUND04_AUTOPILOT_LOG.md`](../docs/ROUND04_AUTOPILOT_LOG.md).
+
+### Final Round 04 verification
+
+- Chromium production E2E on `127.0.0.1:3001`: 26 passed, 10 expected device-specific skips.
+- Playwright WebKit production E2E, serial: 17 passed, 1 expected mobile skip.
+- Production visual sweep: all six configured viewport/DPR cases and static Projects geometry assertions passed.
+- Production route smoke: homepage, both case-study routes, `/icon.svg` and `/assets/projects-header.png` returned HTTP 200.
+- Browser captures for six desktop chapters, selected mobile chapters, both case studies, command palette and scroll progress recorded zero console/page errors and failed requests. Firefox remains unverified because the browser runtime crashes before creating a tab.
+- Port 3000 was occupied by PID 32108, but Windows denied process identity queries. That process was left running; this project's optimized server was started on port 3001.
+
 **Run:** 12 December 2026, local optimized production build, branch `main` at `e08a348`.
 
 ## Connection and method

@@ -42,3 +42,11 @@ The storyboard is a direction, not a claim that all six chapters are implemented
 - The Engineering Lab now compares four runtime paths (capable desktop, touch/tablet, reduced motion and unavailable WebGL) using the same capability rules as the existing rendering architecture. It is explicitly an explanatory model and does not inspect or alter the visitor's actual device.
 - Mobile already uses CSS visuals, native scroll, a vertical Journey progress line and a CSS finale aperture. This round added responsive evidence controls but did not add a unique mobile camera sequence. Physical-device review remains open.
 - Eight desktop/mobile screenshots are saved under `audit/evidence/round03/`; Playwright against installed Chrome reported no page errors during capture. Browser tests for the Project Universe, Journey links and Lab profiles passed on desktop/mobile Chromium and WebKit. The latest full matrix had 17 failures from Firefox context crashes and one Chromium palette timeout; see `ROUND03_AUTOPILOT_LOG.md` and `PROGRESS.md`.
+
+## Round 04 integration review
+
+- The existing desktop implementation already uses one R3F canvas from the hero through the motion chapter and Projects endpoint; Round 04 retained that architecture rather than adding another laptop scene.
+- The initial laptop pose moved right by 0.15 world units to leave a clear gap after the hero punctuation. The later camera and Projects endpoint formulas are unchanged.
+- The Projects DOM now fades in over the final 9% of the same scroll timeline; pointer interactions switch on at the endpoint. The semantic content remains in the accessibility tree before it becomes visible. This reduces the duplicate heading during the screen zoom. The handoff mirror matches the live heading's DOM box and the WebGL layer fades out by progress 1, but the perspective-rendered texture was not proven to align to the live DOM at subpixel precision.
+- The timeline still uses one reversible scroll progress value. Mobile/tablet and reduced-motion modes continue to use semantic DOM, native scrolling and CSS rather than a separate mobile 3D camera sequence.
+- The Round 04 evidence uses instant scroll positions to avoid CSS `scroll-behavior: smooth` skewing the progress labels. See `audit/evidence/round04/` and `docs/ROUND04_AUTOPILOT_LOG.md`.
