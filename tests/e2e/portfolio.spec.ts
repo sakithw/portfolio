@@ -25,6 +25,7 @@ test("home page exposes its sections and clearly labeled project previews", asyn
   await reducedMotion.focus();
   await reducedMotion.press("Space");
   await expect(lab.getByText(/canvas is not mounted/i)).toBeVisible();
+  await expect(lab.getByText(/do not detect your device or switch the live page/i)).toBeVisible();
 });
 
 test("Project Universe switches factual project evidence and keeps a direct case-study link", async ({ page }) => {
@@ -142,6 +143,51 @@ test("desktop laptop scene remains a single canvas from the hero through the Pro
   await page.evaluate(() => window.scrollTo(0, 360));
   await expect.poll(() => canvasHost.evaluate((element) => Math.round(element.getBoundingClientRect().top))).toBe(0);
   await expect(page.locator(".experience-canvas-host canvas")).toHaveCount(1);
+  await page.reload();
+  await expect(stage).toHaveClass(/is-scene-ready/);
+  await expect(page.locator(".experience-canvas-host canvas")).toHaveCount(1);
+});
+
+test("Projects content crossfades from the laptop texture at the handoff", async ({ page, isMobile }) => {
+  test.skip(isMobile, "The textured handoff is limited to capable desktop viewports.");
+  await page.goto("/");
+  await expect(page.locator(".experience-stage__sticky")).toHaveClass(/is-scene-ready/);
+  await page.evaluate(() => { document.documentElement.style.scrollBehavior = "auto"; });
+
+  const projects = page.locator(".experience-projects");
+  const range = await page.evaluate(() => {
+    const sequence = document.querySelector(".experience-sequence")!;
+    const stage = sequence.querySelector(".experience-stage")!;
+    const start = sequence.getBoundingClientRect().top + window.scrollY;
+    const end = stage.getBoundingClientRect().bottom + window.scrollY - window.innerHeight;
+    return { start, range: end - start };
+  });
+
+  await page.evaluate(({ start, range }) => window.scrollTo(0, start + range * 0.75), range);
+  await expect(projects).toHaveCSS("opacity", "0");
+  await expect(projects).toHaveCSS("pointer-events", "none");
+  await page.evaluate(({ start, range }) => window.scrollTo(0, start + range * 0.98), range);
+  await expect.poll(() => projects.evaluate((element) => Number.parseFloat(getComputedStyle(element).opacity))).toBeGreaterThan(0.8);
+  await expect(projects).toHaveCSS("pointer-events", "none");
+  await page.evaluate(({ start, range }) => window.scrollTo(0, start + range), range);
+  await expect.poll(() => projects.evaluate((element) => Number.parseFloat(getComputedStyle(element).opacity))).toBe(1);
+  await expect(projects).toHaveCSS("pointer-events", "auto");
+  await expect(page.getByRole("heading", { name: "Selected work" })).toBeVisible();
+});
+
+test("rapid interrupted forward and reverse scroll keeps the same laptop canvas", async ({ page, isMobile }) => {
+  test.skip(isMobile, "The continuous WebGL sequence is limited to capable desktop viewports.");
+  await page.goto("/");
+  await expect(page.locator(".experience-stage__sticky")).toHaveClass(/is-scene-ready/);
+
+  const canvas = await page.locator(".experience-canvas-host canvas").elementHandle();
+  expect(canvas).not.toBeNull();
+  const positions = [0, 520, 1280, 880, 1600, 360, 1510, 0];
+  for (const position of positions) await page.evaluate((y) => window.scrollTo(0, y), position);
+
+  await expect.poll(() => canvas!.evaluate((element) => element.isConnected)).toBe(true);
+  await expect(page.locator(".experience-canvas-host canvas")).toHaveCount(1);
+  await expect(page.getByRole("heading", { name: "Selected work" })).toBeAttached();
 });
 
 test("the WebGL scene follows desktop capability changes after resizing", async ({ page, isMobile }) => {
@@ -283,5 +329,6 @@ test("Journey progress and the contact aperture follow scroll without removing c
     }))
     .toBeGreaterThan(0.2);
   await expect(page.getByRole("link", { name: /Connect on GitHub/i })).toBeAttached();
+  await expect(page.locator("#contact").getByRole("link", { name: /Connect on GitHub/i })).toHaveAttribute("href", "https://github.com/sakithw");
   await expect(journey.getByRole("article")).toHaveCount(3);
 });

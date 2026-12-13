@@ -169,7 +169,8 @@ function LaptopModel({ motion, invalidate, onReady }: {
       const scale = 0.68 + (stageScale - 0.68) * introProgress;
       root.current.scale.setScalar(scale);
       root.current.position.y = 0.65 + (-0.1 + zoom * 0.18 - 0.65) * introProgress;
-      root.current.position.x = 0.55 + (1.1 - zoom * 0.9 - 0.55) * introProgress;
+      const openingX = 0.7;
+      root.current.position.x = openingX + (1.1 - zoom * 0.9 - openingX) * introProgress;
     }
 
     camera.position.set(0, 1.7 - zoom * 0.9, 5.8 - zoom * 4.05);

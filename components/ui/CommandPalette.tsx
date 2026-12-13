@@ -64,7 +64,6 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
       className="command-dialog"
       onCancel={() => onOpenChange(false)}
       onClose={() => {
-        onOpenChange(false);
         restoreFocusRef.current?.focus();
       }}
       onClick={(event) => {

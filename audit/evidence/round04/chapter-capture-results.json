@@ -1,0 +1,74 @@
+[
+  {
+    "name": "chapter-01-awakening",
+    "scrollY": 0,
+    "errors": [],
+    "failed": []
+  },
+  {
+    "name": "chapter-02-enter-my-world",
+    "scrollY": 900,
+    "errors": [],
+    "failed": []
+  },
+  {
+    "name": "chapter-03-project-universe",
+    "scrollY": 1800,
+    "errors": [],
+    "failed": []
+  },
+  {
+    "name": "chapter-04-engineering-lab",
+    "scrollY": 3488,
+    "errors": [],
+    "failed": []
+  },
+  {
+    "name": "engineering-lab-reduced-motion-profile",
+    "scrollY": 3691,
+    "errors": [],
+    "failed": []
+  },
+  {
+    "name": "chapter-05-developer-journey",
+    "scrollY": 4764,
+    "errors": [],
+    "failed": []
+  },
+  {
+    "name": "chapter-06-contact-finale",
+    "scrollY": 5220,
+    "errors": [],
+    "failed": []
+  },
+  {
+    "name": "mobile-chapter-01-awakening",
+    "scrollY": 0,
+    "errors": [],
+    "failed": []
+  },
+  {
+    "name": "mobile-project-universe",
+    "scrollY": 1446,
+    "errors": [],
+    "failed": []
+  },
+  {
+    "name": "mobile-engineering-lab",
+    "scrollY": 3586,
+    "errors": [],
+    "failed": []
+  },
+  {
+    "name": "mobile-developer-journey",
+    "scrollY": 4610,
+    "errors": [],
+    "failed": []
+  },
+  {
+    "name": "mobile-contact-finale",
+    "scrollY": 5017,
+    "errors": [],
+    "failed": []
+  }
+]

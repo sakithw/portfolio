@@ -1,0 +1,79 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900,
+    "dpr": 1
+  },
+  "range": {
+    "start": 0,
+    "range": 1800
+  },
+  "samples": [
+    {
+      "progress": 0,
+      "scrollY": 0,
+      "projectsOpacity": "0",
+      "projectsPointerEvents": "none",
+      "sceneOpacity": "1",
+      "headingY": 2028.796875
+    },
+    {
+      "progress": 0.25,
+      "scrollY": 450,
+      "projectsOpacity": "0",
+      "projectsPointerEvents": "none",
+      "sceneOpacity": "1",
+      "headingY": 1578.796875
+    },
+    {
+      "progress": 0.5,
+      "scrollY": 900,
+      "projectsOpacity": "0",
+      "projectsPointerEvents": "none",
+      "sceneOpacity": "1",
+      "headingY": 1128.796875
+    },
+    {
+      "progress": 0.75,
+      "scrollY": 1350,
+      "projectsOpacity": "0",
+      "projectsPointerEvents": "none",
+      "sceneOpacity": "1",
+      "headingY": 678.796875
+    },
+    {
+      "progress": 0.82,
+      "scrollY": 1476,
+      "projectsOpacity": "0",
+      "projectsPointerEvents": "none",
+      "sceneOpacity": "1",
+      "headingY": 552.796875
+    },
+    {
+      "progress": 0.91,
+      "scrollY": 1638,
+      "projectsOpacity": "0.1011",
+      "projectsPointerEvents": "none",
+      "sceneOpacity": "1",
+      "headingY": 390.796875
+    },
+    {
+      "progress": 0.98,
+      "scrollY": 1764,
+      "projectsOpacity": "0.8867",
+      "projectsPointerEvents": "none",
+      "sceneOpacity": "0.404",
+      "headingY": 264.796875
+    },
+    {
+      "progress": 1,
+      "scrollY": 1800,
+      "projectsOpacity": "1",
+      "projectsPointerEvents": "auto",
+      "sceneOpacity": "0",
+      "headingY": 228.796875
+    }
+  ],
+  "errors": [],
+  "failed": []
+}

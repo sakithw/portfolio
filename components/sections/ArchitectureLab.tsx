@@ -72,9 +72,9 @@ export function ArchitectureLab() {
       </div>
       <div aria-labelledby="profile-heading" className="architecture-lab__profiles">
         <div>
-          <span className="eyebrow">RUNTIME PATH / INTERACTIVE MODEL</span>
-          <h4 id="profile-heading">Test a device profile</h4>
-          <p>Choose a condition to see which actual portfolio rendering path is selected.</p>
+          <span className="eyebrow">RUNTIME PATH / INTERACTIVE EXPLAINER</span>
+          <h4 id="profile-heading">Explore rendering paths</h4>
+          <p>Choose a capability profile to see how the portfolio is designed to respond.</p>
         </div>
         <div aria-label="Choose a rendering profile" className="architecture-lab__profile-options">
           {deviceProfiles.map((item, index) => (
@@ -98,7 +98,7 @@ export function ArchitectureLab() {
             <div><dt>Motion</dt><dd>{profile.motion}</dd></div>
           </dl>
         </div>
-        <p className="architecture-lab__note">This selectable model explains the site&apos;s rules. It does not detect or change your current device.</p>
+        <p className="architecture-lab__note">These controls change this explainer only. They do not detect your device or switch the live page&apos;s rendering mode.</p>
       </div>
       <p className="architecture-lab__note">A map of this website&apos;s implementation, not a rating of personal skill.</p>
     </section>

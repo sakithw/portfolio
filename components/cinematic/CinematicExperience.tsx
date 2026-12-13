@@ -25,6 +25,7 @@ function supportsWebGL() {
 
 export function CinematicExperience({ children, intro }: { children: ReactNode; intro: ReactNode }) {
   const sequenceRef = useRef<HTMLDivElement>(null);
+  const projectsRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLElement>(null);
   const stickyRef = useRef<HTMLDivElement>(null);
   const backdropRef = useRef<HTMLDivElement>(null);
@@ -66,7 +67,12 @@ export function CinematicExperience({ children, intro }: { children: ReactNode; 
       const context = gsap.context(() => {
         const timeline = gsap.timeline({
           defaults: { ease: "none" },
-          onUpdate: () => invalidateSceneRef.current?.(),
+          onUpdate: () => {
+            invalidateSceneRef.current?.();
+            if (hasWebGL && projectsRef.current) {
+              projectsRef.current.style.pointerEvents = motionRef.current.value >= 1 ? "auto" : "none";
+            }
+          },
           scrollTrigger: {
             trigger: hasWebGL ? sequence : stage,
             endTrigger: hasWebGL ? stage : undefined,
@@ -81,11 +87,15 @@ export function CinematicExperience({ children, intro }: { children: ReactNode; 
 
         if (hasWebGL) {
           timeline.fromTo(motionRef.current, { value: 0 }, { value: 1, duration: 1 }, 0);
+          if (projectsRef.current) projectsRef.current.style.pointerEvents = "none";
           if (storyCopyRef.current) {
             timeline.fromTo(storyCopyRef.current, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.08 }, 0.43);
             timeline.to(storyCopyRef.current, { autoAlpha: 0, y: -24, duration: 0.14 }, 0.7);
           }
           if (handoffRef.current) timeline.fromTo(handoffRef.current, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.08 }, 0.91);
+          if (projectsRef.current) {
+            timeline.fromTo(projectsRef.current, { opacity: 0 }, { opacity: 1, duration: 0.09 }, 0.91);
+          }
           if (backdropRef.current) timeline.to(backdropRef.current, { autoAlpha: 0, duration: 0.05 }, 0.95);
           if (glowRef.current) timeline.to(glowRef.current, { autoAlpha: 0, duration: 0.05 }, 0.95);
           if (sceneRef.current) timeline.to(sceneRef.current, { autoAlpha: 0, duration: 0.05 }, 0.96);
@@ -115,6 +125,7 @@ export function CinematicExperience({ children, intro }: { children: ReactNode; 
     const updateCapability = () => {
       revertMotion();
       revertMotion = () => undefined;
+      if (projectsRef.current) projectsRef.current.style.pointerEvents = "auto";
       setWebglAvailable(false);
       setWebglReady(false);
       if (!preferred.matches) {
@@ -178,7 +189,7 @@ export function CinematicExperience({ children, intro }: { children: ReactNode; 
           <div className="experience-stage__hint">SCROLL TO MOVE THROUGH THE STORY <span aria-hidden="true">↓</span></div>
         </div>
       </section>
-      <div className="experience-projects">{children}</div>
+      <div className="experience-projects" ref={projectsRef}>{children}</div>
     </div>
   );
 }
