@@ -52,7 +52,6 @@ Port 3000 returned `EADDRINUSE`. `netstat` showed listener PID 32108, but `Get-C
 1. Keep the Firefox tab-process failure classified as infrastructure-limited; real Safari, physical devices, assistive technology and target-hardware performance review remain open.
 2. Continue camera-to-DOM projected alignment refinement only with measured browser evidence and preserve the approved 3D transition.
 3. Identify the process occupying port 3000 if that exact URL is required. It was not stopped because Windows denied process identity access.
-4. Commit this QA/roadmap record locally after verifying the implementation commit and final working tree; do not push or deploy.
 
 ## Evidence
 
