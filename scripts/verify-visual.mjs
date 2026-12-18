@@ -22,7 +22,7 @@ const cases = [
 async function titleInk(page, heading) {
   const x = Math.floor(heading.x) - 12;
   const y = Math.floor(heading.y);
-  const png = await page.screenshot({ clip: { x, y, width: 540, height: 234 }, scale: "css" });
+  const png = await page.screenshot({ clip: { x, y, width: 500, height: 72 }, scale: "css" });
   return page.evaluate(async (base64) => {
     const image = new Image();
     image.src = "data:image/png;base64," + base64;
@@ -60,7 +60,7 @@ try {
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.goto(baseURL, { waitUntil: "networkidle" });
     await page.evaluate(() => document.fonts.ready);
-    await page.locator(".intro-preloader").waitFor({ state: "detached" });
+    if (scenario.cinematic) await page.locator(".experience-sequence--scene-ready").waitFor();
 
     const initial = await page.evaluate(() => {
       const box = (selector) => {
@@ -79,11 +79,9 @@ try {
         viewport: { width: innerWidth, height: innerHeight, dpr: devicePixelRatio },
         documentWidth: document.documentElement.scrollWidth,
         heroHeading: box("#hero-title"),
-        heroEyebrow: visibleBox(".hero-eyebrow__text"),
         heroDescription: visibleBox(".hero-description"),
         heroArt: box(".hero-art"),
-        laptopScreen: box(".laptop-fallback__screen-frame"),
-        laptopScreenCopy: box(".laptop-fallback__screen-copy"),
+        folio: box(".folio-still"),
         heroAction: box(".hero-actions a"),
       };
     });
@@ -108,12 +106,9 @@ try {
           return { x, y, width, height };
         };
         return {
-          eyebrowMarker: rect(section.querySelector(".projects-intro__eyebrow-marker")),
-          marker: rect(section.querySelector(".projects-intro .section-marker")),
-          eyebrow: rect(section.querySelector(".projects-intro > .eyebrow")),
+              eyebrow: rect(section.querySelector(".projects-intro > .eyebrow")),
           heading: rect(section.querySelector(".projects-intro__title-row h2")),
-          description: rect(section.querySelector(".projects-intro__description")),
-          count: rect(section.querySelector(".projects-intro__count")),
+            count: rect(section.querySelector(".projects-intro__count")),
           dividerY: (() => {
             const { bottom } = section.querySelector(".projects-intro__title-row").getBoundingClientRect();
             return bottom;
@@ -125,12 +120,17 @@ try {
       await page.screenshot({ path: resolve(outputDirectory, `${scenario.id}-projects.png`), animations: "disabled" });
 
       if (scenario.id === "desktop-1440-dpr1") {
-        assert.ok(Math.abs(projects.heading.x - 73) <= 1.5, `Figma heading x expected 73, got ${projects.heading.x}`);
-        assert.ok(Math.abs(projects.heading.y - 229) <= 1.5, `Figma heading y expected 229, got ${projects.heading.y}`);
-        assert.ok(Math.abs(projects.dividerY - 533) <= 1.5, `Figma divider y expected 533, got ${projects.dividerY}`);
-        assert.ok(Math.abs(projects.firstCard.y - 556) <= 1.5, `Figma first card y expected 556, got ${projects.firstCard.y}`);
-        assert.ok(Math.abs(projects.firstCard.height - 251) <= 1, `Figma card height expected 251, got ${projects.firstCard.height}`);
-        assert.ok(Math.abs(projects.secondCard.x - 727) <= 1, `Figma second card x expected 727, got ${projects.secondCard.x}`);
+        const expected = [
+          ["heading x", projects.heading.x, 77],
+          ["heading y", projects.heading.y, 160],
+          ["divider", projects.dividerY, 269],
+          ["first entry", projects.firstCard.y, 269],
+          ["entry height", projects.firstCard.height, 252],
+          ["second entry", projects.secondCard.y, 521],
+        ];
+        for (const [label, actual, target] of expected) {
+          assert.ok(Math.abs(actual - target) <= 1.5, `${label} expected ${target}, got ${actual}`);
+        }
       }
 
       const scene = await page.locator(".experience-sequence").evaluate((sequence) => {
@@ -142,7 +142,7 @@ try {
       });
       const sceneReady = await page.locator(".experience-stage__sticky").evaluate((element) => element.classList.contains("is-scene-ready"));
       const reference = await titleInk(page, projects.heading);
-      assert.ok(reference.right - reference.left > 450, "Missing live Projects title");
+      assert.ok(reference.right - reference.left > 330, "Missing live Projects title");
       for (const progress of [0.82, 0.91, 0.92, 0.95, 0.98, 1]) {
         await page.evaluate(({ start, scrollRange, progress }) => scrollTo(0, start + scrollRange * progress), { ...scene, progress });
         await page.waitForTimeout(780);
@@ -167,13 +167,13 @@ try {
           animations: "disabled",
         });
         if (progress === 1) {
-          await page.waitForFunction(() => [".experience-stage__glow", ".experience-stage__backdrop", ".experience-canvas"]
+          await page.waitForFunction(() => [".experience-canvas"]
             .every((selector) => Number.parseFloat(getComputedStyle(document.querySelector(selector)).opacity) <= 0.01), null, { timeout: 3000 });
           await page.screenshot({ path: resolve(outputDirectory, `${scenario.id}-projects.png`), animations: "disabled" });
         }
       }
       const handoffFade = await page.evaluate(() => Object.fromEntries(
-        [".experience-stage__glow", ".experience-stage__backdrop", ".experience-canvas"]
+        [".experience-canvas"]
           .map((selector) => [selector, Number.parseFloat(getComputedStyle(document.querySelector(selector)).opacity)]),
       ));
       for (const [layer, opacity] of Object.entries(handoffFade)) {

@@ -6,12 +6,10 @@ export function ProjectPreview({ kind }: ProjectPreviewProps) {
   if (kind === "seek") {
     return (
       <div aria-hidden="true" className="product-preview product-preview--seek">
-        <div className="preview-window-bar">SEEK / SEARCH</div>
-        <div className="preview-search">Filename search / content mode</div>
-        <div className="preview-file"><span /> Everything SDK 2</div>
-        <div className="preview-file"><span /> Opt-in SQLite FTS5</div>
-        <div className="preview-file"><span /> Selected folders only</div>
-        <div className="preview-file"><span /> Windows 11 x64</div>
+        <div className="preview-window-bar">Seek <span>Windows 11</span></div>
+        <div className="preview-search">Search files and folders</div>
+        <div className="preview-file">Name &amp; path <span>Everything</span></div>
+        <div className="preview-file">File contents <span>Opt-in index</span></div>
       </div>
     );
   }
@@ -25,6 +23,7 @@ export function ProjectPreview({ kind }: ProjectPreviewProps) {
         src="/assets/auto-downloader-icon-128.png"
         width={128}
       />
+      <div className="download-path">Open page <b>→</b> Check control <b>→</b> Try once</div>
     </div>
   );
 }

@@ -33,16 +33,6 @@ export function CinematicNarrative({ children }: { children: ReactNode }) {
           });
         }
       }
-      const finale = element.querySelector<HTMLElement>(".contact-aperture");
-      const contact = element.querySelector<HTMLElement>("#contact");
-      if (finale && contact) {
-        gsap.fromTo(finale, { scale: 0.78, rotation: -12 }, {
-          scale: 1,
-          rotation: 0,
-          ease: "none",
-          scrollTrigger: { trigger: contact, start: "top bottom", end: "center center", scrub: 0.7, invalidateOnRefresh: true },
-        });
-      }
     });
     return () => media.revert();
   }, []);

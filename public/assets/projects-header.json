@@ -4,69 +4,51 @@
     "height": 900
   },
   "deviceScaleFactor": 1,
-  "heading": "SELECTED WORK.",
-  "markerBox": {
-    "x": 75,
-    "y": 167,
-    "width": 86,
-    "height": 5
-  },
-  "eyebrowMarkerBox": {
-    "x": 80,
-    "y": 155,
-    "width": 26,
-    "height": 2
-  },
+  "heading": "Selected work",
   "eyebrowBox": {
-    "x": 75,
-    "y": 188,
-    "width": 1288,
-    "height": 17.796875
+    "x": 77,
+    "y": 126,
+    "width": 1286,
+    "height": 18
   },
   "headingBox": {
-    "x": 73,
-    "y": 228.796875,
-    "width": 950,
-    "height": 232.9375
+    "x": 77,
+    "y": 160,
+    "width": 399.515625,
+    "height": 72
   },
   "headingStyle": {
-    "fontFamily": "\"DM Sans Variable\", \"DM Sans\", sans-serif",
-    "fontSize": "104px",
-    "fontWeight": "700",
-    "lineHeight": "116.48px",
-    "letterSpacing": "-1px"
-  },
-  "descriptionBox": {
-    "x": 79,
-    "y": 475.734375,
-    "width": 944,
-    "height": 21.265625
+    "fontFamily": "Georgia, \"Times New Roman\", serif",
+    "fontSize": "72px",
+    "fontWeight": "400",
+    "lineHeight": "72px",
+    "letterSpacing": "-3.24px"
   },
   "countBox": {
-    "x": 1088.59375,
-    "y": 429.796875,
-    "width": 218.40625,
-    "height": 15.59375
+    "x": 1197.578125,
+    "y": 201,
+    "width": 165.421875,
+    "height": 25
   },
   "dividerBox": {
     "x": 77,
-    "y": 205.796875,
+    "y": 144,
     "width": 1286,
-    "height": 327.203125
+    "height": 125
   },
   "firstCardBox": {
     "x": 77,
-    "y": 556,
-    "width": 626.546875,
-    "height": 251
+    "y": 269,
+    "width": 1286,
+    "height": 252
   },
   "secondCardBox": {
-    "x": 727.546875,
-    "y": 556,
-    "width": 635.4375,
-    "height": 251
+    "x": 77,
+    "y": 521,
+    "width": 1286,
+    "height": 252
   },
-  "dividerY": 533,
+  "dividerY": 269,
   "sectionTop": 0,
-  "imageHash": "ab06858eb62fcca53c634c14e252db4e4e05f73a37e4da1f8c62b550f4f5d9ef"
+  "imageHash": "f6baf53d2149df848a5f9ea43d94ba291d76ffbd81b128bc6311a6dfdec26364"
 }

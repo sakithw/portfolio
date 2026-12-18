@@ -3,20 +3,15 @@ import { expect, test } from "@playwright/test";
 test("home page exposes its sections and clearly labeled project previews", async ({ page }) => {
   await page.goto("/");
 
-  await expect(page.getByRole("heading", { level: 1, name: /building things that feel alive/i })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: /sakith wijesinghe/i })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Selected work" })).toBeAttached();
-  await expect(page.getByRole("heading", { name: /curious.*hands-on.*always building/i })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /University of Moratuwa/i })).toBeVisible();
   await expect(page.locator('.project-card[href="/projects/seek"]')).toHaveAttribute("href", "/projects/seek");
   await expect(page.getByText(/concept ui \/ not an app screenshot/i)).toBeVisible();
   await expect(page.getByText(/packaged extension icon \/ no popup capture/i)).toBeVisible();
   await expect(page.locator(".project-card__preview img")).toBeVisible();
-  await expect
-    .poll(() => page.locator(".hero-art .laptop-fallback").evaluate((element) => getComputedStyle(element).animationName))
-    .toBe("hero-laptop-drift");
-  await expect
-    .poll(() => page.locator(".hero-art").evaluate((element) => getComputedStyle(element, "::after").animationName))
-    .toBe("hero-screen-sweep");
-  const lab = page.getByRole("region", { name: /One story/ });
+  await expect.poll(() => page.locator(".folio-still").evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+  const lab = page.getByRole("region", { name: /Engineering lab/ });
   const systemsFlow = lab.locator(".architecture-lab__flow");
   await expect(systemsFlow.getByRole("button")).toHaveCount(4);
   await systemsFlow.getByRole("button", { name: /React Three Fiber/i }).click();
@@ -28,9 +23,9 @@ test("home page exposes its sections and clearly labeled project previews", asyn
   await expect(lab.getByText(/do not detect your device or switch the live page/i)).toBeVisible();
 });
 
-test("Project Universe switches factual project evidence and keeps a direct case-study link", async ({ page }) => {
+test("Technical notes switches factual project evidence and keeps a direct case-study link", async ({ page }) => {
   await page.goto("/");
-  const explorer = page.getByRole("region", { name: /choose a project/i });
+  const explorer = page.getByRole("region", { name: /technical notes/i });
   const downloader = explorer.getByRole("button", { name: /auto downloader/i });
   await downloader.click();
 
@@ -106,7 +101,6 @@ test("Enter on the palette close button stays on the current page", async ({ pag
 test("skip link is keyboard reachable and reaches the main content", async ({ page }, testInfo) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  await expect(page.locator(".intro-preloader")).toHaveCount(0);
   const skipLink = page.getByRole("link", { name: "Skip to content" });
   if (testInfo.project.name === "desktop-webkit") {
     // Playwright WebKit uses Safari's default tab-stop policy, which skips links until full keyboard access is enabled.
@@ -126,7 +120,7 @@ test("reduced motion keeps semantic Projects available without loading a WebGL s
 
   await expect(page.locator(".experience-stage")).toBeHidden();
   await expect(page.locator(".experience-canvas canvas")).toHaveCount(0);
-  await expect(page.locator(".hero-art .laptop-fallback")).toHaveCSS("animation-name", "none");
+  await expect(page.locator(".hero-art .folio-still")).toHaveCSS("animation-name", "none");
   expect(
     await page.locator(".hero-art").evaluate((element) => getComputedStyle(element, "::after").animationName),
   ).toBe("none");
@@ -134,13 +128,13 @@ test("reduced motion keeps semantic Projects available without loading a WebGL s
   await expect(page.locator('.project-card[href="/projects/seek"]')).toBeVisible();
 });
 
-test("desktop laptop scene remains a single canvas from the hero through the Projects handoff", async ({ page, isMobile }) => {
+test("desktop folio scene remains a single canvas from the hero through the Projects handoff", async ({ page, isMobile }) => {
   test.skip(isMobile, "The continuous WebGL scene is limited to large fine-pointer viewports.");
   await page.goto("/");
 
   const stage = page.locator(".experience-stage__sticky");
   await expect(stage).toHaveClass(/is-scene-ready/);
-  await expect(page.locator(".hero-art .laptop-fallback")).toHaveCSS("visibility", "hidden");
+  await expect(page.locator(".hero-art .folio-still")).toHaveCSS("visibility", "hidden");
   await expect(page.locator(".experience-canvas-host canvas")).toHaveCount(1);
 
   const canvasHost = page.locator(".experience-canvas-host");
@@ -158,7 +152,7 @@ test("desktop laptop scene remains a single canvas from the hero through the Pro
   await expect(page.locator(".experience-canvas-host canvas")).toHaveCount(1);
 });
 
-test("Projects content crossfades from the laptop texture at the handoff", async ({ page, isMobile }) => {
+test("Projects content crossfades from the folio texture at the handoff", async ({ page, isMobile }) => {
   test.skip(isMobile, "The textured handoff is limited to capable desktop viewports.");
   await page.goto("/");
   await expect(page.locator(".experience-stage__sticky")).toHaveClass(/is-scene-ready/);
@@ -206,7 +200,7 @@ test("Work cards accept clicks at the handoff and survive case-study returns", a
   await expect.poll(() => projects.evaluate(el => Math.abs(el.getBoundingClientRect().top))).toBeLessThan(1);
 });
 
-test("rapid interrupted forward and reverse scroll keeps the same laptop canvas", async ({ page, isMobile }) => {
+test("rapid interrupted forward and reverse scroll keeps the same folio canvas", async ({ page, isMobile }) => {
   test.skip(isMobile, "The continuous WebGL sequence is limited to capable desktop viewports.");
   await page.goto("/");
   await expect(page.locator(".experience-stage__sticky")).toHaveClass(/is-scene-ready/);
@@ -228,7 +222,7 @@ test("the WebGL scene follows desktop capability changes after resizing", async 
   await expect(page.locator(".experience-canvas-host canvas")).toHaveCount(1);
   await page.setViewportSize({ width: 1024, height: 768 });
   await expect(page.locator(".experience-canvas-host canvas")).toHaveCount(0);
-  await expect(page.locator(".hero-art .laptop-fallback")).toBeVisible();
+  await expect(page.locator(".hero-art .folio-still")).toBeVisible();
 
   await page.setViewportSize({ width: 1440, height: 900 });
   await expect(page.locator(".experience-canvas-host canvas")).toHaveCount(1);
@@ -237,14 +231,14 @@ test("the WebGL scene follows desktop capability changes after resizing", async 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(page.locator(".experience-canvas-host canvas")).toHaveCount(0);
   await expect(page.locator(".experience-stage")).toBeHidden();
-  await expect(page.locator(".hero-art .laptop-fallback")).toBeVisible();
+  await expect(page.locator(".hero-art .folio-still")).toBeVisible();
 
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await expect(page.locator(".experience-canvas-host canvas")).toHaveCount(1);
   await expect(page.locator(".experience-sequence")).toHaveClass(/experience-sequence--scene-ready/);
 });
 
-test("unsupported WebGL uses the CSS laptop fallback and keeps Projects usable", async ({ page, isMobile }) => {
+test("unsupported WebGL uses the static folio fallback and keeps Projects usable", async ({ page, isMobile }) => {
   test.skip(isMobile, "WebGL fallback behavior is checked in the desktop browser project.");
   await page.addInitScript(`
     const getContext = HTMLCanvasElement.prototype.getContext;
@@ -256,12 +250,12 @@ test("unsupported WebGL uses the CSS laptop fallback and keeps Projects usable",
   await page.goto("/");
 
   await expect(page.locator(".experience-canvas canvas")).toHaveCount(0);
-  await expect(page.locator(".experience-fallback")).toBeVisible();
+  await expect(page.locator(".folio-still")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Selected work" })).toBeVisible();
   await expect(page.locator('.project-card[href="/projects/seek"]')).toBeVisible();
 });
 
-test("WebGL context loss switches to the accessible static laptop fallback", async ({ page, isMobile }) => {
+test("WebGL context loss switches to the accessible static folio fallback", async ({ page, isMobile }) => {
   test.skip(isMobile, "The cinematic WebGL scene only runs on large fine-pointer viewports.");
   await page.goto("/");
   const stage = page.locator(".experience-stage__sticky");
@@ -278,7 +272,7 @@ test("WebGL context loss switches to the accessible static laptop fallback", asy
 
   await expect(stage).not.toHaveClass(/is-scene-ready/);
   await expect(page.locator(".experience-canvas canvas")).toHaveCount(0);
-  await expect(page.locator(".experience-fallback")).toBeVisible();
+  await expect(page.locator(".folio-still")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Selected work" })).toBeVisible();
 });
 
@@ -372,7 +366,20 @@ test("layout stays within the tested responsive viewport widths", async ({ page,
   }
 });
 
-test("Journey progress and the contact aperture follow scroll without removing content", async ({ page }) => {
+test("the folio clears the biography and Lab after the handoff", async ({ page, isMobile }) => {
+  test.skip(isMobile, "The sticky folio is desktop only.");
+  await page.goto("/");
+  await expect(page.locator(".experience-stage__sticky")).toHaveClass(/is-scene-ready/);
+  for (const selector of ["#about-heading", "#lab-heading"]) {
+    await page.locator(selector).evaluate(el => el.scrollIntoView({ behavior: "instant", block: "center" }));
+    await expect.poll(() => page.locator(".experience-canvas").evaluate(el =>
+      getComputedStyle(el).visibility)).toBe("hidden");
+    await expect(page.locator(".experience-canvas-host")).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+    await expect(page.locator(selector)).toBeInViewport();
+  }
+});
+
+test("Journey progress follows scroll and contact links to GitHub", async ({ page }) => {
   await page.goto("/");
   const journey = page.locator("#journey");
   const progress = page.locator(".journey-progress");

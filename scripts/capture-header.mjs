@@ -43,10 +43,7 @@ try {
 
   const geometry = await page.locator("#projects").evaluate((section) => {
     const heading = section.querySelector(".projects-intro__title-row h2");
-    const marker = section.querySelector(".projects-intro .section-marker");
-    const eyebrowMarker = section.querySelector(".projects-intro__eyebrow-marker");
     const eyebrow = section.querySelector(".projects-intro > .eyebrow");
-    const description = section.querySelector(".projects-intro__description");
     const count = section.querySelector(".projects-intro__count");
     const divider = section.querySelector(".projects-intro__title-row");
     const firstCard = section.querySelector(".project-card");
@@ -61,8 +58,6 @@ try {
     const sectionRect = section.getBoundingClientRect();
     return {
       heading: heading.innerText.replace(/\s+/g, " ").trim(),
-      markerBox: rect(marker),
-      eyebrowMarkerBox: rect(eyebrowMarker),
       eyebrowBox: rect(eyebrow),
       headingBox: rect(heading),
       headingStyle: {
@@ -72,7 +67,6 @@ try {
         lineHeight: headingStyle.lineHeight,
         letterSpacing: headingStyle.letterSpacing,
       },
-      descriptionBox: rect(description),
       countBox: rect(count),
       dividerBox: rect(divider),
       firstCardBox: rect(firstCard),

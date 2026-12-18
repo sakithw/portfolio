@@ -51,13 +51,13 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           <ProjectWorkflow slug={project.slug} />
           <div className="project-detail__facts">
             <section className="project-detail__fact">
-              <h2>VERIFIED PROJECT DETAILS</h2>
+              <h2>Design decisions</h2>
               <ul className="project-detail__list">
                 {project.verifiedDetails.map((detail) => <li key={detail}>{detail}</li>)}
               </ul>
             </section>
             <section className="project-detail__fact">
-              <h2>TECHNOLOGY / AVAILABILITY</h2>
+              <h2>Stack and availability</h2>
               <ul className="project-detail__technologies">
                 {project.technologyStack.map((technology) => <li key={technology}>{technology}</li>)}
               </ul>
@@ -73,7 +73,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         </div>
       </main>
       <footer className="site-footer">
-        <span>© {new Date().getFullYear()} / MADE WITH CURIOSITY</span>
+        <span>© {new Date().getFullYear()} / SAKITH WIJESINGHE</span>
         <Link href="/">HOME ↑</Link>
       </footer>
     </>

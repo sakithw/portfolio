@@ -13,11 +13,11 @@ export function AboutSection() {
       <section aria-labelledby="about-heading" className="about-section" id="about">
         <div className="about-layout">
           <div className="about-copy">
-            <p className="eyebrow">A PERSON BEHIND THE PIXELS</p>
-            <h2 id="about-heading">Curious.<br />Hands-on.<br /><span>Always building.</span></h2>
+            <p className="eyebrow">About / Sri Lanka</p>
+            <h2 id="about-heading">I study information technology at the <em>University of Moratuwa.</em></h2>
             <p className="about-copy__description">
-              I’m pursuing a BSc (Hons) in Information Technology at the <strong>University of Moratuwa, Sri Lanka</strong>.
-              I learn through hands-on projects and by turning concepts into practical software.
+              I’m working toward a BSc (Hons) in Information Technology. My projects start with a practical question.
+              Which folders should a search tool read? When should a browser extension stop?
             </p>
           </div>
           <ArchitectureLab />

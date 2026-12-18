@@ -5,18 +5,10 @@ import { ProjectExplorer } from "@/components/projects/ProjectExplorer";
 export function ProjectsIntro({ className = "", headingId = "projects-heading" }: { className?: string; headingId?: string }) {
   return (
     <div className={`projects-intro ${className}`.trim()}>
-      <div className="projects-intro__eyebrow-marker" aria-hidden="true" />
-      <div className="section-marker" aria-hidden="true" />
-      <p className="eyebrow">03   /   FEATURED ENGINEERING</p>
+      <p className="eyebrow">03 / Project index</p>
       <div className="projects-intro__title-row">
-        <div>
-          <h2 id={headingId}>
-            <span className="projects-title__line">Selected</span><br />
-            <span className="projects-title__line">work.</span>
-          </h2>
-          <p className="projects-intro__description">Carefully engineered. Thoughtfully experienced.</p>
-        </div>
-        <p className="projects-intro__count">02  /  FEATURED CASE STUDIES</p>
+        <h2 id={headingId}>Selected work</h2>
+        <p className="projects-intro__count">Two case studies</p>
       </div>
     </div>
   );

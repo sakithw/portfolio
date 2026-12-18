@@ -74,7 +74,7 @@ export function SiteHeader() {
     <>
       <header className="site-header">
         <Link inert={menuOpen} aria-label="Sakith Wijesinghe, home" className="wordmark" href="/">
-          SW.
+          SW
         </Link>
         <nav aria-label="Main navigation" className="desktop-nav">
           {desktopLinks.map((link) => (

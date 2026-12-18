@@ -4,10 +4,8 @@ import dynamic from "next/dynamic";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import Image from "next/image";
-import { ProjectsIntro } from "@/components/sections/ProjectsSection";
 
-const LaptopScene = dynamic(() => import("@/components/cinematic/LaptopScene"), { ssr: false });
+const FolioScene = dynamic(() => import("@/components/cinematic/FolioScene"), { ssr: false });
 
 type MotionState = { value: number };
 
@@ -27,13 +25,8 @@ export function CinematicExperience({ children, intro }: { children: ReactNode; 
   const projectsRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLElement>(null);
   const stickyRef = useRef<HTMLDivElement>(null);
-  const backdropRef = useRef<HTMLDivElement>(null);
-  const glowRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef<HTMLDivElement>(null);
-  const fallbackRef = useRef<HTMLDivElement>(null);
-  const lidRef = useRef<HTMLDivElement>(null);
   const storyCopyRef = useRef<HTMLDivElement>(null);
-  const handoffRef = useRef<HTMLDivElement>(null);
   const motionRef = useRef<MotionState>({ value: 0 });
   const invalidateSceneRef = useRef<(() => void) | null>(null);
   const [webglReady, setWebglReady] = useState(false);
@@ -59,70 +52,36 @@ export function CinematicExperience({ children, intro }: { children: ReactNode; 
     let revertMotion: () => void = () => undefined;
     const projects = projectsRef.current;
     if (!projects) return;
-    const setHandoffOrigin = () => {
-      const y = projects.getBoundingClientRect().top - sticky.getBoundingClientRect().top;
-      sticky.style.setProperty("--handoff-origin-y", `${y}px`);
-    };
-
-    const attachMotion = (hasWebGL: boolean) => {
+    const attachMotion = () => {
       const context = gsap.context(() => {
         const timeline = gsap.timeline({
           defaults: { ease: "none" },
           onUpdate: () => {
             invalidateSceneRef.current?.();
-            if (hasWebGL) {
-              projects.style.pointerEvents = motionRef.current.value >= 1 ? "auto" : "none";
-            }
+            projects.style.pointerEvents = motionRef.current.value >= 1 ? "auto" : "none";
           },
           scrollTrigger: {
-            trigger: hasWebGL ? sequence : stage,
-            endTrigger: hasWebGL ? stage : undefined,
+            trigger: sequence,
+            endTrigger: stage,
             start: "top top",
             end: "bottom bottom",
-            scrub: hasWebGL ? true : 0.35,
+            scrub: true,
             invalidateOnRefresh: true,
-            onUpdate: hasWebGL ? undefined : setHandoffOrigin,
-            onRefresh: hasWebGL ? undefined : setHandoffOrigin,
           },
         });
 
-        if (hasWebGL) {
-          timeline.fromTo(motionRef.current, { value: 0 }, { value: 1, duration: 1 }, 0);
-          projects.style.pointerEvents = "none";
-          if (storyCopyRef.current) {
-            timeline.fromTo(storyCopyRef.current, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.08 }, 0.43);
-            timeline.to(storyCopyRef.current, { autoAlpha: 0, y: -24, duration: 0.09 }, 0.67);
-          }
-          // Move the live page with the scroll distance remaining so the two
-          // surfaces stay registered until native scrolling takes over.
-          timeline.fromTo(projects.querySelector(".projects-section__inner"), {
-            y: () => -(stage.getBoundingClientRect().bottom - sequence.getBoundingClientRect().top - innerHeight) * 0.08,
-          }, { y: 0, duration: 0.08 }, 0.92);
-          timeline.fromTo(projects, { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "power1.out" }, 0.92);
-          if (backdropRef.current) timeline.to(backdropRef.current, { autoAlpha: 0, duration: 0.08 }, 0.92);
-          if (glowRef.current) timeline.to(glowRef.current, { autoAlpha: 0, duration: 0.1 }, 0.64);
-          if (sceneRef.current) {
-            timeline.to(sceneRef.current, { autoAlpha: 0, duration: 0.04 }, 0.96);
-            // Below the fixed grid width the cards reflow. Let the live grid
-            // emerge from shadow while keeping the projected title visible.
-            timeline.fromTo(sceneRef.current, { "--grid-shade": 0 }, { "--grid-shade": 1, duration: 0.08 }, 0.84);
-          }
-        } else {
-          if (fallbackRef.current) {
-            timeline.fromTo(lidRef.current, { rotationX: 50 }, { rotationX: 0, duration: 0.36 }, 0.05);
-            timeline.to(fallbackRef.current, { scale: 2.9, y: "-9vh", duration: 0.54 }, 0.37);
-            timeline.to(fallbackRef.current, { autoAlpha: 0, duration: 0.08 }, 0.92);
-          }
-          if (storyCopyRef.current) timeline.to(storyCopyRef.current, { autoAlpha: 0, y: -24, duration: 0.2 }, 0.32);
-          if (handoffRef.current) timeline.fromTo(handoffRef.current, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.16 }, 0.82);
-          if (backdropRef.current) timeline.to(backdropRef.current, { autoAlpha: 0, duration: 0.1 }, 0.9);
-          if (glowRef.current) timeline.to(glowRef.current, { autoAlpha: 0, duration: 0.1 }, 0.9);
-          if (sceneRef.current) timeline.to(sceneRef.current, { autoAlpha: 0, duration: 0.1 }, 0.91);
-        }
-        const hint = sticky.querySelector(".experience-stage__hint");
-        if (hint) timeline.to(hint, { autoAlpha: 0, duration: 0.08 }, 0.69);
-        if (hasWebGL) sticky.style.removeProperty("--handoff-origin-y");
-        else setHandoffOrigin();
+        timeline.fromTo(motionRef.current, { value: 0 }, { value: 1, duration: 1 }, 0);
+        projects.style.pointerEvents = "none";
+        timeline.to(".hero-meta", { autoAlpha: 0, duration: .08 }, 0);
+        timeline.fromTo(storyCopyRef.current, { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: .065 }, .485);
+        timeline.to(storyCopyRef.current, { autoAlpha: 0, duration: .07 }, .65);
+        // Cancel the remaining scroll while the projected and live pages overlap.
+        timeline.fromTo(projects.querySelector(".projects-section__inner"), {
+          y: () => -(stage.getBoundingClientRect().bottom - sequence.getBoundingClientRect().top - innerHeight) * .08,
+        }, { y: 0, duration: .08 }, .92);
+        timeline.fromTo(projects, { opacity: 0 }, { opacity: 1, duration: .08, ease: "power1.out" }, .92);
+        timeline.to(sceneRef.current, { autoAlpha: 0, duration: .04 }, .96);
+        timeline.fromTo(sceneRef.current, { "--grid-shade": 0 }, { "--grid-shade": 1, duration: .08 }, .84);
       }, sequence);
 
       return () => {
@@ -135,15 +94,11 @@ export function CinematicExperience({ children, intro }: { children: ReactNode; 
       revertMotion = () => undefined;
       projects.style.pointerEvents = "auto";
       invalidateSceneRef.current = null;
-      setWebglAvailable(false);
+      const available = preferred.matches && !failed && supportsWebGL();
+      setWebglAvailable(available);
       setWebglReady(false);
-      if (!preferred.matches) {
-        ScrollTrigger.refresh();
-        return;
-      }
-      const hasWebGL = !failed && supportsWebGL();
-      setWebglAvailable(hasWebGL);
-      revertMotion = attachMotion(hasWebGL);
+      sequence.classList.toggle("has-folio", available);
+      if (available) revertMotion = attachMotion();
       ScrollTrigger.refresh();
     };
 
@@ -166,48 +121,28 @@ export function CinematicExperience({ children, intro }: { children: ReactNode; 
   }, []);
 
   return (
-    <div className={`experience-sequence${webglReady ? " experience-sequence--scene-ready" : ""}`} ref={sequenceRef}>
+    <div className={`experience-sequence${webglAvailable ? " has-folio" : ""}${webglReady ? " experience-sequence--scene-ready" : ""}`} ref={sequenceRef}>
       <div className="experience-canvas-host" aria-hidden="true">
         <div className="experience-canvas" ref={sceneRef}>
-          {webglAvailable && <LaptopScene motion={motionRef} onContextLost={handleSceneFailure} onReady={handleSceneReady} />}
+          {webglAvailable && <FolioScene motion={motionRef} onContextLost={handleSceneFailure} onReady={handleSceneReady} />}
         </div>
       </div>
       {intro}
       <section aria-labelledby="experience-title" className="experience-stage" ref={stageRef}>
         <div className={`experience-stage__sticky${webglReady ? " is-scene-ready" : ""}`} ref={stickyRef}>
-          <div className="experience-stage__backdrop" ref={backdropRef} />
-          <div aria-hidden="true" className="experience-stage__glow" ref={glowRef}>
-            <Image alt="" height={345} src="/assets/laptop-bloom.svg" width={454} />
-            <Image alt="" height={194} src="/assets/laptop-bloom-center.svg" width={263} />
-          </div>
-          <div aria-hidden="true" className="experience-fallback" ref={fallbackRef}>
-            <div className="experience-laptop__lid" ref={lidRef}>
-              <div className="experience-laptop__screen">
-                <div className="experience-laptop__sidebar"><i /><i /><i /><i /></div>
-                <div className="experience-laptop__screen-copy">
-                  <strong>SAKITH / PORTFOLIO</strong>
-                  <span>INTERACTIVE EXPERIENCE</span>
-                </div>
-              </div>
-            </div>
-            <div className="experience-laptop__base"><span /></div>
-          </div>
           <div className="experience-stage__copy" ref={storyCopyRef}>
-            <p className="eyebrow">02 / INSIDE THE WORKSPACE</p>
-            <h2 id="experience-title">Two tools.<br />One idea.</h2>
-            <p>Find a file. Skip a repetitive click.<br />Small tools for everyday friction.</p>
+            <p className="eyebrow">02 / Field notes</p>
+            <h2 id="experience-title">Where to stop</h2>
+            <p>You pick the folders Seek can index. You open the file page. Auto Downloader can try one click, then it stops.</p>
           </div>
-          <div aria-hidden="true" className="handoff-mirror" ref={handoffRef}>
-            <section className="projects-section projects-section--mirror">
-              <div className="projects-section__inner">
-                <ProjectsIntro headingId="handoff-heading" />
-              </div>
-            </section>
-          </div>
-          <div className="experience-stage__hint">SCROLL TO MOVE THROUGH THE STORY <span aria-hidden="true">↓</span></div>
         </div>
       </section>
-      <div className="experience-projects" ref={projectsRef}>{children}</div>
+      <div className="experience-projects" ref={projectsRef}
+        onFocusCapture={() => {
+          if (webglAvailable && motionRef.current.value < 1) {
+            document.getElementById("projects")?.scrollIntoView({ behavior: "instant" });
+          }
+        }}>{children}</div>
     </div>
   );
 }

@@ -12,10 +12,8 @@ export function ProjectExplorer() {
     <section aria-labelledby="project-explorer-heading" className="project-explorer">
       <div className="project-explorer__header">
         <div>
-          <p className="eyebrow">PROJECT UNIVERSE / VERIFIED DETAILS</p>
-          <h3 id="project-explorer-heading">Choose a project.<br /><span>Follow the evidence.</span></h3>
+          <h3 id="project-explorer-heading">Technical notes</h3>
         </div>
-        <p>Explore documented work, technologies, and availability.</p>
       </div>
       <div aria-label="Select a project" className="project-explorer__selectors">
         {projects.map((project, index) => (
@@ -29,7 +27,6 @@ export function ProjectExplorer() {
           >
             <span>{String(index + 1).padStart(2, "0")} / {project.category}</span>
             <strong>{project.title}</strong>
-            <i aria-hidden="true">↗</i>
           </button>
         ))}
       </div>

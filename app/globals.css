@@ -1,17 +1,17 @@
 :root {
   color-scheme: dark;
-  --color-bg-canvas: #080d0e;
-  --color-bg-hero: #0a1011;
-  --color-bg-panel: #121a1b;
-  --color-bg-raised: #1b2728;
+  --color-bg-canvas: #111212;
+  --color-bg-hero: #111212;
+  --color-bg-panel: #1c1d1c;
+  --color-bg-raised: #262725;
   --color-bg-hover: #253436;
-  --color-text-primary: #f4f6f0;
-  --color-text-secondary: #a6b5b0;
-  --color-text-subdued: #758580;
+  --color-text-primary: #f5f2e9;
+  --color-text-secondary: #c1c1b9;
+  --color-text-subdued: #abaea6;
   --color-accent-lime: #d4f29a;
   --color-accent-mint: #9fd2ba;
   --color-accent-warm: #e9aa8a;
-  --color-border-subtle: #293738;
+  --color-border-subtle: #41423e;
   --color-border-strong: #4e625e;
   --font-sans: "DM Sans Variable", "DM Sans", sans-serif;
   --font-mono: "IBM Plex Mono", monospace;
@@ -100,7 +100,4 @@ button {
     transition-duration: 0.01ms !important;
   }
 
-  .intro-preloader {
-    display: none !important;
-  }
 }
