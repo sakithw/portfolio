@@ -17,6 +17,36 @@ const cases = [
   { id: "mobile-320-dpr2", width: 320, height: 740, dpr: 2, cinematic: false },
 ];
 
+// Read the bright letter bounds from the rendered image. This includes
+// perspective, texture sampling and compositing, unlike two HTML rectangles.
+async function titleInk(page, heading) {
+  const x = Math.floor(heading.x) - 12;
+  const y = Math.floor(heading.y);
+  const png = await page.screenshot({ clip: { x, y, width: 540, height: 234 }, scale: "css" });
+  return page.evaluate(async (base64) => {
+    const image = new Image();
+    image.src = "data:image/png;base64," + base64;
+    await image.decode();
+    const canvas = document.createElement("canvas");
+    canvas.width = image.width;
+    canvas.height = image.height;
+    const context = canvas.getContext("2d");
+    context.drawImage(image, 0, 0);
+    const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
+    let left = canvas.width, right = 0, top = canvas.height, bottom = 0;
+    for (let i = 0; i < pixels.length; i += 4) {
+      if (pixels[i] < 160 || pixels[i + 1] < 160 || pixels[i + 2] < 160) continue;
+      const column = (i / 4) % canvas.width;
+      const row = Math.floor(i / 4 / canvas.width);
+      left = Math.min(left, column);
+      top = Math.min(top, row);
+      right = Math.max(right, column);
+      bottom = Math.max(bottom, row);
+    }
+    return { left, right, top, bottom };
+  }, png.toString("base64"));
+}
+
 await mkdir(outputDirectory, { recursive: true });
 const browser = await chromium.launch({ headless: true, executablePath: browserPath });
 const results = [];
@@ -30,7 +60,7 @@ try {
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.goto(baseURL, { waitUntil: "networkidle" });
     await page.evaluate(() => document.fonts.ready);
-    await page.waitForTimeout(160);
+    await page.locator(".intro-preloader").waitFor({ state: "detached" });
 
     const initial = await page.evaluate(() => {
       const box = (selector) => {
@@ -70,7 +100,8 @@ try {
         scrollTo(0, scrollY + section.getBoundingClientRect().top);
       });
       await page.waitForFunction(() => Math.abs(document.querySelector("#projects").getBoundingClientRect().top) < 1);
-      await page.waitForTimeout(120);
+      await page.locator(".experience-sequence--scene-ready").waitFor();
+      await page.waitForFunction(() => getComputedStyle(document.querySelector(".experience-projects")).opacity === "1");
       projects = await page.locator("#projects").evaluate((section) => {
         const rect = (element) => {
           const { x, y, width, height } = element.getBoundingClientRect();
@@ -110,22 +141,27 @@ try {
         return { start, scrollRange: end - innerHeight - start };
       });
       const sceneReady = await page.locator(".experience-stage__sticky").evaluate((element) => element.classList.contains("is-scene-ready"));
-      for (const progress of [0.82, 0.91, 0.98, 1]) {
+      const reference = await titleInk(page, projects.heading);
+      assert.ok(reference.right - reference.left > 450, "Missing live Projects title");
+      for (const progress of [0.82, 0.91, 0.92, 0.95, 0.98, 1]) {
         await page.evaluate(({ start, scrollRange, progress }) => scrollTo(0, start + scrollRange * progress), { ...scene, progress });
         await page.waitForTimeout(780);
-        const alignment = await page.evaluate(() => {
-          const actual = document.querySelector("#projects-heading").getBoundingClientRect();
-          const mirror = document.querySelector("#handoff-heading").getBoundingClientRect();
-          return {
-            actual: { x: actual.x, y: actual.y, width: actual.width, height: actual.height },
-            mirror: { x: mirror.x, y: mirror.y, width: mirror.width, height: mirror.height },
-          };
+        const alignment = await page.locator("#projects-heading").evaluate((element) => {
+          const { x, y, width, height } = element.getBoundingClientRect();
+          return { x, y, width, height };
         });
-        for (const key of ["x", "y", "width", "height"]) {
-          assert.ok(Math.abs(alignment.actual[key] - alignment.mirror[key]) < 0.75,
-            `${scenario.id} at ${progress}: live and mirrored Projects ${key} differ (${alignment.actual[key]} vs ${alignment.mirror[key]})`);
+        const ink = progress >= 0.92 ? await titleInk(page, projects.heading) : null;
+        if (ink) {
+          for (const key of ["left", "top", "right", "bottom"]) {
+            assert.ok(Math.abs(ink[key] - reference[key]) <= 2,
+              `${scenario.id} at ${progress}: projected title ${key} moved from ${reference[key]} to ${ink[key]}`);
+          }
+          for (const key of ["x", "y", "width", "height"]) {
+            assert.ok(Math.abs(alignment[key] - projects.heading[key]) < 1,
+              `${scenario.id} at ${progress}: Projects heading ${key} shifted`);
+          }
         }
-        motionStates.push({ progress, alignment });
+        motionStates.push({ progress, alignment, ink });
         await page.screenshot({
           path: resolve(outputDirectory, `${scenario.id}-handoff-${Math.round(progress * 100)}.png`),
           animations: "disabled",
@@ -153,6 +189,6 @@ try {
   await browser.close();
 }
 
-const evidencePath = resolve(process.cwd(), "audit/evidence/round03/visual-sweep.json");
+const evidencePath = resolve(outputDirectory, "visual-sweep.json");
 await writeFile(evidencePath, `${JSON.stringify({ screenshots: outputDirectory, results }, null, 2)}\n`, "utf8");
 console.log(`Visual sweep passed. Measurements recorded in ${evidencePath}`);

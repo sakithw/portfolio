@@ -36,6 +36,8 @@ try {
     document.documentElement.style.scrollBehavior = "auto";
     window.scrollTo(0, window.scrollY + projects.getBoundingClientRect().top);
   });
+  // Navigation is fixed above the canvas. Baking it in would show it twice.
+  await page.addStyleTag({ content: ".site-header { visibility: hidden }" });
   await page.locator("#projects").waitFor({ state: "visible" });
   await page.waitForTimeout(80);
 

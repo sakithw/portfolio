@@ -11,30 +11,38 @@ const desktopLinks = [
   { label: "Contact", href: "/#contact" },
 ];
 
-const tabletLinks = [desktopLinks[0], desktopLinks[1], desktopLinks[3]];
 const mobileLinks = [
-  { label: "Work", href: "/#projects" },
-  { label: "About", href: "/#about" },
-  { label: "Contact", href: "/#contact" },
-  { label: "Home", href: "/" },
+  ...desktopLinks,
+  { label: "Home", href: "/#home" },
 ];
 
 export function SiteHeader() {
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
   const paletteTriggerRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
+        if (menuOpen) closeMenu();
         if (document.activeElement === document.body) paletteTriggerRef.current?.focus({ preventScroll: true });
         setPaletteOpen(true);
       }
       if (event.key === "Escape" && menuOpen) {
-        setMenuOpen(false);
-        menuButtonRef.current?.focus();
+        closeMenu();
+      }
+      if (event.key === "Tab" && menuOpen) {
+        const last = menuRef.current?.querySelector<HTMLAnchorElement>("nav a:last-child");
+        if (event.shiftKey && document.activeElement === menuButtonRef.current) {
+          event.preventDefault();
+          last?.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          menuButtonRef.current?.focus();
+        }
       }
     }
     document.addEventListener("keydown", onKeyDown);
@@ -42,8 +50,19 @@ export function SiteHeader() {
   }, [menuOpen]);
 
   useEffect(() => {
-    document.body.classList.toggle("menu-open", menuOpen);
-    return () => document.body.classList.remove("menu-open");
+    if (!menuOpen) return;
+    const desktop = window.matchMedia("(min-width: 700px)");
+    const dismiss = () => setMenuOpen(false);
+    desktop.addEventListener("change", dismiss);
+    const content = document.querySelectorAll<HTMLElement>("body > main, body > footer, .skip-link");
+    content.forEach((element) => { element.inert = true; });
+    document.body.classList.add("menu-open");
+    menuButtonRef.current?.focus();
+    return () => {
+      desktop.removeEventListener("change", dismiss);
+      document.body.classList.remove("menu-open");
+      content.forEach((element) => { element.inert = false; });
+    };
   }, [menuOpen]);
 
   function closeMenu() {
@@ -54,7 +73,7 @@ export function SiteHeader() {
   return (
     <>
       <header className="site-header">
-        <Link aria-label="Sakith Wijesinghe, home" className="wordmark" href="/">
+        <Link inert={menuOpen} aria-label="Sakith Wijesinghe, home" className="wordmark" href="/">
           SW.
         </Link>
         <nav aria-label="Main navigation" className="desktop-nav">
@@ -65,7 +84,7 @@ export function SiteHeader() {
           ))}
         </nav>
         <nav aria-label="Tablet navigation" className="tablet-nav">
-          {tabletLinks.map((link) => (
+          {desktopLinks.map((link) => (
             <Link href={link.href} key={link.label}>
               {link.label}
             </Link>
@@ -100,7 +119,7 @@ export function SiteHeader() {
         </button>
       </header>
 
-      <div aria-hidden={!menuOpen} className={`mobile-menu${menuOpen ? " is-open" : ""}`} id="mobile-navigation" inert={!menuOpen}>
+      <div aria-hidden={!menuOpen} className={`mobile-menu${menuOpen ? " is-open" : ""}`} id="mobile-navigation" inert={!menuOpen} ref={menuRef}>
         <div className="mobile-menu__eyebrow">NAVIGATION / 2026</div>
         <nav aria-label="Mobile navigation">
           {mobileLinks.map((link, index) => (
@@ -110,7 +129,6 @@ export function SiteHeader() {
             </Link>
           ))}
         </nav>
-        <p>CLICK TO EXPLORE</p>
       </div>
 
       <CommandPalette onOpenChange={setPaletteOpen} open={paletteOpen} />

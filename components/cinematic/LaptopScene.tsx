@@ -29,6 +29,10 @@ function ContextLossFallback({ onContextLost }: { onContextLost: () => void }) {
   return null;
 }
 
+function mix(from: number, to: number, t: number) {
+  return from + (to - from) * t;
+}
+
 function smoothstep(value: number) {
   const t = Math.max(0, Math.min(1, value));
   return t * t * (3 - 2 * t);
@@ -56,21 +60,17 @@ function drawScreen(canvas: HTMLCanvasElement, selectedWork: boolean) {
     context.font = "400 23px 'DM Sans Variable', 'DM Sans', sans-serif";
     context.fillText("Carefully engineered. Thoughtfully experienced.", 80, 493);
   } else {
-    context.fillStyle = "#121a1b";
-    context.fillRect(80, 238, 182, 494);
-    context.fillStyle = "#d4f29a";
-    context.fillRect(106, 284, 112, 9);
-    context.fillStyle = "#4e625e";
-    [352, 420, 488].forEach((y) => context.fillRect(106, y, 112, 8));
+    const light = context.createRadialGradient(1120, 260, 0, 1120, 260, 820);
+    light.addColorStop(0, "#25403a");
+    light.addColorStop(1, "#080d0e");
+    context.fillStyle = light;
+    context.fillRect(400, 0, 1040, height);
     context.fillStyle = "#f4f6f0";
-    context.font = "700 56px 'DM Sans Variable', 'DM Sans', sans-serif";
-    context.fillText("S A K I T H", 320, 354);
+    context.font = "700 164px 'DM Sans Variable', sans-serif";
+    context.fillText("S A K I T H", 70, 486);
     context.fillStyle = "#d4f29a";
-    context.font = "600 25px 'DM Sans Variable', 'DM Sans', sans-serif";
-    context.fillText("BUILD. BREAK. BETTER.", 320, 436);
-    context.fillStyle = "#a6b5b0";
-    context.font = "400 18px 'IBM Plex Mono', monospace";
-    context.fillText("Developer workspace / ver. 03", 320, 486);
+    context.font = "500 42px 'IBM Plex Mono', monospace";
+    context.fillText("BUILD. BREAK. BETTER.", 82, 606);
   }
 }
 
@@ -81,14 +81,15 @@ function LaptopModel({ motion, invalidate, onReady }: {
 }) {
   const root = useRef<Group>(null);
   const lid = useRef<Group>(null);
-  const screenMaterial = useRef<MeshBasicMaterial>(null);
+  const introMaterial = useRef<MeshBasicMaterial>(null);
+  const workMaterial = useRef<MeshBasicMaterial>(null);
   const keyboard = useRef<InstancedMesh>(null);
   const capturedTexture = useRef<Texture | null>(null);
-  const keyPositions = useMemo(() => Array.from({ length: 52 }, (_, index) => {
+  const keyPositions = useMemo(() => Array.from({ length: 65 }, (_, index) => {
     const row = Math.floor(index / 13);
     const column = index % 13;
-    return [-1.39 + column * 0.232, 0.005, -0.55 + row * 0.18] as const;
-  }), []);
+    return { x: -1.39 + column * 0.232, z: -0.65 + row * 0.18, space: row === 4 && column === 6 };
+  }).filter(({ x, z, space }) => z < 0 || Math.abs(x) > 0.6 || space), []);
   const screenCanvas = useMemo(() => {
     const canvas = document.createElement("canvas");
     canvas.width = 1440;
@@ -107,8 +108,9 @@ function LaptopModel({ motion, invalidate, onReady }: {
     const mesh = keyboard.current;
     if (!mesh) return;
     const key = new Object3D();
-    keyPositions.forEach(([x, y, z], index) => {
-      key.position.set(x, y, z);
+    keyPositions.forEach(({ x, z, space }, index) => {
+      key.position.set(x, 0.036, z);
+      key.scale.x = space ? 6.4 : 1;
       key.updateMatrix();
       mesh.setMatrixAt(index, key.matrix);
     });
@@ -134,6 +136,10 @@ function LaptopModel({ motion, invalidate, onReady }: {
         texture.colorSpace = SRGBColorSpace;
         texture.anisotropy = 4;
         capturedTexture.current = texture;
+        if (workMaterial.current) {
+          workMaterial.current.map = texture;
+          workMaterial.current.needsUpdate = true;
+        }
         markReady();
       },
       undefined,
@@ -151,61 +157,79 @@ function LaptopModel({ motion, invalidate, onReady }: {
     };
   }, [invalidate, onReady, screenCanvas, screenTexture]);
 
-  useFrame(({ camera }) => {
-    const progress = motion.current.value;
-    const chapterProgress = Math.max(0, Math.min(1, (progress - 0.5) / 0.5));
-    const introProgress = smoothstep(progress / 0.5);
-    const opening = smoothstep((chapterProgress - 0.02) / 0.32);
-    const zoom = smoothstep((chapterProgress - 0.36) / 0.56);
-    const activeTexture = chapterProgress > 0.45 && capturedTexture.current ? capturedTexture.current : screenTexture;
-    if (screenMaterial.current && screenMaterial.current.map !== activeTexture) {
-      screenMaterial.current.map = activeTexture;
-      screenMaterial.current.needsUpdate = true;
+  useFrame(({ camera, size }) => {
+    if (!root.current || !lid.current || !(camera instanceof PerspectiveCamera)) return;
+    const p = motion.current.value;
+    const intro = smoothstep(p / 0.52);
+    const open = smoothstep((p - 0.36) / 0.31);
+    const push = smoothstep((p - 0.67) / 0.25);
+    const aspect = size.width / size.height;
+    const fit = Math.min(1.18, aspect / 1.6);
+    const scale = mix(0.61, 0.77, intro) * fit;
+    const offset = Math.min(1.32, aspect * 0.66);
+    const model = root.current;
+    model.position.set(offset * (1 - push), mix(0.39, -0.08, intro), 0);
+    model.rotation.set(0, mix(-0.34, -0.16, intro) * (1 - push), 0);
+    model.scale.setScalar(scale);
+    lid.current.rotation.x = mix(-0.76, -0.08, open) * (1 - push);
+
+    // At the end of the dolly one texture pixel spans one CSS pixel. Extend
+    // the quiet outer gutters for large windows without stretching the type.
+    const pixel = 1.93 * scale / 900;
+    const cover = Math.max(1, size.width / 1440, size.height / 900) + 0.01;
+    const expand = mix(1, cover, push);
+    lid.current.scale.set(expand, expand, 1);
+    const texture = capturedTexture.current;
+    if (texture && workMaterial.current) {
+      texture.repeat.set(expand, expand);
+      const gutter = Math.max(Math.min(size.width * 0.052, 80), (size.width - 1286) / 2);
+      texture.offset.set((1 - expand) / 2 + push * ((size.width - 1440) / 2 + 77 - gutter) / 1440,
+        (1 - expand) / 2 + push * (900 - size.height) / 1800);
+      // Dim the workspace before the project text appears on the same glass.
+      introMaterial.current?.color.setScalar(1 - smoothstep((p - 0.56) / 0.05) * 0.99);
+      workMaterial.current.opacity = smoothstep((p - 0.60) / 0.07);
     }
 
-    if (lid.current) lid.current.rotation.x = -1.18 + opening * 1.08;
-    if (root.current) {
-      const stageScale = 0.94 + zoom * 1.8;
-      const scale = 0.68 + (stageScale - 0.68) * introProgress;
-      root.current.scale.setScalar(scale);
-      root.current.position.y = 0.65 + (-0.1 + zoom * 0.18 - 0.65) * introProgress;
-      const openingX = 0.7;
-      root.current.position.x = openingX + (1.1 - zoom * 0.9 - openingX) * introProgress;
-    }
-
-    camera.position.set(0, 1.7 - zoom * 0.9, 5.8 - zoom * 4.05);
-    camera.lookAt(0, 0.7, 0);
-    if (camera instanceof PerspectiveCamera) camera.fov = 36 - zoom * 3;
+    camera.fov = 36 - 3 * push;
+    const distance = size.height * pixel / (2 * Math.tan(camera.fov * Math.PI / 360));
+    const displayZ = scale * (-0.98 + 0.059);
+    const centerY = model.position.y + scale * (1.02 * expand + 0.04);
+    camera.position.set(0, mix(2.35, centerY, push), mix(5.8, displayZ + distance, push));
+    camera.lookAt(0, mix(0.7, centerY, push), displayZ * push);
     camera.updateProjectionMatrix();
   });
 
   return (
-    <group ref={root} rotation={[-0.08, -0.13, 0]}>
+    <group ref={root}>
       <RoundedBox args={[3.5, 0.16, 2.15]} castShadow position={[0, -0.12, 0]} radius={0.055} smoothness={4}>
         <meshStandardMaterial color="#7b8a85" metalness={0.62} roughness={0.32} />
       </RoundedBox>
       <RoundedBox args={[3.35, 0.045, 1.92]} position={[0, -0.015, 0.015]} radius={0.04} smoothness={3}>
-        <meshStandardMaterial color="#243031" metalness={0.35} roughness={0.48} />
+        <meshStandardMaterial color="#455351" metalness={0.35} roughness={0.48} />
       </RoundedBox>
-      <mesh position={[0, -0.008, 0.24]}>
+      <mesh position={[0, 0.022, 0.49]}>
         <boxGeometry args={[0.92, 0.018, 0.55]} />
-        <meshStandardMaterial color="#354342" metalness={0.2} roughness={0.6} />
+        <meshStandardMaterial color="#233130" metalness={0.2} roughness={0.6} />
       </mesh>
       <instancedMesh args={[undefined, undefined, keyPositions.length]} ref={keyboard}>
         <boxGeometry args={[0.17, 0.035, 0.115]} />
-        <meshStandardMaterial color="#64736e" metalness={0.35} roughness={0.45} />
+        <meshStandardMaterial color="#141f21" metalness={0.35} roughness={0.45} />
       </instancedMesh>
       <mesh position={[0, -0.08, -0.96]} rotation={[Math.PI / 2, 0, 0]}>
         <cylinderGeometry args={[0.055, 0.055, 3.24, 20]} />
         <meshStandardMaterial color="#4e625e" metalness={0.7} roughness={0.28} />
       </mesh>
-      <group ref={lid} position={[0, -0.05, -0.98]}>
+      <group ref={lid} position={[0, 0.04, -0.98]}>
         <RoundedBox args={[3.5, 2.12, 0.105]} castShadow position={[0, 1.02, 0]} radius={0.07} smoothness={4}>
-          <meshStandardMaterial color="#52645f" metalness={0.55} roughness={0.3} />
+          <meshStandardMaterial color="#243031" metalness={0.55} roughness={0.3} />
         </RoundedBox>
         <mesh position={[0, 1.02, 0.058]}>
           <planeGeometry args={[3.088, 1.93]} />
-          <meshBasicMaterial map={screenTexture} ref={screenMaterial} toneMapped={false} />
+          <meshBasicMaterial ref={introMaterial} map={screenTexture} toneMapped={false} />
+        </mesh>
+        <mesh position={[0, 1.02, 0.059]}>
+          <planeGeometry args={[3.088, 1.93]} />
+          <meshBasicMaterial ref={workMaterial} transparent opacity={0} depthWrite={false} toneMapped={false} />
         </mesh>
       </group>
     </group>
@@ -228,7 +252,8 @@ export default function LaptopScene({ motion, onReady, onContextLost }: LaptopSc
         invalidateRef.current = invalidate;
       }}
     >
-      <ambientLight intensity={1.65} />
+      <ambientLight intensity={1.15} />
+      <directionalLight color="#adcec9" intensity={3.4} position={[-1, 4, -3]} />
       <directionalLight color="#e6f1d8" intensity={2.2} position={[4, 5, 5]} />
       <pointLight color="#d4f29a" distance={9} intensity={18} position={[-3, 2, 1]} />
       <ContextLossFallback onContextLost={onContextLost} />

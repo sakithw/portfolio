@@ -19,7 +19,7 @@ function LaptopIllustration() {
               <b className="hero-screen-tagline">BUILD. BREAK. BETTER.</b>
               <span className="hero-screen-caption hero-screen-caption--desktop">Developer workspace / ver. 03</span>
               <span className="hero-screen-caption hero-screen-caption--tablet">PORTFOLIO / EXPERIENCE</span>
-              <span className="hero-screen-caption hero-screen-caption--mobile">REFERENCE: CINEMATIC 3D SCENE</span>
+              <span className="hero-screen-caption hero-screen-caption--mobile">BUILD. BREAK. BETTER.</span>
             </div>
             <span className="laptop-fallback__camera" />
           </div>

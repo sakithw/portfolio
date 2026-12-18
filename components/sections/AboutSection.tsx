@@ -25,10 +25,10 @@ export function AboutSection() {
       </section>
       <section aria-labelledby="journey-heading" className="journey-section" id="journey">
         <div className="journey-section__inner">
-          <p className="eyebrow">CONTINUOUSLY LEARNING / ALWAYS EXPLORING</p>
+          <p className="eyebrow">05 / STUDY AND PROJECTS</p>
           <h2 id="journey-heading">The journey</h2>
-          <span aria-hidden="true" className="journey-progress" />
           <div className="journey-steps">
+            <span aria-hidden="true" className="journey-progress" />
             {journey.map((item) => (
               <article className="journey-step" key={item.step}>
                 <span>{item.step}</span>

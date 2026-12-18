@@ -43,6 +43,7 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
   const selectedIndex = Math.min(activeIndex, Math.max(0, filtered.length - 1));
 
   function handleKeys(event: React.KeyboardEvent<HTMLDialogElement>) {
+    if (event.target !== inputRef.current || event.nativeEvent.isComposing) return;
     if (event.key === "ArrowDown" && filtered.length > 0) {
       event.preventDefault();
       setActiveIndex((index) => (index + 1) % filtered.length);
@@ -86,7 +87,12 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
           <span aria-hidden="true">⌕</span>
           <span className="visually-hidden">Search pages and projects</span>
           <input
-            onChange={(event) => setQuery(event.target.value)}
+            aria-controls="command-results"
+            aria-activedescendant={filtered.length ? `command-result-${selectedIndex}` : undefined}
+            onChange={(event) => {
+              setQuery(event.target.value);
+              setActiveIndex(0);
+            }}
             placeholder="Search projects, pages, and actions..."
             ref={inputRef}
             type="search"
@@ -95,13 +101,16 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
           <kbd>ESC</kbd>
         </label>
         <p className="command-caption">SUGGESTED DESTINATIONS</p>
-        <div aria-label="Suggested destinations" className="command-list" role="listbox">
+        <div aria-label="Suggested destinations" className="command-list" id="command-results" role="listbox">
           {filtered.length ? (
             filtered.map((destination, index) => (
               <a
                 aria-selected={index === selectedIndex}
                 className={`command-option${index === selectedIndex ? " is-active" : ""}`}
                 href={destination.href}
+                id={`command-result-${index}`}
+                onClick={() => onOpenChange(false)}
+                onFocus={() => setActiveIndex(index)}
                 key={destination.href}
                 onMouseEnter={() => setActiveIndex(index)}
                 role="option"

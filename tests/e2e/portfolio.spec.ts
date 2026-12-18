@@ -93,6 +93,16 @@ test("command palette closes with Escape and returns focus to its trigger", asyn
   await expect(trigger).toBeFocused();
 });
 
+test("Enter on the palette close button stays on the current page", async ({ page, isMobile }) => {
+  test.skip(isMobile, "Uses the desktop palette trigger.");
+  await page.goto("/");
+  await page.locator(".palette-trigger").click();
+  await page.getByRole("button", { name: "Close command palette" }).press("Enter");
+  await expect(page.locator(".command-dialog")).not.toBeVisible();
+  await expect(page.locator(".palette-trigger")).toBeFocused();
+  await expect(page).toHaveURL("/");
+});
+
 test("skip link is keyboard reachable and reaches the main content", async ({ page }, testInfo) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
@@ -173,6 +183,27 @@ test("Projects content crossfades from the laptop texture at the handoff", async
   await expect.poll(() => projects.evaluate((element) => Number.parseFloat(getComputedStyle(element).opacity))).toBe(1);
   await expect(projects).toHaveCSS("pointer-events", "auto");
   await expect(page.getByRole("heading", { name: "Selected work" })).toBeVisible();
+});
+
+test("Work cards accept clicks at the handoff and survive case-study returns", async ({ page, isMobile }) => {
+  await page.goto("/");
+  await page.locator(".hero-actions a").first().click();
+  const projects = page.locator("#projects");
+  for (const slug of ["seek", "auto-downloader"]) {
+    await expect.poll(() => projects.evaluate(el => Math.abs(el.getBoundingClientRect().top))).toBeLessThan(1);
+    const card = projects.locator(`a.project-card[href="/projects/${slug}"]`);
+    if (!isMobile) {
+      await expect.poll(() => card.evaluate(el => {
+        const rect = el.getBoundingClientRect();
+        return el.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2));
+      })).toBe(true);
+    }
+    await card.click();
+    await expect(page).toHaveURL(`/projects/${slug}`);
+    await page.locator(".project-detail__back").click();
+    await expect(page).toHaveURL("/#projects");
+  }
+  await expect.poll(() => projects.evaluate(el => Math.abs(el.getBoundingClientRect().top))).toBeLessThan(1);
 });
 
 test("rapid interrupted forward and reverse scroll keeps the same laptop canvas", async ({ page, isMobile }) => {
@@ -263,6 +294,19 @@ test("mobile navigation opens, navigates, and closes", async ({ page, isMobile }
   await expect(page.getByRole("button", { name: "MENU +" })).toHaveAttribute("aria-expanded", "false");
 });
 
+test("mobile menu keeps focus and releases the scroll lock on rotation", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "Uses touch input.");
+  await page.goto("/");
+  const trigger = page.locator(".mobile-menu-trigger");
+  await trigger.tap();
+  await expect(page.locator("main")).toHaveJSProperty("inert", true);
+  await page.locator(".mobile-menu nav a").last().press("Tab");
+  await expect(trigger).toBeFocused();
+  await page.setViewportSize({ width: 844, height: 390 });
+  await expect(page.locator("body")).not.toHaveClass(/menu-open/);
+  await expect(page.locator("main")).toHaveJSProperty("inert", false);
+});
+
 test("Seek details describe the verified local preview without inventing a public download", async ({ page }) => {
   await page.goto("/projects/seek");
 
@@ -298,6 +342,22 @@ test("Auto Downloader links its public source and v1.0.0 package", async ({ page
   const workflow = page.getByRole("region", { name: "Explore the workflow" });
   await workflow.getByRole("button", { name: /one guarded click/i }).click();
   await expect(workflow.getByText(/does not retry/i)).toBeVisible();
+});
+
+test("case studies fit a narrow phone and keep previews clear of captions", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "Narrow phone layout.");
+  await page.setViewportSize({ width: 320, height: 740 });
+  for (const slug of ["seek", "auto-downloader"]) {
+    await page.goto(`/projects/${slug}`);
+    const layout = await page.evaluate(async () => {
+      await document.fonts.ready;
+      const preview = document.querySelector(".project-detail__preview .product-preview")!.getBoundingClientRect();
+      const caption = document.querySelector(".project-detail__caption")!.getBoundingClientRect();
+      return { width: document.documentElement.scrollWidth, gap: caption.top - preview.bottom };
+    });
+    expect(layout.width).toBeLessThanOrEqual(320);
+    expect(layout.gap).toBeGreaterThan(0);
+  }
 });
 
 test("layout stays within the tested responsive viewport widths", async ({ page, isMobile }) => {
