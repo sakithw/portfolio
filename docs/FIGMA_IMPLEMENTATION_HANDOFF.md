@@ -1,6 +1,8 @@
 # Obsidian — Cinematic Portfolio
 ## Figma → Implementation Handoff v1.0
 
+The [project folio review](FOLIO_REVIEW.md) supersedes the laptop sequence, type scale, project grid and measured layout below. The original Figma file records the earlier concept.
+
 **Prepared:** 6 November 2026<br>
 **Status:** Responsive layouts and the desktop laptop-to-Projects handoff have been calibrated against the inspected Figma frames and verified in local Chromium. Product evidence, assistive-technology and real-device review, and release approval remain open.<br>
 **Figma source of truth:** https://www.figma.com/design/8hd7sFkwoZfQvpt1t2QhOO<br>

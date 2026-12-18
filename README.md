@@ -2,9 +2,9 @@
 
 An original, immersive developer portfolio by Sakith Wijesinghe.
 
-**Status:** Responsive portfolio and original cinematic laptop transition implemented locally. Project claims have been checked against local project sources and public GitHub release metadata. Seek remains an unpublished local preview without a public source/release link; Auto Downloader has a public v1.0.0 release. Final owner review items are listed in [docs/RELEASE_APPROVAL_CHECKLIST.md](docs/RELEASE_APPROVAL_CHECKLIST.md).
+**Status:** Responsive portfolio and original [project folio](docs/FOLIO_REVIEW.md) implemented locally. Project claims have been checked against local project sources and public GitHub release metadata. Seek remains an unpublished local preview without a public source/release link; Auto Downloader has a public v1.0.0 release. Final owner review items are listed in [docs/RELEASE_APPROVAL_CHECKLIST.md](docs/RELEASE_APPROVAL_CHECKLIST.md).
 
-## Design source of truth
+## Original design references
 
 - [Obsidian Figma design](https://www.figma.com/design/8hd7sFkwoZfQvpt1t2QhOO)
 - [Desktop screens](https://www.figma.com/design/8hd7sFkwoZfQvpt1t2QhOO?node-id=5-2)
@@ -38,17 +38,17 @@ npm run build
 npm audit --audit-level=moderate
 ```
 
-To regenerate the laptop screen capture, start the dev server in one terminal, then run `npm run capture:header` in another. It updates `public/assets/projects-header.png` and its measured geometry/hash in `public/assets/projects-header.json` at a 1440 × 900 viewport. Run `npm run test:visual` with the site running to compare Figma coordinates and the handoff across desktop, tablet, mobile and multiple device pixel ratios.
+To regenerate the folio index capture, start the dev server in one terminal, then run `npm run capture:header` in another. It updates `public/assets/projects-header.png` and its measured geometry/hash in `public/assets/projects-header.json` at a 1440 × 900 viewport. Run `npm run test:visual` with the site running to check the redesigned index coordinates and the handoff across desktop, tablet, mobile and multiple device pixel ratios.
 
 ## Implementation
 
-The app uses Next.js App Router, React and TypeScript with handwritten CSS tokens and responsive components. Static semantic content and project routes remain available without WebGL. GSAP ScrollTrigger drives a custom Three.js / React Three Fiber laptop scene on capable desktop devices; ordinary HTML remains the source of truth for Projects. Details are in the [architecture record](docs/ARCHITECTURE_PROPOSAL.md).
+The app uses Next.js App Router, React and TypeScript with handwritten CSS tokens and responsive components. Static semantic content and project routes remain available without WebGL. GSAP ScrollTrigger drives a custom Three.js / React Three Fiber folio scene on capable desktop devices; ordinary HTML remains the source of truth for Projects. Details are in the [architecture record](docs/ARCHITECTURE_PROPOSAL.md).
 
 Vercel setup is documented in [`docs/VERCEL_DEPLOYMENT.md`](docs/VERCEL_DEPLOYMENT.md). The project uses the standard Next.js preset and package scripts; no deployment has been created or connected.
 
 ## Creative reference and reuse
 
-The desired 3D laptop opening and camera-to-Projects transition are inspired by [Jonathan Jesni's portfolio](https://github.com/Jonathan-Jesni/portfolio-ver-2). Its implementation and assets **must not be copied** unless rights have been verified and any required permissions obtained. Independently implementing equivalent techniques is a valid alternative.
+The previous laptop concept drew behavioral inspiration from [Jonathan Jesni's portfolio](https://github.com/Jonathan-Jesni/portfolio-ver-2). Its implementation and assets **must not be copied** unless rights have been verified and any required permissions obtained. Independently implementing equivalent techniques is a valid alternative.
 
 ## Working with Codex
 

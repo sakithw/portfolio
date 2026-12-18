@@ -4,6 +4,10 @@
 - Branch: `main`
 - The latest review is local. No push or deployment was performed in this round.
 
+## Project folio redesign
+
+See the [design rationale, current browser evidence and limitations](FOLIO_REVIEW.md). The prior laptop measurements below are historical.
+
 ## Cinematic review, 18 December 2026
 
 Commit `5516860` corrects the laptop projection, project navigation, mobile layouts and keyboard behavior. Production Playwright passed 69 tests with 19 configuration-specific skips. Firefox ran successfully this time. See the [prioritized review and browser evidence](CINEMATIC_REVIEW.md) for measurements and remaining manual checks. Results from earlier rounds below describe their respective builds.

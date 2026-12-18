@@ -2,13 +2,11 @@
 
 ## Current ownership boundaries
 
-- **Semantic page and navigation:** Next.js App Router server-rendered sections and links remain the content source. The page is usable without WebGL.
-- **Opening viewport:** `app/components.css` owns the small, decorative-but-scene-linked opening motion: headline clip reveal, laptop drift, screen light sweep, and a restrained mobile light shift. These effects operate on separate hero elements and do not write to GSAP-controlled transforms. `prefers-reduced-motion` disables them.
-- **Laptop chapter:** `components/cinematic/CinematicExperience.tsx` owns desktop capability detection, one GSAP timeline, one ScrollTrigger, the chapter progress ref, handoff DOM geometry, and cleanup. The browser's native scroll position is authoritative; Lenis is intentionally absent.
-- **3D rendering:** `components/cinematic/LaptopScene.tsx` owns the React Three Fiber canvas and laptop resources. `useFrame` reads the shared progress ref, updates lid/camera/texture, and uses demand rendering invalidated by GSAP updates. Scene cleanup disposes textures; context loss switches to the HTML fallback.
-- **Continuous desktop opening** uses one canvas that follows native scroll. The lid opens from 36% to 67%, the screen changes from the identity to the captured work, and the camera approaches the screen from 67% to 92%. The display becomes parallel to the viewport. Camera distance follows the screen height, viewport height and vertical field of view. The texture uses the Projects gutter to anchor the left edge of the heading.
-- **Project handoff** uses the live inner wrapper to offset the remaining scroll distance during the final 8%. Below 1436px the reflowing grid fades through graphite. The WebGL layer disappears by the endpoint. The stage ignores pointer events throughout. Only the CSS fallback uses the HTML mirror. Context loss rebuilds that fallback timeline.
-- **Responsive and reduced motion:** desktop WebGL is restricted to a wide, fine-pointer, no-preference device. Tablet/mobile use a lightweight CSS composition and native scroll. Reduced motion removes the cinematic stage and opening keyframes while retaining headings, routes and links.
+- Next.js renders the identity, project links, case studies and notes in HTML. The still in `HeroSection` comes from the opening pose of the original folio.
+- `CinematicExperience` tests for a fine pointer, at least 1200 CSS pixels, allowed motion and WebGL 2. It owns the GSAP scroll timeline, focus handoff and hash restoration. The sticky scene and its background are clipped to the opening sequence. Loss of WebGL or a missing index texture returns to the still and native flow.
+- `FolioScene` draws on demand. The cover rotates around the spine from 17% to 66% of the scroll range. Field notes appear on the inside cover. The camera advances from 61% to 92%. The 1440 × 900 index occupies 3.2 × 2 scene units. Camera distance uses viewport height, board scale and field of view. Texture offsets follow the left page gutter. The final 8% compensates for the remaining scroll while live HTML fades in. A shade masks reflowing entries below 1436px.
+- `CinematicNarrative` tracks the Journey rule horizontally on wide screens and vertically on phones. Reduced motion skips both timelines. Contact repeats the cover engraving as static inline SVG.
+- [Folio review and screenshots](FOLIO_REVIEW.md) document the revised design. Later references in this file to the previous laptop are historical.
 
 ## Coordination rules
 

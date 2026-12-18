@@ -1,5 +1,9 @@
 ﻿# Obsidian roadmap
 
+## Current direction
+
+The [project folio](FOLIO_REVIEW.md) replaces the laptop and the two-column project grid. The rounds below document the earlier implementation. Remaining work includes owner review of copy and contact details, product captures, real devices and assistive technology.
+
 ## Design handoff
 
 - [x] Establish the original Obsidian visual direction and Figma design system.

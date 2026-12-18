@@ -2,6 +2,8 @@
 
 **Status:** Responsive implementation and the desktop cinematic handoff are calibrated against the inspected Figma frames and verified in local Chromium production builds. Production build and Lighthouse checks pass. Public release remains gated on verified product evidence and owner approval. This record replaces the pre-build proposal below.
 
+The [folio redesign](FOLIO_REVIEW.md) replaces the original laptop model, opening and project layouts described here. See [motion architecture](MOTION_ARCHITECTURE.md) for current behavior.
+
 ## Design evidence
 
 The connected Figma source was inspected directly: design system `3:48`; desktop hero and final Projects frames `5:3` and `5:85`; related screen/content frames `6:35`, `6:92`, `6:135`; mobile `11:3`, `11:26`, `11:51`; tablet and reduced-motion `13:9`, `13:121`; and motion handoff `7:31`, `7:42`, `7:55`. The approved direction is graphite surfaces, off-white type, restrained lime accents, DM Sans and IBM Plex Mono, with 1440×900 desktop, 834×1112 tablet and 390×844 mobile references.
