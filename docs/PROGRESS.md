@@ -1,8 +1,12 @@
 # Implementation progress
 
-- Updated: 13 December 2026
+- Updated: 18 December 2026
 - Branch: `main`
-- Publication state: local work only; nothing has been pushed or deployed.
+- The latest review is local. No push or deployment was performed in this round.
+
+## Cinematic review, 18 December 2026
+
+Commit `5516860` corrects the laptop projection, project navigation, mobile layouts and keyboard behavior. Production Playwright passed 69 tests with 19 configuration-specific skips. Firefox ran successfully this time. See the [prioritized review and browser evidence](CINEMATIC_REVIEW.md) for measurements and remaining manual checks. Results from earlier rounds below describe their respective builds.
 
 ## Figma and implementation review
 

@@ -1,0 +1,125 @@
+[
+  {
+    "id": "desktop-1440-dpr1",
+    "samples": [
+      {
+        "progress": 0.92,
+        "ink": {
+          "left": 15,
+          "right": 482,
+          "top": 20,
+          "bottom": 210
+        }
+      },
+      {
+        "progress": 0.95,
+        "ink": {
+          "left": 15,
+          "right": 482,
+          "top": 20,
+          "bottom": 210
+        }
+      },
+      {
+        "progress": 0.98,
+        "ink": {
+          "left": 15,
+          "right": 482,
+          "top": 20,
+          "bottom": 210
+        }
+      },
+      {
+        "progress": 1,
+        "ink": {
+          "left": 15,
+          "right": 482,
+          "top": 20,
+          "bottom": 210
+        }
+      }
+    ]
+  },
+  {
+    "id": "desktop-1280-dpr2",
+    "samples": [
+      {
+        "progress": 0.92,
+        "ink": {
+          "left": 15,
+          "right": 482,
+          "top": 20,
+          "bottom": 210
+        }
+      },
+      {
+        "progress": 0.95,
+        "ink": {
+          "left": 15,
+          "right": 483,
+          "top": 19,
+          "bottom": 210
+        }
+      },
+      {
+        "progress": 0.98,
+        "ink": {
+          "left": 16,
+          "right": 483,
+          "top": 19,
+          "bottom": 210
+        }
+      },
+      {
+        "progress": 1,
+        "ink": {
+          "left": 16,
+          "right": 483,
+          "top": 19,
+          "bottom": 210
+        }
+      }
+    ]
+  },
+  {
+    "id": "desktop-1600-dpr1_5",
+    "samples": [
+      {
+        "progress": 0.92,
+        "ink": {
+          "left": 15,
+          "right": 482,
+          "top": 20,
+          "bottom": 210
+        }
+      },
+      {
+        "progress": 0.95,
+        "ink": {
+          "left": 15,
+          "right": 482,
+          "top": 20,
+          "bottom": 210
+        }
+      },
+      {
+        "progress": 0.98,
+        "ink": {
+          "left": 15,
+          "right": 482,
+          "top": 20,
+          "bottom": 210
+        }
+      },
+      {
+        "progress": 1,
+        "ink": {
+          "left": 15,
+          "right": 482,
+          "top": 20,
+          "bottom": 210
+        }
+      }
+    ]
+  }
+]

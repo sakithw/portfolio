@@ -75,9 +75,9 @@ The live final Projects frame is `5:85` at 1440×900 and is the layout authority
 | Divider | y=533, width 1286 | y=533, width 1286 |
 | First / second card | x=77 / 728, y=556, height 251 | x=77 / 727.5, y=556, height 251 |
 
-The capture workflow stores the full measured boxes and image hash in `public/assets/projects-header.json`; the current screenshot hash is `818bd59261cd6523ced8040654544ccf1168e8754f0054d437c55c913416101f`. Regenerate it with `npm run capture:header` after Projects typography or layout changes.
+The capture workflow stores measured boxes and a SHA-256 hash in `public/assets/projects-header.json`. Regenerate the PNG and JSON together with `npm run capture:header` after typography, card or layout changes. The capture excludes fixed navigation because the browser renders it above the scene.
 
-The desktop/tablet/mobile hero was inspected at 1440×900, 834×1112 and 390×844. The production visual sweep also checks 1280×800 DPR 2, 1600×900 DPR 1.5, 320×740 DPR 2 and all three reference artboards at their listed DPRs. The laptop-to-DOM heading mirror remained within 0.75 CSS pixels at scroll samples 0.82, 0.91, 0.98 and 1.0; the scene, backdrop and bloom all reach zero opacity at the endpoint. This validates sampled geometry and layer state in Chromium, not continuous motion feel on physical devices.
+The production visual sweep checks the live 1440 x 900 layout and samples the rendered title bounds during the dissolve at desktop DPR 1, 1.5 and 2. See [the cinematic review](CINEMATIC_REVIEW.md) for coverage and limits.
 
 ## 3. Content architecture
 

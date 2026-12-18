@@ -6,8 +6,8 @@
 - **Opening viewport:** `app/components.css` owns the small, decorative-but-scene-linked opening motion: headline clip reveal, laptop drift, screen light sweep, and a restrained mobile light shift. These effects operate on separate hero elements and do not write to GSAP-controlled transforms. `prefers-reduced-motion` disables them.
 - **Laptop chapter:** `components/cinematic/CinematicExperience.tsx` owns desktop capability detection, one GSAP timeline, one ScrollTrigger, the chapter progress ref, handoff DOM geometry, and cleanup. The browser's native scroll position is authoritative; Lenis is intentionally absent.
 - **3D rendering:** `components/cinematic/LaptopScene.tsx` owns the React Three Fiber canvas and laptop resources. `useFrame` reads the shared progress ref, updates lid/camera/texture, and uses demand rendering invalidated by GSAP updates. Scene cleanup disposes textures; context loss switches to the HTML fallback.
-- **Continuous desktop opening:** the same canvas and laptop model now begin beneath the hero and remain mounted through the Projects handoff. The shared timeline maps its first half from a compact opening pose into the existing chapter pose; its second half preserves the calibrated laptop-to-DOM sequence. The hero's CSS laptop is hidden only after the WebGL scene reports ready.
-- **Project handoff:** the actual Projects DOM is kept semantic and visible. A measured screenshot texture and mirror provide the visual screen blend; sampled geometry is documented in `FIGMA_IMPLEMENTATION_HANDOFF.md`.
+- **Continuous desktop opening** uses one canvas that follows native scroll. The lid opens from 36% to 67%, the screen changes from the identity to the captured work, and the camera approaches the screen from 67% to 92%. The display becomes parallel to the viewport. Camera distance follows the screen height, viewport height and vertical field of view. The texture uses the Projects gutter to anchor the left edge of the heading.
+- **Project handoff** uses the live inner wrapper to offset the remaining scroll distance during the final 8%. Below 1436px the reflowing grid fades through graphite. The WebGL layer disappears by the endpoint. The stage ignores pointer events throughout. Only the CSS fallback uses the HTML mirror. Context loss rebuilds that fallback timeline.
 - **Responsive and reduced motion:** desktop WebGL is restricted to a wide, fine-pointer, no-preference device. Tablet/mobile use a lightweight CSS composition and native scroll. Reduced motion removes the cinematic stage and opening keyframes while retaining headings, routes and links.
 
 ## Coordination rules
@@ -23,7 +23,7 @@
 
 | Chapter | Current state | Next intended step |
 |---|---|---|
-| 01 — The Awakening | Staged title reveal, laptop illustration drift, screen sweep and mobile light movement. | Join the CSS illustration to the same 3D object through one measured scene. |
+| 01 — The Awakening | Staged title reveal, laptop illustration drift, screen sweep and mobile light movement. | Review the transition from the CSS fallback to the shared canvas under slow loading. |
 | 02 — Enter My World | Original GSAP ScrollTrigger drives the R3F laptop lid, camera, screen texture and live Projects handoff on capable desktop devices. | Capture additional fast-scroll, resize and target-hardware frame pacing evidence. The current screenshots sample forward and reverse progress. |
 | 03 — The Project Universe | Factual project cards and detail routes. Routes now include accessible interactive explainers of documented project behavior. | Build a richer homepage exploration only when it can preserve evidence integrity and Figma handoff geometry. |
 | 04 — The Engineering Lab | A keyboard-operable four-layer architecture map replaces the portfolio technology badge list. | No physics scene exists. A meaningful simulation needs a separate purpose and a low-cost accessible alternative. |
