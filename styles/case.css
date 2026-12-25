@@ -1,0 +1,196 @@
+/* Case studies and the 404 page, in the visual language of the home film. */
+.case {
+  background: linear-gradient(#0c0c0c, var(--bg) 100svh);
+}
+.case-hero {
+  min-height: 100svh;
+  padding: calc(var(--bar) + 2svh) var(--edge) 7svh;
+  display: grid;
+  grid-template-columns: 40% 54%;
+  gap: 6%;
+  align-items: center;
+  background: radial-gradient(
+    ellipse 41% 70% at 71% 47%,
+    #545454,
+    #191919 62%,
+    #0c0c0c
+  );
+  mask-image: linear-gradient(black 82%, transparent);
+}
+.case h1 {
+  margin: 0.24em 0 0.36em -0.045em;
+  font-size: clamp(46px, calc(7 * var(--u)), 132px);
+  font-weight: 720;
+}
+.case h1 em {
+  display: block;
+  font-size: 0.93em;
+}
+.case-back {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 4.5svh;
+  padding-block: 10px;
+  color: #cecece;
+}
+.case-back svg {
+  transform: rotate(-135deg);
+}
+.case-back:hover svg:last-child {
+  transform: translateX(-3px) rotate(-135deg);
+}
+.case-lead {
+  max-width: 34ch;
+  color: #d1d1d1;
+  font-size: clamp(17px, 1.42vw, 27px);
+  letter-spacing: -0.02em;
+}
+.case-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 2.2em;
+  margin-top: 4.5svh;
+}
+.case-frame {
+  container-type: inline-size;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 815 / 560;
+}
+.case-art figcaption {
+  margin-top: 1em;
+  color: #b5b5b5;
+  font-size: 14px;
+}
+.case-section {
+  padding: clamp(56px, 11svh, 130px) var(--edge) 0;
+}
+.case-section h2 {
+  font-size: clamp(38px, calc(5 * var(--u)), 92px);
+  letter-spacing: -0.063em;
+}
+.case-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4%;
+  margin-top: 6svh;
+  list-style: none;
+}
+.case-steps li {
+  padding-top: 1.5em;
+  border-top: 1px solid var(--line);
+}
+.case-steps h3 {
+  margin: 0.9em 0 0.6em;
+  font-size: clamp(23px, 1.95vw, 38px);
+  letter-spacing: -0.046em;
+}
+.case-steps p,
+.case-facts,
+.case-availability {
+  color: #ccc;
+  font-size: clamp(16px, 1.15vw, 22px);
+  line-height: 1.55;
+}
+.case-details {
+  display: grid;
+  grid-template-columns: 38% 56%;
+  gap: 6%;
+}
+.case .tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75em;
+  margin: 4svh 0;
+  list-style: none;
+  font-size: clamp(13px, 1.01vw, 20px);
+}
+.case .tech li {
+  padding: 0.61em 1.34em;
+  border: 1px solid #ffffff42;
+  border-radius: 99px;
+}
+.case-facts {
+  list-style: none;
+}
+.case-facts li {
+  padding: 1.25em 0;
+  border-top: 1px solid var(--line);
+}
+.case-facts li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.case-next {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  margin: clamp(64px, 14svh, 160px) var(--edge) 0;
+  padding: 3.5svh 0;
+  border-top: 1px solid var(--line);
+}
+.case-next small {
+  grid-column: 1 / -1;
+}
+.case-next strong {
+  font: 640 clamp(38px, calc(6 * var(--u)), 112px)/1.15 var(--font-display);
+  letter-spacing: -0.066em;
+}
+.case-next span {
+  display: grid;
+  place-items: center;
+  width: clamp(44px, 4.4vw, 84px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: white;
+  color: #111;
+}
+.site-foot.case-foot {
+  position: relative;
+  height: auto;
+  min-height: 76px;
+}
+.missing {
+  min-height: 100svh;
+  padding: var(--bar) var(--edge) 0;
+  display: grid;
+  align-content: center;
+  justify-items: start;
+}
+.missing .pill {
+  margin-top: 4svh;
+}
+@media (max-aspect-ratio: 6/5), (max-width: 760px) and (min-height: 540px) {
+  .case-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5svh;
+    min-height: 0;
+    padding-bottom: 9svh;
+    background: radial-gradient(
+      ellipse 80% 34% at 50% 76%,
+      #505050,
+      #191919 62%,
+      #0c0c0c
+    );
+  }
+  .case-back {
+    margin-bottom: 2.5svh;
+  }
+  .case h1 {
+    font-size: min(15.5vw, 104px);
+  }
+  .case-steps,
+  .case-details {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+@media (max-width: 760px), (max-height: 500px) {
+  .case-foot span:nth-child(2) {
+    display: none;
+  }
+}

@@ -1,25 +1,7 @@
-import { SiteHeader } from "@/components/layout/SiteHeader";
-import { AboutSection } from "@/components/sections/AboutSection";
-import { ContactSection } from "@/components/sections/ContactSection";
-import { HeroSection } from "@/components/sections/HeroSection";
-import { ProjectsSection } from "@/components/sections/ProjectsSection";
-import { CinematicExperience } from "@/components/cinematic/CinematicExperience";
-import { CinematicNarrative } from "@/components/cinematic/CinematicNarrative";
+import { CinematicHome } from "@/components/home/CinematicHome";
+import "@/styles/previews.css";
+import "@/styles/home.css";
 
 export default function Home() {
-  return (
-    <>
-      <a className="skip-link" href="#main-content">Skip to content</a>
-      <SiteHeader />
-      <main id="main-content">
-        <CinematicExperience intro={<HeroSection />}>
-          <ProjectsSection />
-        </CinematicExperience>
-        <CinematicNarrative>
-          <AboutSection />
-          <ContactSection />
-        </CinematicNarrative>
-      </main>
-    </>
-  );
+  return <CinematicHome />;
 }

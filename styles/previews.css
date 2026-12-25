@@ -1,0 +1,328 @@
+.screen {
+  display: block;
+  position: absolute;
+  width: 75%;
+  border-radius: 1.4cqw;
+  filter: grayscale(1) brightness(1.24);
+  border: 1px solid #ffffff88;
+  box-shadow:
+    0 3px #777,
+    -3px 5px #333,
+    0 2cqw 5cqw #000a;
+}
+.back {
+  transform: translate(-16%, -10%) rotate(-12deg) scale(0.8);
+  opacity: 0.55;
+}
+.one,
+.two {
+  animation: swap 9s infinite both;
+}
+.two {
+  animation-delay: -4.5s;
+}
+@keyframes swap {
+  0%,
+  39%,
+  100% {
+    transform: perspective(1300px) rotateY(-6deg) rotate(-3deg);
+    z-index: 3;
+    opacity: 1;
+  }
+  45% {
+    transform: translateX(-27%) scale(0.64) rotate(-10deg);
+    z-index: 3;
+    opacity: 0.85;
+  }
+  50%,
+  89% {
+    transform: translate(-14%, -2%) scale(0.8) rotate(-11deg);
+    z-index: 1;
+    opacity: 0.65;
+  }
+  95% {
+    transform: translateX(27%) scale(0.64) rotate(8deg);
+    z-index: 1;
+    opacity: 0.85;
+  }
+}
+.downloads {
+  position: relative;
+  display: block;
+  width: 65%;
+  font-family: var(--font-display);
+  letter-spacing: -0.04em;
+  transform: translate(-8%, -5%) rotate(-3deg);
+  font-size: 3.8cqw;
+}
+.app,
+.file {
+  display: block;
+  border-radius: 0.7em;
+  background: linear-gradient(143deg, #414141, #181818, #090909);
+  box-shadow: 0 4cqw 7cqw #000b;
+  border: 1px solid #ffffff59;
+}
+.app {
+  padding: 1.18em 1.15em 2em;
+}
+.app-title,
+.auto {
+  display: flex;
+  align-items: center;
+  gap: 0.62em;
+  font-weight: 680;
+}
+.app-title img {
+  filter: grayscale(1);
+  width: 2.6em;
+}
+.downloads small {
+  display: block;
+  color: #aaa;
+  font: 450 0.56em/1.75 var(--font-sans);
+  text-transform: none;
+  letter-spacing: 0;
+}
+.auto {
+  position: relative;
+  display: block;
+  font-size: 0.72em;
+  margin-top: 1.35em;
+  border-top: 1px solid #fff4;
+  padding-top: 1.25em;
+}
+.auto small {
+  font-size: 0.74em;
+}
+.auto i,
+[role="switch"] {
+  display: block;
+  background: #666;
+  border-radius: 2em;
+  width: 3em;
+  padding: 0.16em;
+}
+.auto i {
+  position: absolute;
+  right: 0;
+  bottom: 0.52em;
+}
+.auto i:before,
+[role="switch"]:before {
+  content: "";
+  width: 1.18em;
+  height: 1.18em;
+  border-radius: 50%;
+  display: block;
+  background: white;
+  transition: transform 0.24s;
+}
+.file {
+  background: linear-gradient(120deg, white, #ccc);
+  color: #141414;
+  position: absolute;
+  bottom: -23%;
+  right: -16%;
+  width: 78%;
+  padding: 1.33em;
+  font-size: 0.7em;
+  font-weight: 670;
+  opacity: var(--file, 1);
+  transform: translateY(calc((1 - var(--file, 1)) * 18%)) rotate(5deg);
+  letter-spacing: -0.025em;
+}
+.file span {
+  float: right;
+  font-size: 0.82em;
+}
+.file i {
+  display: block;
+  background: #aaa;
+  height: 0.35em;
+  border-radius: 2em;
+  margin-top: 0.84em;
+  overflow: hidden;
+}
+.file i:after {
+  content: "";
+  display: block;
+  background: #191919;
+  height: 100%;
+  transform-origin: left;
+  transform: scaleX(var(--download, 1));
+}
+.downloads[data-on] .auto i,
+.try [aria-checked="true"] {
+  background: white;
+}
+.downloads[data-on] .auto i:before,
+.try [aria-checked="true"]:before {
+  transform: translateX(1.48em);
+  background: #111;
+}
+.mountains,
+.seek-demo {
+  width: 100%;
+  aspect-ratio: 815/493;
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.3cqw;
+  background: url(/assets/landscape.webp) center/cover;
+  display: grid;
+  place-items: center;
+  line-height: 1;
+  font-size: 16cqw;
+  letter-spacing: -0.08em;
+  font-weight: 700;
+  font-family: var(--font-display);
+}
+.lens,
+.seek-demo i,
+#bridge {
+  position: absolute;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background:
+    linear-gradient(150deg, #0005, #0001, #000a),
+    url(/assets/landscape.webp) center/auto 149%;
+  width: 46%;
+  aspect-ratio: 1;
+  border: 1px solid #fff9;
+  box-shadow:
+    inset 0 0 0 4px #ffffff0e,
+    0 15px 30px #0002;
+  font-size: 1.23em;
+  animation: drift 7s ease-in-out infinite alternate;
+}
+@keyframes drift {
+  from {
+    transform: translate(-4%, 4%);
+    background-position: 44% center;
+  }
+  to {
+    transform: translate(5%, -3%);
+    background-position: 55% center;
+  }
+}
+.case-shot {
+  width: auto;
+  max-height: 43svh;
+  max-width: 100%;
+  display: block;
+  margin: auto;
+  border-radius: 8px;
+}
+.switches,
+.try {
+  margin: 24px 0;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.switches button {
+  padding: 9px 14px;
+  border: 1px solid #777;
+  border-radius: 32px;
+  font-size: 14px;
+}
+.switches button[aria-pressed="true"] {
+  background: white;
+  color: black;
+}
+.try {
+  background: #0b0b0b;
+  padding: 1em;
+  border-radius: 12px;
+}
+.try img {
+  width: 44px;
+  filter: grayscale(1);
+}
+.try span {
+  display: block;
+  font-size: 0.84em;
+  color: #aaa;
+}
+.try button {
+  margin-left: auto;
+}
+progress {
+  width: 100%;
+  accent-color: white;
+}
+.seek-demo {
+  font-size: clamp(48px, 10vw, 124px);
+  isolation: isolate;
+  margin: 24px auto 16px;
+}
+.seek-demo i {
+  animation: none;
+  left: var(--pos, 50%);
+  transform: translateX(-50%);
+  z-index: -1;
+}
+input[type="range"] {
+  width: 100%;
+  accent-color: white;
+  cursor: ew-resize;
+}
+@media (max-width: 760px), (max-height: 500px) {
+  .switches {
+    gap: 5px;
+  }
+  .switches button {
+    font-size: 12px;
+    padding: 9px 10px;
+  }
+  .try {
+    font-size: 14px;
+    padding: 12px;
+  }
+  .try img {
+    width: 32px;
+  }
+}
+@media (prefers-reduced-motion: reduce),
+  (max-height: 330px),
+  (max-width: 350px) and (max-height: 610px) {
+  .screen.one {
+    z-index: 2;
+  }
+  .screen.two {
+    transform: translate(20%, -5%) scale(0.77) rotate(8deg);
+  }
+  .back {
+    transform: translate(-20%, 0) scale(0.8) rotate(-11deg);
+  }
+}
+/* Faint ring of light behind the extension card. */
+.downloads:before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 58%;
+  top: 60%;
+  width: 72cqw;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: 1px solid #ffffff12;
+  border-radius: 50%;
+}
+#bridge > span {
+  opacity: var(--title, 1);
+}
+.dialog-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 28px;
+}
+.dialog-actions .external {
+  margin-top: 22px;
+  padding-block: 12px;
+}
+.lens,
+#bridge > span {
+  padding-top: 0.07em;
+}

@@ -1,29 +1,41 @@
 import Image from "next/image";
+import type { ProjectSlug } from "@/lib/projects";
 
-type ProjectPreviewProps = { kind: "seek" | "downloader" };
+export const codexScreens = [
+  { label: "Profiles", src: "/assets/dash.png", alt: "CodexSwitch profile dashboard" },
+  { label: "Projects", src: "/assets/projects.png", alt: "CodexSwitch project library" },
+  { label: "New profile", src: "/assets/profiles.png", alt: "CodexSwitch new profile form" },
+] as const;
 
-export function ProjectPreview({ kind }: ProjectPreviewProps) {
-  if (kind === "seek") {
+const shot = { width: 1125, height: 851, unoptimized: true } as const;
+
+/** Decorative animated artwork. Interactive wrappers supply the accessible name. */
+export function ProjectPreview({ slug }: { slug: ProjectSlug }) {
+  if (slug === "codexswitch")
     return (
-      <div aria-hidden="true" className="product-preview product-preview--seek">
-        <div className="preview-window-bar">Seek <span>Windows 11</span></div>
-        <div className="preview-search">Search files and folders</div>
-        <div className="preview-file">Name &amp; path <span>Everything</span></div>
-        <div className="preview-file">File contents <span>Opt-in index</span></div>
-      </div>
+      <>
+        <Image alt="" className="screen back" src={codexScreens[2].src} {...shot} />
+        <Image alt="" className="screen one" src={codexScreens[0].src} {...shot} />
+        <Image alt="" className="screen two" src={codexScreens[1].src} {...shot} />
+      </>
     );
-  }
-
+  if (slug === "auto-downloader")
+    return (
+      <span className="downloads" data-on="">
+        <span className="app">
+          <span className="app-title">
+            <Image alt="" height={512} src="/assets/auto.png" unoptimized width={512} />
+            <span>Auto Downloader<small>Chrome extension</small></span>
+          </span>
+          <span className="auto">Automatic downloads<small>On supported pages</small><i /></span>
+        </span>
+        <span className="file">Archive.zip<span data-download-label="">Complete</span><i /></span>
+      </span>
+    );
   return (
-    <div aria-hidden="true" className="product-preview product-preview--downloader">
-      <Image
-        alt=""
-        className="product-preview__extension-icon"
-        height={128}
-        src="/assets/auto-downloader-icon-128.png"
-        width={128}
-      />
-      <div className="download-path">Open page <b>→</b> Check control <b>→</b> Try once</div>
-    </div>
+    <span className="mountains">
+      <span>Seek</span>
+      <span className="lens">Seek</span>
+    </span>
   );
 }
