@@ -1,14 +1,13 @@
-# Agent instructions — Obsidian Portfolio
+# Agent instructions — Sakith Wijesinghe Portfolio
 
 ## Objective
-Build an original, refined and accessible personal developer portfolio for Sakith Wijesinghe. Visual identity: "Obsidian" — dark graphite, off-white typography, restrained lime accents, tasteful 3D, dramatic but intentional motion.
+Build an original, refined and accessible personal developer portfolio for Sakith Wijesinghe. Visual identity: "V7", a monochrome, cinematic studio film driven by scroll.
 
 ## Source of truth and mandatory discovery
-- Figma: https://www.figma.com/design/8hd7sFkwoZfQvpt1t2QhOO
-- Read `docs/FIGMA_IMPLEMENTATION_HANDOFF.md` and `docs/ROADMAP.md` first.
-- Use the connected Figma tool to inspect actual frames, reusable components, styles and tokens. Do not infer uninspected details from a screenshot.
-- Desktop: Figma page 04 (`5:2`); motion specification page 05 (`7:2`); mobile page 06 (`11:2`); tablet page 07 (`13:2`); handoff page 09 (`28:2`).
-- Figma navigation is a prototype, not real WebGL/GSAP animation. Do not claim otherwise.
+- Read `docs/V7_CINEMATIC.md` first. It describes the approved design, which replaced the Obsidian/Figma design.
+- The approved visual target is the owner's V7 film. It is not in this repository; do not add it or its source archive.
+- Other design documents in `docs/` and `audit/` are historical.
+- Do not alter, regenerate or rotate the owner's portrait.
 
 ## Strict rights boundary
 - Jonathan Jesni's project `Jonathan-Jesni/portfolio-ver-2` is a **behavior and technique reference**, not a licensed codebase for this repository.
@@ -16,12 +15,12 @@ Build an original, refined and accessible personal developer portfolio for Sakit
 - If permission is unclear, implement the relevant effects independently using original assets. Keep attribution where needed.
 
 ## Engineering priorities
-1. Reproduce the approved Obsidian hierarchy in responsive HTML/CSS with reusable components, tokens and real semantic structure.
-2. Implement keyboard-first navigation, a real command palette, accessible menu, functional links and focus states.
-3. Add cinematic 3D only after the UI can function without WebGL, with predictable scroll semantics.
-4. Match the approved laptop-to-Projects handoff. Define measurable scene and DOM coordinates; generate/update any needed matching texture after changes. Do not assume `capture:header` exists until this project implements it.
-5. Provide smooth fallback for `prefers-reduced-motion`, touch devices and browsers without WebGL.
-6. Optimize the WebGL scene, asset sizes, startup loading, and hydration while maintaining a responsive experience.
+1. Preserve the approved V7 composition in responsive HTML/CSS with reusable components, tokens and real semantic structure.
+2. Keep navigation keyboard-first, with an accessible menu, functional links, dialogs that return focus, and visible focus states.
+3. Keep scenes driven by scroll position so they play identically forwards and backwards.
+4. Keep per-frame work in `lib/cinematic`, outside React renders.
+5. Provide a complete still page for `prefers-reduced-motion`, very small screens and browsers without JavaScript.
+6. Optimize asset sizes, startup loading and hydration while maintaining a responsive experience.
 7. Never publish invented achievements, fake download metrics or placeholder contact info; confirm content before release.
 
 ## Workflow for every task
@@ -33,7 +32,7 @@ Build an original, refined and accessible personal developer portfolio for Sakit
 - Keep dependencies minimal, document rationale, and add meaningful tests as systems are added.
 
 ## Current phase
-**Local implementation baseline is in place.** Continue with verified project content, animation alignment, accessibility and real-device review before any release work. Do not publish invented claims, deploy, or change repository visibility without explicit user approval. Keep work reviewable and commit completed logical tasks on `main`; do not push unless the user explicitly requests it.
+**The V7 cinematic design is in place locally.** Continue with owner content review and real-device review before any release work. Do not publish invented claims, deploy, or change repository visibility without explicit user approval. Keep work reviewable and commit completed logical tasks on `main`; do not push unless the user explicitly requests it.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

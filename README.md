@@ -1,20 +1,10 @@
-# Obsidian — Cinematic Developer Portfolio
+# Sakith Wijesinghe — Portfolio
 
-An original, immersive developer portfolio by Sakith Wijesinghe.
+A scroll-driven, cinematic developer portfolio.
 
-**Status:** Responsive portfolio and original [project folio](docs/FOLIO_REVIEW.md) implemented locally. Project claims have been checked against local project sources and public GitHub release metadata. Seek remains an unpublished local preview without a public source/release link; Auto Downloader has a public v1.0.0 release. Final owner review items are listed in [docs/RELEASE_APPROVAL_CHECKLIST.md](docs/RELEASE_APPROVAL_CHECKLIST.md).
+**Status:** The V7 cinematic design is implemented locally and has not been deployed. Items that need the owner's decision are in [docs/RELEASE_APPROVAL_CHECKLIST.md](docs/RELEASE_APPROVAL_CHECKLIST.md).
 
-## Original design references
-
-- [Obsidian Figma design](https://www.figma.com/design/8hd7sFkwoZfQvpt1t2QhOO)
-- [Desktop screens](https://www.figma.com/design/8hd7sFkwoZfQvpt1t2QhOO?node-id=5-2)
-- [Motion handoff](https://www.figma.com/design/8hd7sFkwoZfQvpt1t2QhOO?node-id=7-2)
-- [Mobile prototype](https://www.figma.com/proto/8hd7sFkwoZfQvpt1t2QhOO?node-id=11-3)
-- [Tablet prototype](https://www.figma.com/proto/8hd7sFkwoZfQvpt1t2QhOO?node-id=13-9)
-
-See [`docs/FIGMA_IMPLEMENTATION_HANDOFF.md`](docs/FIGMA_IMPLEMENTATION_HANDOFF.md) for the detailed specification and [`docs/ROADMAP.md`](docs/ROADMAP.md) for the build phases.
-
-The [architecture record](docs/ARCHITECTURE_PROPOSAL.md) describes the implementation, motion boundaries, Figma comparison, and remaining risks. See [progress](docs/PROGRESS.md) for verification and open content gates.
+See [docs/V7_CINEMATIC.md](docs/V7_CINEMATIC.md) for the scenes, the animation engine and the fallbacks. Other design documents in `docs/` and `audit/` describe earlier versions.
 
 ## Run locally
 
@@ -38,21 +28,21 @@ npm run build
 npm audit --audit-level=moderate
 ```
 
-To regenerate the folio index capture, start the dev server in one terminal, then run `npm run capture:header` in another. It updates `public/assets/projects-header.png` and its measured geometry/hash in `public/assets/projects-header.json` at a 1440 × 900 viewport. Run `npm run test:visual` with the site running to check the redesigned index coordinates and the handoff across desktop, tablet, mobile and multiple device pixel ratios.
+Run `npm run test:visual` while the site is running. It captures every scene at four sizes into `test-results/visual-sweep`.
 
 ## Implementation
 
-The app uses Next.js App Router, React and TypeScript with handwritten CSS tokens and responsive components. Static semantic content and project routes remain available without WebGL. GSAP ScrollTrigger drives a custom Three.js / React Three Fiber folio scene on capable desktop devices; ordinary HTML remains the source of truth for Projects. Details are in the [architecture record](docs/ARCHITECTURE_PROPOSAL.md).
+Next.js App Router, React and TypeScript with handwritten CSS. There are no animation libraries: a small engine in `lib/cinematic` maps scroll position to CSS custom properties. The page stays readable with reduced motion and without JavaScript.
 
-Vercel setup is documented in [`docs/VERCEL_DEPLOYMENT.md`](docs/VERCEL_DEPLOYMENT.md). The project uses the standard Next.js preset and package scripts; no deployment has been created or connected.
+Fonts are self-hosted, with their licenses, in `app/fonts`. Vercel setup is described in [docs/VERCEL_DEPLOYMENT.md](docs/VERCEL_DEPLOYMENT.md); nothing has been deployed.
 
 ## Creative reference and reuse
 
-The previous laptop concept drew behavioral inspiration from [Jonathan Jesni's portfolio](https://github.com/Jonathan-Jesni/portfolio-ver-2). Its implementation and assets **must not be copied** unless rights have been verified and any required permissions obtained. Independently implementing equivalent techniques is a valid alternative.
+The original laptop concept, since replaced, drew behavioral inspiration from [Jonathan Jesni's portfolio](https://github.com/Jonathan-Jesni/portfolio-ver-2). Its implementation and assets **must not be copied** unless rights have been verified and any required permissions obtained. Independently implementing equivalent techniques is a valid alternative.
 
 ## Working with Codex
 
-Open this repository in Codex/VS Code and ask the agent to read [`AGENTS.md`](AGENTS.md) before editing. Keep the Figma connection available for visual changes. Continue in reviewable milestones and keep content claims tied to verified sources.
+Open this repository in Codex/VS Code and ask the agent to read [`AGENTS.md`](AGENTS.md) before editing. Continue in reviewable milestones and keep content claims tied to verified sources.
 
 ## License
 

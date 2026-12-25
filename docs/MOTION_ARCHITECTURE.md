@@ -1,5 +1,7 @@
 # Obsidian motion architecture
 
+> Historical: this describes the design before V7. See [V7_CINEMATIC.md](V7_CINEMATIC.md) for the current one.
+
 ## Current ownership boundaries
 
 - Next.js renders the identity, project links, case studies and notes in HTML. The still in `HeroSection` comes from the opening pose of the original folio.

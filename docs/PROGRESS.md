@@ -1,5 +1,7 @@
 # Implementation progress
 
+> Historical: this describes the design before V7. See [V7_CINEMATIC.md](V7_CINEMATIC.md) for the current one.
+
 - Updated: 18 December 2026
 - Branch: `main`
 - The latest review is local. No push or deployment was performed in this round.

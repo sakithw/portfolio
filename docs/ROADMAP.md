@@ -1,5 +1,7 @@
 ﻿# Obsidian roadmap
 
+> Historical: this describes the design before V7. See [V7_CINEMATIC.md](V7_CINEMATIC.md) for the current one.
+
 ## Current direction
 
 The [project folio](FOLIO_REVIEW.md) replaces the laptop and the two-column project grid. The rounds below document the earlier implementation. Remaining work includes owner review of copy and contact details, product captures, real devices and assistive technology.

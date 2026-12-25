@@ -1,5 +1,7 @@
 # Obsidian project folio
 
+> Historical: this describes the design before V7. See [V7_CINEMATIC.md](V7_CINEMATIC.md) for the current one.
+
 18 December 2026 · Baseline `dc2f454` · Redesign `8df2a97`
 
 [Desktop opening](../audit/evidence/folio/home1440.png) · [Phone opening](../audit/evidence/folio/home390.png) · [Desktop sequence and case studies](../audit/evidence/folio/1440.png) · [Phone sections and case studies](../audit/evidence/folio/390.png)

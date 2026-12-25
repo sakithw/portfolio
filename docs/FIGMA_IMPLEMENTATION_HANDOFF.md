@@ -1,4 +1,6 @@
 # Obsidian — Cinematic Portfolio
+
+> Historical: this describes the design before V7. See [V7_CINEMATIC.md](V7_CINEMATIC.md) for the current one.
 ## Figma → Implementation Handoff v1.0
 
 The [project folio review](FOLIO_REVIEW.md) supersedes the laptop sequence, type scale, project grid and measured layout below. The original Figma file records the earlier concept.

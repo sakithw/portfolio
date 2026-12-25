@@ -1,5 +1,7 @@
 ﻿# Obsidian architecture and implementation record
 
+> Historical: this describes the design before V7. See [V7_CINEMATIC.md](V7_CINEMATIC.md) for the current one.
+
 **Status:** Responsive implementation and the desktop cinematic handoff are calibrated against the inspected Figma frames and verified in local Chromium production builds. Production build and Lighthouse checks pass. Public release remains gated on verified product evidence and owner approval. This record replaces the pre-build proposal below.
 
 The [folio redesign](FOLIO_REVIEW.md) replaces the original laptop model, opening and project layouts described here. See [motion architecture](MOTION_ARCHITECTURE.md) for current behavior.
