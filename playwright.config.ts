@@ -26,7 +26,11 @@ export default defineConfig({
     },
     { name: "mobile-chromium", use: { ...devices["iPhone 13"], browserName: "chromium", ...chromiumLaunchOptions } },
     { name: "desktop-firefox", use: { browserName: "firefox", viewport: { width: 1440, height: 900 } } },
-    { name: "desktop-webkit", use: { ...devices["Desktop Safari"], viewport: { width: 1440, height: 900 } } },
+    {
+      name: "desktop-webkit",
+      // Playwright's WebKit on Windows renders in software, at about 4 frames a second at the default 2x scale.
+      use: { ...devices["Desktop Safari"], viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 },
+    },
   ],
   ...(baseURL === defaultBaseURL
     ? {
